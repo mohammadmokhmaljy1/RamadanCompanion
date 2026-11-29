@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RamadanCompanion.Models
 {
-    internal class NotificationSetting
+   public class NotificationSetting
     {
         public int NotificationSettingId { get; set; }
         public int UserId { get; set; }
