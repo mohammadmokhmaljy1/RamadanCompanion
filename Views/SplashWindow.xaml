@@ -103,7 +103,6 @@
                        Foreground="{StaticResource TextSecondaryBrush}"
                        FontFamily="{StaticResource AppFont}"
                        FontSize="14" />
-
             <Border Width="240"
                     Height="6"
                     Margin="0,20,0,0"
@@ -111,11 +110,28 @@
                     Background="{StaticResource SurfaceHoverBrush}"
                     HorizontalAlignment="Center">
                 <Border x:Name="PART_ProgressFill"
-                        Width="40"
+                        Width="0"
                         Height="6"
                         CornerRadius="3"
                         Background="{StaticResource Gold400Brush}"
-             HorizontalAlignment="Left" />
+                        HorizontalAlignment="Left">
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                     From="0"
+                                                To="240"
+                                                     Duration="0:0:2.5">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                </Border>
             </Border>
         </StackPanel>
     </Grid>

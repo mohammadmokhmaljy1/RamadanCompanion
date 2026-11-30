@@ -19,7 +19,7 @@ namespace RamadanCompanion
             splashWindow.StartLoadingAnimation();
 
             // إعطاء فرصة قصيرة لظهور الشاشة قبل بدء الفحص
-            await Task.Delay(1000);
+            await Task.Delay(300);
 
             try
             {

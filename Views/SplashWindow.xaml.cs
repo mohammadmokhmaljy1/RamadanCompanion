@@ -45,14 +45,16 @@ namespace RamadanCompanion.Views
 
         public void StartLoadingAnimation()
         {
+            PART_ProgressFill.Width = 0;
+
             var animation = new DoubleAnimation
             {
-                From = 40,
+                From = 0,
                 To = 240,
-                Duration = TimeSpan.FromMilliseconds(900),
-                AutoReverse = true,
-                RepeatBehavior = RepeatBehavior.Forever,
-                EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
+                Duration = TimeSpan.FromMilliseconds(1200),
+                AutoReverse = false,
+                RepeatBehavior = new RepeatBehavior(1),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
             };
 
             Storyboard.SetTarget(animation, PART_ProgressFill);
@@ -65,17 +67,21 @@ namespace RamadanCompanion.Views
 
         public async Task CompleteLoadingAnimationAsync()
         {
+            if (PART_ProgressFill.Width >= 239)
+                return;
+
             _loadingStoryboard?.Stop(this);
 
             var finishAnimation = new DoubleAnimation
             {
+                From = PART_ProgressFill.Width,
                 To = 240,
-                Duration = TimeSpan.FromMilliseconds(220),
+                Duration = TimeSpan.FromMilliseconds(200),
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };
 
             PART_ProgressFill.BeginAnimation(FrameworkElement.WidthProperty, finishAnimation);
-            await Task.Delay(230);
+            await Task.Delay(210);
         }
     }
 }
