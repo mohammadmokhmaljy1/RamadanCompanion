@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RamadanCompanion.Models
 {
-    internal class GoalProgress
+   public class GoalProgress
     {
         public int ProgressId { get; set; }
         public int GoalId { get; set; }

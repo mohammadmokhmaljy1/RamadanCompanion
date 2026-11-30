@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RamadanCompanion.Models
 {
-    internal class ReminderType
+   public class ReminderType
     {
         public byte ReminderTypeId { get; set; }
         public string Code { get; set; } = string.Empty;
