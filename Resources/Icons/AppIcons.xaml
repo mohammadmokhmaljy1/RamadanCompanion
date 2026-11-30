@@ -1,0 +1,118 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- شعار الهلال الأساسي (Splash / Login / SignUp) -->
+    <StreamGeometry x:Key="CrescentLogoGeometry">
+        M55.2979 0C85.2503 1.25761 109.147 25.9351 109.147 56.1969C109.147 87.2629 83.9634 112.447 52.8973 112.447C28.5641 112.447 7.84013 96.9959 0 75.3699C7.1879 79.8535 15.6767 82.4469 24.7723 82.4469C50.6607 82.4469 71.6473 61.4602 71.6473 35.5719C71.6473 21.3433 65.3065 8.59673 55.2979 0Z</StreamGeometry>
+
+    <!-- أيقونة الفانوس المعلق (Splash Screen) -->
+    <DrawingImage x:Key="LanternIconImage">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <!-- خيط التعليق العلوي -->
+                <GeometryDrawing Geometry="M54.08 -10V17.04">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#D2A747" Thickness="2" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- حلقة التعليق -->
+                <GeometryDrawing Geometry="M60.8399 23.8C60.8399 27.5335 57.8134 30.56 54.0799 30.56C50.3465 30.56 47.3199 27.5335 47.3199 23.8C47.3199 20.0666 50.3465 17.04 54.0799 17.04C57.8134 17.04 60.8399 20.0666 60.8399 23.8Z">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#D2A747" Thickness="2" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- قبة الفانوس -->
+                <GeometryDrawing Brush="#D2A747"
+                                 Geometry="M30.42 50.8396L54.08 30.5596L77.74 50.8396H30.42Z" />
+
+                <!-- التاج العلوي -->
+                <GeometryDrawing Brush="#B0862C"
+                                 Geometry="M81.12 50.8398H27.04C25.1733 50.8398 23.66 52.3531 23.66 54.2198V57.5998C23.66 59.4666 25.1733 60.9798 27.04 60.9798H81.12C82.9867 60.9798 84.5 59.4666 84.5 57.5998V54.2198C84.5 52.3531 82.9867 50.8398 81.12 50.8398Z" />
+
+                <!-- زجاج جسم الفانوس -->
+                <GeometryDrawing Geometry="M27.04 60.9805H81.12L87.88 131.96C65.3467 154.494 42.8134 154.494 20.28 131.96L27.04 60.9805Z">
+                    <GeometryDrawing.Brush>
+                        <SolidColorBrush Color="#E2BE69" Opacity="0.22" />
+                    </GeometryDrawing.Brush>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#D2A747" Thickness="2" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- الضلع الأوسط -->
+                <GeometryDrawing Geometry="M54.08 60.9805V152.24">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#D2A747" Thickness="1.5" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- الضلع الأيسر -->
+                <GeometryDrawing Geometry="M37.18 60.9805L33.8 138.72">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#D2A747" Thickness="1.2" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- الضلع الأيمن -->
+                <GeometryDrawing Geometry="M70.98 60.9805L74.36 138.72">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#D2A747" Thickness="1.2" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- شعلة الضوء الداخلية -->
+                <GeometryDrawing Geometry="M54.08 125.2C60.6135 125.2 65.91 117.634 65.91 108.3C65.91 98.9668 60.6135 91.4004 54.08 91.4004C47.5465 91.4004 42.25 98.9668 42.25 108.3C42.25 117.634 47.5465 125.2 54.08 125.2Z">
+                    <GeometryDrawing.Brush>
+                        <SolidColorBrush Color="#F0D58C" Opacity="0.85" />
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+
+                <!-- قاعدة الفانوس -->
+                <GeometryDrawing Brush="#B0862C"
+                                 Geometry="M40.5601 155.62H67.6001L60.8401 172.52H47.3201L40.5601 155.62Z" />
+
+                <!-- الخيط السفلي -->
+                <GeometryDrawing Geometry="M54.08 172.52V202.94">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#D2A747" Thickness="2" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <!-- نقش هندسي نجمي متكرر للخلفية (5% - 10% Opacity) -->
+    <DrawingBrush x:Key="GeometricStarPatternBrush"
+                  TileMode="Tile"
+                  Viewport="0,0,120,120"
+                  ViewportUnits="Absolute"
+                  Opacity="0.07">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <!-- الإطار النجمي الخارجي -->
+                <GeometryDrawing Geometry="M60 4L76.4 20.4H99.6V43.6L116 60L99.6 76.4V99.6H76.4L60 116L43.6 99.6H20.4V76.4L4 60L20.4 43.6V20.4H43.6L60 4Z">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource Gold500Brush}" Thickness="2" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- الإطار النجمي الداخلي -->
+                <GeometryDrawing Geometry="M60 26L69.96 35.96H84.04V50.04L94 60L84.04 69.96V84.04H69.96L60 94L50.04 84.04H35.96V69.96L26 60L35.96 50.04V35.96H50.04L60 26Z">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource Gold500Brush}" Thickness="1.5" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+
+                <!-- الدائرة المركزية -->
+                <GeometryDrawing Geometry="M70 60C70 65.5228 65.5228 70 60 70C54.4772 70 50 65.5228 50 60C50 54.4772 54.4772 50 60 50C65.5228 50 70 54.4772 70 60Z">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="{StaticResource Gold500Brush}" Thickness="1.5" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+
+
+</ResourceDictionary>
