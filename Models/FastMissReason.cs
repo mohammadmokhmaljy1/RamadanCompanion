@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RamadanCompanion.Models
 {
-    internal class FastMissReason
+    public class FastMissReason
     {
         public byte FastMissReasonId { get; set; }
         public string? NameAr { get; set; }

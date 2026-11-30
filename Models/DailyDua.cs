@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RamadanCompanion.Models
 {
-    internal class DailyDua
+      public class DailyDua
     {
         public int DuaId { get; set; }
         public int SeasonId { get; set; }

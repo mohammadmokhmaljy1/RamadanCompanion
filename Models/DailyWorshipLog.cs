@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RamadanCompanion.Models
 {
-    internal class DailyWorshipLog
+    public class DailyWorshipLog
     {
         public int WorshipLogId { get; set; }
         public int UserId { get; set; }

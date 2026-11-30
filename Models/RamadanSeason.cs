@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace RamadanCompanion.Models
 {
-    internal class RamadanSeason
+    public class RamadanSeason
     {
         public int SeasonId { get; set; }
         public short HijriYear { get; set; }
