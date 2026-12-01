@@ -1,0 +1,139 @@
+﻿<Window x:Class="RamadanCompanion.Views.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RamadanCompanion.Views"
+        mc:Ignorable="d"
+      Title="رفيق رمضان"
+       Width="1376"
+        Height="900"
+        MinWidth="1024"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+      
+        ResizeMode="NoResize"
+        FlowDirection="RightToLeft"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Background="{StaticResource BgBaseBrush}"
+        FontFamily="{StaticResource AppFont}">
+      
+       
+    <Grid x:Name="RootGrid">
+        <!-- 1. خلفية شاشة البدء بتدرج شعاعي -->
+        <Grid.Background>
+            <RadialGradientBrush Center="0.5,0.5"
+                                 GradientOrigin="0.5,0.5"
+                                 RadiusX="0.7"
+                                 RadiusY="0.7">
+                <GradientStop Color="#123C2D" Offset="0" />
+                <GradientStop Color="#081712" Offset="1" />
+            </RadialGradientBrush>
+        </Grid.Background>
+
+        <!-- 2. طبقة النقش الهندسي الخلفية -->
+        <Rectangle Fill="{StaticResource GeometricStarPatternBrush}"
+                   IsHitTestVisible="False" />
+
+        <!-- 3. الفوانيس الأربعة العلوية -->
+        <Canvas IsHitTestVisible="False">
+            <Image Source="{StaticResource LanternIconImage}"
+                   Width="58.24"
+                   Height="116.48"
+                   Stretch="Fill"
+                   Canvas.Left="300"
+                   Canvas.Top="-10" />
+
+            <Image Source="{StaticResource LanternIconImage}"
+                   Width="83.2"
+                   Height="166.4"
+                   Stretch="Fill"
+                   Canvas.Left="420"
+                   Canvas.Top="-10" />
+
+            <Image Source="{StaticResource LanternIconImage}"
+                   Width="108.16"
+                   Height="216.32"
+                   Stretch="Fill"
+                   Canvas.Left="880"
+                   Canvas.Top="-10" />
+
+            <Image Source="{StaticResource LanternIconImage}"
+                   Width="66.56"
+                   Height="133.12"
+                   Stretch="Fill"
+                   Canvas.Left="1010"
+                   Canvas.Top="-10" />
+        </Canvas>
+
+        <!-- 4. المحتوى المركزي لشاشة البدء -->
+        <StackPanel Width="520"
+                    MinHeight="268"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Vertical">
+
+            <Path Data="{StaticResource CrescentLogoGeometry}"
+                  Width="120"
+                  Height="120"
+                  Stretch="Uniform"
+                  Fill="{StaticResource Gold400Brush}"
+                  Effect="{StaticResource GlowGoldEffect}"
+                  HorizontalAlignment="Center" />
+
+            <TextBlock Text="رفيق رمضان"
+                       MinWidth="244"
+                       MinHeight="56"
+                       Margin="0,20,0,0"
+                       TextAlignment="Center"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource Gold400Brush}"
+                       FontFamily="{StaticResource AppFont}"
+                       FontSize="36"
+                       FontWeight="Bold" />
+
+            <TextBlock Text="جارٍ تحميل بياناتك ومواقيت اليوم..."
+                       MinWidth="260"
+                       MinHeight="26"
+                       Margin="0,20,0,0"
+                       TextAlignment="Center"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       FontFamily="{StaticResource AppFont}"
+                       FontSize="14" />
+            <Border Width="240"
+                    Height="6"
+                    Margin="0,20,0,0"
+                    CornerRadius="3"
+                    Background="{StaticResource SurfaceHoverBrush}"
+                    HorizontalAlignment="Center">
+                <Border x:Name="PART_ProgressFill"
+                        Width="0"
+                        Height="6"
+                        CornerRadius="3"
+                        Background="{StaticResource Gold400Brush}"
+                        HorizontalAlignment="Left">
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="Width"
+                                                     From="0"
+                                                To="240"
+                                                     Duration="0:0:2.5">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                </Border>
+            </Border>
+        </StackPanel>
+    </Grid>
+
+</Window>

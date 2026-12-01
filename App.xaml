@@ -4,7 +4,7 @@
              xmlns:views="clr-namespace:RamadanCompanion.Views"
              xmlns:vm="clr-namespace:RamadanCompanion.ViewModels"
              xmlns:local="clr-namespace:RamadanCompanion"
-             StartupUri="MainWindow.xaml">
+          ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -13,6 +13,7 @@
                 <ResourceDictionary Source="Resources/Typography.xaml" />
                 <ResourceDictionary Source="Resources/Styles.xaml" />
                 <ResourceDictionary Source="Resources/Icons/NavIcons.xaml" />
+                <ResourceDictionary Source="Resources/Icons/AppIcons.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <!-- ربط كل ViewModel بشاشته -->
             <DataTemplate DataType="{x:Type vm:HomeViewModel}">
