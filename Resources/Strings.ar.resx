@@ -180,4 +180,88 @@
   <data name="Prayer_FromCache" xml:space="preserve">
     <value>نسخة محفوظة، بدون اتصال</value>
   </data>
+  <data name="Onboarding_StepOf" xml:space="preserve">
+    <value>الخطوة {0} من {1}</value>
+  </data>
+  <data name="Onboarding_Step1" xml:space="preserve">
+    <value>الموقع والمواقيت</value>
+  </data>
+  <data name="Onboarding_Step2" xml:space="preserve">
+    <value>التذكيرات</value>
+  </data>
+  <data name="Onboarding_Step3" xml:space="preserve">
+    <value>جاهز</value>
+  </data>
+  <data name="Onboarding_LocationTitle" xml:space="preserve">
+    <value>أين تصوم هذا العام؟</value>
+  </data>
+  <data name="Onboarding_LocationSubtitle" xml:space="preserve">
+    <value>نستخدم مدينتك وطريقة الحساب لجلب مواقيت الشهر كاملاً وحفظها على جهازك.</value>
+  </data>
+  <data name="Onboarding_HijriHint" xml:space="preserve">
+    <value>غيّر التاريخ الهجري يوماً إذا اختلفت بداية رمضان في بلدك عن التقويم.</value>
+  </data>
+  <data name="Onboarding_Fetching" xml:space="preserve">
+    <value>جارٍ جلب مواقيت شهر {0} من Aladhan...</value>
+  </data>
+  <data name="Onboarding_TodayIn" xml:space="preserve">
+    <value>مواقيت اليوم في {0}</value>
+  </data>
+  <data name="Onboarding_SavedOnDevice" xml:space="preserve">
+    <value>محفوظة على الجهاز</value>
+  </data>
+  <data name="Onboarding_FetchFailed" xml:space="preserve">
+    <value>تعذّر الوصول إلى خدمة المواقيت. تحقق من اتصالك ثم أعد المحاولة.</value>
+  </data>
+  <data name="Onboarding_FetchFailedBadge" xml:space="preserve">
+    <value>فشل الجلب</value>
+  </data>
+  <data name="Field_Country" xml:space="preserve">
+    <value>الدولة</value>
+  </data>
+  <data name="Field_City" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="Field_Method" xml:space="preserve">
+    <value>طريقة حساب المواقيت</value>
+  </data>
+  <data name="Field_HijriAdjustment" xml:space="preserve">
+    <value>تعديل التاريخ الهجري</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>تحميل</value>
+  </data>
+  <data name="Prayer_Imsak" xml:space="preserve">
+    <value>الإمساك</value>
+  </data>
+  <data name="Prayer_Fajr" xml:space="preserve">
+    <value>الفجر</value>
+  </data>
+  <data name="Prayer_Sunrise" xml:space="preserve">
+    <value>الشروق</value>
+  </data>
+  <data name="Prayer_Dhuhr" xml:space="preserve">
+    <value>الظهر</value>
+  </data>
+  <data name="Prayer_Asr" xml:space="preserve">
+    <value>العصر</value>
+  </data>
+  <data name="Prayer_Maghrib" xml:space="preserve">
+    <value>المغرب</value>
+  </data>
+  <data name="Prayer_Isha" xml:space="preserve">
+    <value>العشاء</value>
+  </data>
+  <data name="Time_AM" xml:space="preserve">
+    <value>ص</value>
+  </data>
+  <data name="Time_PM" xml:space="preserve">
+    <value>م</value>
+  </data>
 </root>

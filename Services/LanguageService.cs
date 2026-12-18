@@ -58,6 +58,14 @@ namespace RamadanCompanion.Services
             return _strings.GetString(key, CultureInfo.CurrentUICulture) ?? key;
         }
 
+        // اسم الشهر الميلادي بلغة الواجهة (شباط/فبراير...)
+        public static string MonthName(DateTime date)
+        {
+            var culture = Instance.IsArabic ? new CultureInfo("ar-EG") : new CultureInfo("en-US");
+            culture.DateTimeFormat.Calendar = new GregorianCalendar();
+            return date.ToString("MMMM", culture);
+        }
+
         public static string Format(string key, params object?[] args)
         {
             return string.Format(Get(key), args);

@@ -8,6 +8,7 @@
     <h:VisibilityConverter x:Key="ToVisibilityInverted" Invert="True" />
     <h:InverseBoolConverter x:Key="InverseBool" />
     <h:EqualsConverter x:Key="EqualsConverter" />
+    <h:EqualsConverter x:Key="NotEqualsConverter" Invert="True" />
 
     <!-- أيقونة خطية (Stroke) بحجم 24 تُصغَّر داخل Viewbox -->
     <Style x:Key="StrokeIcon" TargetType="Path">

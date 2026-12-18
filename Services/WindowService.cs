@@ -42,8 +42,7 @@ namespace RamadanCompanion.Services
             ShowMain();
         }
 
-        // الإعداد الأولي يُضاف في المهمة 23
-        public static void ShowOnboarding() => ShowMain();
+        public static void ShowOnboarding() => SwitchTo(new OnboardingWindow());
 
         public static void Logout()
         {

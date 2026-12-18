@@ -62,9 +62,11 @@ namespace RamadanCompanion.Helpers
     // يقارن القيمة بالمعامل (لاختيار RadioButton أو إظهار خطوة معيّنة)
     public class EqualsConverter : IValueConverter
     {
+        public bool Invert { get; set; }
+
         public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            bool equal = string.Equals(value?.ToString(), parameter?.ToString(), StringComparison.OrdinalIgnoreCase);
+            bool equal = string.Equals(value?.ToString(), parameter?.ToString(), StringComparison.OrdinalIgnoreCase) != Invert;
             return targetType == typeof(Visibility) ? (equal ? Visibility.Visible : Visibility.Collapsed) : equal;
         }
 
