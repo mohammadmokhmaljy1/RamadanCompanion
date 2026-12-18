@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -173,12 +173,18 @@ namespace RamadanCompanion.ViewModels
         private async Task BuildPrepareListAsync()
         {
             int reminders = 0;
+            bool hasPlan = false;
             try
             {
                 if (SessionService.CurrentUser is not null)
                 {
                     reminders = (await new NotificationSettingsRepository().GetForUserAsync(SessionService.CurrentUser.UserId))
                         .Count(s => s.IsEnabled);
+
+                    if (AppState.Instance.Season is not null)
+                    {
+                        hasPlan = await new QuranPlanRepository().GetAsync(SessionService.CurrentUser.UserId, AppState.Instance.Season.SeasonId) is not null;
+                    }
                 }
             }
             catch (Exception)
@@ -188,7 +194,7 @@ namespace RamadanCompanion.ViewModels
             PrepareItems.Clear();
             PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_City"), LanguageService.Get("Prepare_CityDone"), AppState.Instance.SettingsRecord is not null));
             PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_Reminders"), LanguageService.Format("Onboarding_RemindersEnabled", reminders), reminders > 0));
-            PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_Khatma"), LanguageService.Get("Prepare_KhatmaHint"), false));
+            PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_Khatma"), LanguageService.Get("Prepare_KhatmaHint"), hasPlan));
             PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_Goals"), LanguageService.Get("Prepare_GoalsHint"), false));
         }
 

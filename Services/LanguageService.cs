@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Resources;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -51,6 +51,18 @@ namespace RamadanCompanion.Services
         }
 
         public void Toggle() => SetLanguage(IsArabic ? English : Arabic);
+
+        // عدد مع المعدود حسب قواعد العربية: 1 صفحة، 2 صفحتان، 3 إلى 10 صفحات، 11 فأكثر صفحة
+        // المفاتيح: Base_One و Base_Two و Base_Few و Base_Many، وكلها تأخذ العدد في {0}
+        public static string Count(int n, string baseKey)
+        {
+            int mod100 = Math.Abs(n) % 100;
+            string suffix = n == 1 ? "_One"
+                : n == 2 ? "_Two"
+                : mod100 >= 3 && mod100 <= 10 ? "_Few"
+                : "_Many";
+            return Format(baseKey + suffix, n);
+        }
 
         // لجلب نص مترجم من داخل الـ ViewModels
         public static string Get(string key)

@@ -489,4 +489,124 @@ Error details:
   <data name="PrayerTimes_FailedText" xml:space="preserve">
     <value>We couldn't reach the prayer times service and there is no saved data for this month yet. Check your connection and try again.</value>
   </data>
+  <data name="Count_Pages_One" xml:space="preserve">
+    <value>1 page</value>
+  </data>
+  <data name="Count_Pages_Two" xml:space="preserve">
+    <value>2 pages</value>
+  </data>
+  <data name="Count_Pages_Few" xml:space="preserve">
+    <value>{0} pages</value>
+  </data>
+  <data name="Count_Pages_Many" xml:space="preserve">
+    <value>{0} pages</value>
+  </data>
+  <data name="Count_Days_One" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="Count_Days_Two" xml:space="preserve">
+    <value>2 days</value>
+  </data>
+  <data name="Count_Days_Few" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Count_Days_Many" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Count_Khatmas_One" xml:space="preserve">
+    <value>One khatma</value>
+  </data>
+  <data name="Count_Khatmas_Two" xml:space="preserve">
+    <value>Two khatmas</value>
+  </data>
+  <data name="Count_Khatmas_Few" xml:space="preserve">
+    <value>{0} khatmas</value>
+  </data>
+  <data name="Count_Khatmas_Many" xml:space="preserve">
+    <value>{0} khatmas</value>
+  </data>
+  <data name="Ordinal_1" xml:space="preserve">
+    <value>first</value>
+  </data>
+  <data name="Ordinal_2" xml:space="preserve">
+    <value>second</value>
+  </data>
+  <data name="Ordinal_3" xml:space="preserve">
+    <value>third</value>
+  </data>
+  <data name="Ordinal_4" xml:space="preserve">
+    <value>fourth</value>
+  </data>
+  <data name="Ordinal_5" xml:space="preserve">
+    <value>fifth</value>
+  </data>
+  <data name="Quran_SetupSubtitle" xml:space="preserve">
+    <value>Set your plan for this month</value>
+  </data>
+  <data name="Quran_PlanSubtitle" xml:space="preserve">
+    <value>{0} · your wird is recalculated after every log</value>
+  </data>
+  <data name="Quran_SetupTitle" xml:space="preserve">
+    <value>How many khatmas do you intend this Ramadan?</value>
+  </data>
+  <data name="Quran_SetupText" xml:space="preserve">
+    <value>We'll split the pages over the days of the month and recalculate your wird automatically whenever you log reading or fall behind.</value>
+  </data>
+  <data name="Quran_SetupHint" xml:space="preserve">
+    <value>The number must be 1 or more</value>
+  </data>
+  <data name="Quran_Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Quran_Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="Quran_DailyWird" xml:space="preserve">
+    <value>Daily wird</value>
+  </data>
+  <data name="Quran_SavePlan" xml:space="preserve">
+    <value>Save plan and start</value>
+  </data>
+  <data name="Quran_NoSeason" xml:space="preserve">
+    <value>No Ramadan season has been added yet. Ask the admin to add the coming season.</value>
+  </data>
+  <data name="Quran_CompletedKhatmas" xml:space="preserve">
+    <value>Completed khatmas</value>
+  </data>
+  <data name="Quran_CurrentKhatma" xml:space="preserve">
+    <value>Current khatma: {0}</value>
+  </data>
+  <data name="Quran_PagesRead" xml:space="preserve">
+    <value>Pages read</value>
+  </data>
+  <data name="Quran_PercentOfKhatma" xml:space="preserve">
+    <value>{0}% of the khatma</value>
+  </data>
+  <data name="Quran_TodayWird" xml:space="preserve">
+    <value>Today's wird</value>
+  </data>
+  <data name="Quran_PagesLeftToday" xml:space="preserve">
+    <value>{0} left</value>
+  </data>
+  <data name="Quran_WirdDone" xml:space="preserve">
+    <value>Today's wird is complete</value>
+  </data>
+  <data name="Quran_RemainingDays" xml:space="preserve">
+    <value>Days left</value>
+  </data>
+  <data name="Quran_IncludingToday" xml:space="preserve">
+    <value>Including today</value>
+  </data>
+  <data name="Quran_PlanTitle" xml:space="preserve">
+    <value>Khatma plan</value>
+  </data>
+  <data name="Quran_PlanSummary" xml:space="preserve">
+    <value>{0} · started on Ramadan day {1}</value>
+  </data>
+  <data name="Quran_PlanFormula" xml:space="preserve">
+    <value>Wird = remaining pages ÷ remaining days</value>
+  </data>
+  <data name="Quran_EditPlan" xml:space="preserve">
+    <value>Edit plan</value>
+  </data>
 </root>

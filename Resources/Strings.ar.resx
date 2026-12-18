@@ -489,4 +489,124 @@
   <data name="PrayerTimes_FailedText" xml:space="preserve">
     <value>لم نتمكن من الوصول إلى خدمة المواقيت، ولا توجد بيانات محفوظة لهذا الشهر بعد. تحقق من اتصالك ثم أعد المحاولة.</value>
   </data>
+  <data name="Count_Pages_One" xml:space="preserve">
+    <value>صفحة واحدة</value>
+  </data>
+  <data name="Count_Pages_Two" xml:space="preserve">
+    <value>صفحتان</value>
+  </data>
+  <data name="Count_Pages_Few" xml:space="preserve">
+    <value>{0} صفحات</value>
+  </data>
+  <data name="Count_Pages_Many" xml:space="preserve">
+    <value>{0} صفحة</value>
+  </data>
+  <data name="Count_Days_One" xml:space="preserve">
+    <value>يوم واحد</value>
+  </data>
+  <data name="Count_Days_Two" xml:space="preserve">
+    <value>يومان</value>
+  </data>
+  <data name="Count_Days_Few" xml:space="preserve">
+    <value>{0} أيام</value>
+  </data>
+  <data name="Count_Days_Many" xml:space="preserve">
+    <value>{0} يوماً</value>
+  </data>
+  <data name="Count_Khatmas_One" xml:space="preserve">
+    <value>ختمة واحدة</value>
+  </data>
+  <data name="Count_Khatmas_Two" xml:space="preserve">
+    <value>ختمتان</value>
+  </data>
+  <data name="Count_Khatmas_Few" xml:space="preserve">
+    <value>{0} ختمات</value>
+  </data>
+  <data name="Count_Khatmas_Many" xml:space="preserve">
+    <value>{0} ختمة</value>
+  </data>
+  <data name="Ordinal_1" xml:space="preserve">
+    <value>الأولى</value>
+  </data>
+  <data name="Ordinal_2" xml:space="preserve">
+    <value>الثانية</value>
+  </data>
+  <data name="Ordinal_3" xml:space="preserve">
+    <value>الثالثة</value>
+  </data>
+  <data name="Ordinal_4" xml:space="preserve">
+    <value>الرابعة</value>
+  </data>
+  <data name="Ordinal_5" xml:space="preserve">
+    <value>الخامسة</value>
+  </data>
+  <data name="Quran_SetupSubtitle" xml:space="preserve">
+    <value>حدّد خطتك لهذا الشهر</value>
+  </data>
+  <data name="Quran_PlanSubtitle" xml:space="preserve">
+    <value>{0} · الورد يُعاد حسابه بعد كل تسجيل</value>
+  </data>
+  <data name="Quran_SetupTitle" xml:space="preserve">
+    <value>كم ختمة تنوي في رمضان؟</value>
+  </data>
+  <data name="Quran_SetupText" xml:space="preserve">
+    <value>سنقسم الصفحات على أيام الشهر ونعيد حساب وردك تلقائياً كلما سجّلت قراءة أو تأخرت.</value>
+  </data>
+  <data name="Quran_SetupHint" xml:space="preserve">
+    <value>العدد يجب أن يكون 1 أو أكثر</value>
+  </data>
+  <data name="Quran_Pages" xml:space="preserve">
+    <value>الصفحات</value>
+  </data>
+  <data name="Quran_Days" xml:space="preserve">
+    <value>الأيام</value>
+  </data>
+  <data name="Quran_DailyWird" xml:space="preserve">
+    <value>الورد اليومي</value>
+  </data>
+  <data name="Quran_SavePlan" xml:space="preserve">
+    <value>حفظ الخطة والبدء</value>
+  </data>
+  <data name="Quran_NoSeason" xml:space="preserve">
+    <value>لم يُضف موسم رمضان بعد. اطلب من المشرف إضافة الموسم القادم.</value>
+  </data>
+  <data name="Quran_CompletedKhatmas" xml:space="preserve">
+    <value>الختمات المكتملة</value>
+  </data>
+  <data name="Quran_CurrentKhatma" xml:space="preserve">
+    <value>الختمة الحالية: {0}</value>
+  </data>
+  <data name="Quran_PagesRead" xml:space="preserve">
+    <value>الصفحات المقروءة</value>
+  </data>
+  <data name="Quran_PercentOfKhatma" xml:space="preserve">
+    <value>{0}% من الختمة</value>
+  </data>
+  <data name="Quran_TodayWird" xml:space="preserve">
+    <value>ورد اليوم</value>
+  </data>
+  <data name="Quran_PagesLeftToday" xml:space="preserve">
+    <value>بقي {0}</value>
+  </data>
+  <data name="Quran_WirdDone" xml:space="preserve">
+    <value>اكتمل ورد اليوم</value>
+  </data>
+  <data name="Quran_RemainingDays" xml:space="preserve">
+    <value>الأيام المتبقية</value>
+  </data>
+  <data name="Quran_IncludingToday" xml:space="preserve">
+    <value>مع احتساب اليوم</value>
+  </data>
+  <data name="Quran_PlanTitle" xml:space="preserve">
+    <value>خطة الختمة</value>
+  </data>
+  <data name="Quran_PlanSummary" xml:space="preserve">
+    <value>{0} · بدأت يوم {1} رمضان</value>
+  </data>
+  <data name="Quran_PlanFormula" xml:space="preserve">
+    <value>الورد = الصفحات المتبقية ÷ الأيام المتبقية</value>
+  </data>
+  <data name="Quran_EditPlan" xml:space="preserve">
+    <value>تعديل الخطة</value>
+  </data>
 </root>
