@@ -1050,4 +1050,151 @@
   <data name="Goals_Deleted" xml:space="preserve">
     <value>تم حذف «{0}».</value>
   </data>
+  <data name="Reports_Subtitle" xml:space="preserve">
+    <value>إحصاءات عباداتك وقراءتك وأهدافك</value>
+  </data>
+  <data name="Reports_Daily" xml:space="preserve">
+    <value>يومي</value>
+  </data>
+  <data name="Reports_Weekly" xml:space="preserve">
+    <value>أسبوعي</value>
+  </data>
+  <data name="Reports_Monthly" xml:space="preserve">
+    <value>شهري</value>
+  </data>
+  <data name="Reports_WeekRange" xml:space="preserve">
+    <value>الأسبوع · {0} - {1} رمضان</value>
+  </data>
+  <data name="Reports_MonthFull" xml:space="preserve">
+    <value>رمضان {0} كاملاً</value>
+  </data>
+  <data name="Reports_MonthSoFar" xml:space="preserve">
+    <value>رمضان {0} حتى اليوم</value>
+  </data>
+  <data name="Reports_BeforeRamadan" xml:space="preserve">
+    <value>تظهر التقارير بعد بدء رمضان وتسجيل أول يوم.</value>
+  </data>
+  <data name="Reports_FastingDays" xml:space="preserve">
+    <value>أيام الصيام</value>
+  </data>
+  <data name="Reports_QuranPages" xml:space="preserve">
+    <value>صفحات القرآن</value>
+  </data>
+  <data name="Reports_Congregation" xml:space="preserve">
+    <value>صلاة الجماعة</value>
+  </data>
+  <data name="Reports_Tarawih" xml:space="preserve">
+    <value>التراويح</value>
+  </data>
+  <data name="Reports_FullCommitment" xml:space="preserve">
+    <value>التزام كامل</value>
+  </data>
+  <data name="Reports_SomeNotLogged" xml:space="preserve">
+    <value>بعض الأيام لم تُسجَّل</value>
+  </data>
+  <data name="Reports_QadaDays" xml:space="preserve">
+    <value>{0} للقضاء</value>
+  </data>
+  <data name="Reports_AvgPages" xml:space="preserve">
+    <value>متوسط {0} صفحة يومياً</value>
+  </data>
+  <data name="Reports_Khatmas" xml:space="preserve">
+    <value>{0} مكتملة</value>
+  </data>
+  <data name="Reports_PercentPrayers" xml:space="preserve">
+    <value>{0}% من الصلوات</value>
+  </data>
+  <data name="Reports_NightsOf" xml:space="preserve">
+    <value>{0} من {1} ليالٍ</value>
+  </data>
+  <data name="Count_Nights_One" xml:space="preserve">
+    <value>ليلة واحدة</value>
+  </data>
+  <data name="Count_Nights_Two" xml:space="preserve">
+    <value>ليلتان</value>
+  </data>
+  <data name="Count_Nights_Few" xml:space="preserve">
+    <value>{0} ليالٍ</value>
+  </data>
+  <data name="Count_Nights_Many" xml:space="preserve">
+    <value>{0} ليلة</value>
+  </data>
+  <data name="Reports_MissedNights" xml:space="preserve">
+    <value>فاتتك ليلة {0}</value>
+  </data>
+  <data name="Reports_UsualRakats" xml:space="preserve">
+    <value>{0} ركعات في الغالب</value>
+  </data>
+  <data name="Reports_Heatmap" xml:space="preserve">
+    <value>خريطة الالتزام</value>
+  </data>
+  <data name="Reports_Complete" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="Reports_Partial" xml:space="preserve">
+    <value>جزئي</value>
+  </data>
+  <data name="Reports_NotLogged" xml:space="preserve">
+    <value>لم يُسجَّل</value>
+  </data>
+  <data name="Reports_PagesChart" xml:space="preserve">
+    <value>صفحات القرآن يومياً</value>
+  </data>
+  <data name="Reports_Read" xml:space="preserve">
+    <value>المقروء</value>
+  </data>
+  <data name="Reports_Target" xml:space="preserve">
+    <value>الورد المستهدف</value>
+  </data>
+  <data name="Reports_NotesDay" xml:space="preserve">
+    <value>ملاحظات اليوم</value>
+  </data>
+  <data name="Reports_NotesWeek" xml:space="preserve">
+    <value>ملاحظات الأسبوع</value>
+  </data>
+  <data name="Reports_NotesMonth" xml:space="preserve">
+    <value>ملاحظات الشهر</value>
+  </data>
+  <data name="Reports_BestDayAll" xml:space="preserve">
+    <value>أفضل يوم: {0} رمضان، أنجزت كل العبادات</value>
+  </data>
+  <data name="Reports_BestDay" xml:space="preserve">
+    <value>أفضل يوم: {0} رمضان، {1} من {2} عبادات</value>
+  </data>
+  <data name="Reports_FirstKhatma" xml:space="preserve">
+    <value>أتممت الختمة الأولى يوم {0} رمضان</value>
+  </data>
+  <data name="Reports_BehindWird" xml:space="preserve">
+    <value>تأخرت في الورد يوم {0} بـ {1}</value>
+  </data>
+  <data name="Reports_FastNote" xml:space="preserve">
+    <value>صمت {0} يوماً، وعليك {1} للقضاء</value>
+  </data>
+  <data name="Reports_Weakest" xml:space="preserve">
+    <value>{0} أقل العبادات التزاماً: {1} من {2}</value>
+  </data>
+  <data name="Reports_KeepGoing" xml:space="preserve">
+    <value>استمر، كل يوم تسجّله يضيف إلى تقريرك.</value>
+  </data>
+  <data name="Reports_Goals" xml:space="preserve">
+    <value>تقدّم الأهداف</value>
+  </data>
+  <data name="Reports_GoalsMonth" xml:space="preserve">
+    <value>تقدّم الأهداف حتى نهاية الشهر</value>
+  </data>
+  <data name="Reports_DaysOf" xml:space="preserve">
+    <value>{0} من {1} يوماً</value>
+  </data>
+  <data name="Reports_NoGoals" xml:space="preserve">
+    <value>لا توجد أهداف نشطة.</value>
+  </data>
+  <data name="Reports_EmptyTitle" xml:space="preserve">
+    <value>لا توجد بيانات بعد</value>
+  </data>
+  <data name="Reports_EmptyText" xml:space="preserve">
+    <value>سجّل عباداتك أو قراءتك للقرآن وسيظهر تقريرك هنا.</value>
+  </data>
+  <data name="Reports_GoToWorship" xml:space="preserve">
+    <value>سجّل عبادات اليوم</value>
+  </data>
 </root>

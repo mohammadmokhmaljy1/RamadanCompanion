@@ -1050,4 +1050,151 @@ Error details:
   <data name="Goals_Deleted" xml:space="preserve">
     <value>"{0}" deleted.</value>
   </data>
+  <data name="Reports_Subtitle" xml:space="preserve">
+    <value>Stats on your worship, reading and goals</value>
+  </data>
+  <data name="Reports_Daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="Reports_Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Reports_Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="Reports_WeekRange" xml:space="preserve">
+    <value>Week · {0} - {1} Ramadan</value>
+  </data>
+  <data name="Reports_MonthFull" xml:space="preserve">
+    <value>Ramadan {0}, complete</value>
+  </data>
+  <data name="Reports_MonthSoFar" xml:space="preserve">
+    <value>Ramadan {0} so far</value>
+  </data>
+  <data name="Reports_BeforeRamadan" xml:space="preserve">
+    <value>Reports appear once Ramadan starts and you log your first day.</value>
+  </data>
+  <data name="Reports_FastingDays" xml:space="preserve">
+    <value>Fasting days</value>
+  </data>
+  <data name="Reports_QuranPages" xml:space="preserve">
+    <value>Quran pages</value>
+  </data>
+  <data name="Reports_Congregation" xml:space="preserve">
+    <value>Congregational prayer</value>
+  </data>
+  <data name="Reports_Tarawih" xml:space="preserve">
+    <value>Tarawih</value>
+  </data>
+  <data name="Reports_FullCommitment" xml:space="preserve">
+    <value>Full commitment</value>
+  </data>
+  <data name="Reports_SomeNotLogged" xml:space="preserve">
+    <value>Some days aren't logged</value>
+  </data>
+  <data name="Reports_QadaDays" xml:space="preserve">
+    <value>{0} to make up</value>
+  </data>
+  <data name="Reports_AvgPages" xml:space="preserve">
+    <value>Average {0} pages a day</value>
+  </data>
+  <data name="Reports_Khatmas" xml:space="preserve">
+    <value>{0} completed</value>
+  </data>
+  <data name="Reports_PercentPrayers" xml:space="preserve">
+    <value>{0}% of prayers</value>
+  </data>
+  <data name="Reports_NightsOf" xml:space="preserve">
+    <value>{0} of {1} nights</value>
+  </data>
+  <data name="Count_Nights_One" xml:space="preserve">
+    <value>1 night</value>
+  </data>
+  <data name="Count_Nights_Two" xml:space="preserve">
+    <value>2 nights</value>
+  </data>
+  <data name="Count_Nights_Few" xml:space="preserve">
+    <value>{0} nights</value>
+  </data>
+  <data name="Count_Nights_Many" xml:space="preserve">
+    <value>{0} nights</value>
+  </data>
+  <data name="Reports_MissedNights" xml:space="preserve">
+    <value>Missed: night {0}</value>
+  </data>
+  <data name="Reports_UsualRakats" xml:space="preserve">
+    <value>Usually {0} rakats</value>
+  </data>
+  <data name="Reports_Heatmap" xml:space="preserve">
+    <value>Commitment map</value>
+  </data>
+  <data name="Reports_Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Reports_Partial" xml:space="preserve">
+    <value>Partial</value>
+  </data>
+  <data name="Reports_NotLogged" xml:space="preserve">
+    <value>Not logged</value>
+  </data>
+  <data name="Reports_PagesChart" xml:space="preserve">
+    <value>Daily Quran pages</value>
+  </data>
+  <data name="Reports_Read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Reports_Target" xml:space="preserve">
+    <value>Target wird</value>
+  </data>
+  <data name="Reports_NotesDay" xml:space="preserve">
+    <value>Notes for the day</value>
+  </data>
+  <data name="Reports_NotesWeek" xml:space="preserve">
+    <value>Notes for the week</value>
+  </data>
+  <data name="Reports_NotesMonth" xml:space="preserve">
+    <value>Notes for the month</value>
+  </data>
+  <data name="Reports_BestDayAll" xml:space="preserve">
+    <value>Best day: Ramadan {0}, you did every act of worship</value>
+  </data>
+  <data name="Reports_BestDay" xml:space="preserve">
+    <value>Best day: Ramadan {0}, {1} of {2} acts of worship</value>
+  </data>
+  <data name="Reports_FirstKhatma" xml:space="preserve">
+    <value>You completed the first khatma on Ramadan {0}</value>
+  </data>
+  <data name="Reports_BehindWird" xml:space="preserve">
+    <value>You fell behind on day {0} by {1}</value>
+  </data>
+  <data name="Reports_FastNote" xml:space="preserve">
+    <value>You fasted {0} days, with {1} to make up</value>
+  </data>
+  <data name="Reports_Weakest" xml:space="preserve">
+    <value>{0} was the least consistent: {1} of {2}</value>
+  </data>
+  <data name="Reports_KeepGoing" xml:space="preserve">
+    <value>Keep going, every logged day adds to your report.</value>
+  </data>
+  <data name="Reports_Goals" xml:space="preserve">
+    <value>Goals progress</value>
+  </data>
+  <data name="Reports_GoalsMonth" xml:space="preserve">
+    <value>Goals progress to the end of the month</value>
+  </data>
+  <data name="Reports_DaysOf" xml:space="preserve">
+    <value>{0} of {1} days</value>
+  </data>
+  <data name="Reports_NoGoals" xml:space="preserve">
+    <value>No active goals.</value>
+  </data>
+  <data name="Reports_EmptyTitle" xml:space="preserve">
+    <value>No data yet</value>
+  </data>
+  <data name="Reports_EmptyText" xml:space="preserve">
+    <value>Log your worship or Quran reading and your report will appear here.</value>
+  </data>
+  <data name="Reports_GoToWorship" xml:space="preserve">
+    <value>Log today's worship</value>
+  </data>
 </root>
