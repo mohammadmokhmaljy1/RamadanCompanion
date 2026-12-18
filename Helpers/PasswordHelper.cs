@@ -9,9 +9,11 @@ namespace RamadanCompanion.Helpers
     {
         public static readonly DependencyProperty BoundPasswordProperty =
             DependencyProperty.RegisterAttached("BoundPassword", typeof(string), typeof(PasswordHelper),
-                new FrameworkPropertyMetadata(string.Empty, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnBoundPasswordChanged));
+                // القيمة الافتراضية null (وليست "") حتى يُستدعى OnBoundPasswordChanged عند أول Binding بقيمة ""،
+                // وإلا لا يُربط حدث PasswordChanged أبداً ولا تصل كلمة المرور إلى الـ ViewModel
+                new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnBoundPasswordChanged));
 
-        public static string GetBoundPassword(DependencyObject obj) => (string)obj.GetValue(BoundPasswordProperty);
+        public static string GetBoundPassword(DependencyObject obj) => (string?)obj.GetValue(BoundPasswordProperty) ?? string.Empty;
         public static void SetBoundPassword(DependencyObject obj, string value) => obj.SetValue(BoundPasswordProperty, value);
 
         public static readonly DependencyProperty HasTextProperty =
