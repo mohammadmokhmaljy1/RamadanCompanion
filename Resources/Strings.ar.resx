@@ -981,4 +981,73 @@
   <data name="Goals_LogProgress" xml:space="preserve">
     <value>تسجيل تقدّم</value>
   </data>
+  <data name="Goals_EditTitle" xml:space="preserve">
+    <value>تعديل الهدف</value>
+  </data>
+  <data name="Goals_Updated" xml:space="preserve">
+    <value>تم تعديل «{0}».</value>
+  </data>
+  <data name="Goals_MenuLog" xml:space="preserve">
+    <value>تسجيل تقدّم</value>
+  </data>
+  <data name="Goals_MenuEdit" xml:space="preserve">
+    <value>تعديل الهدف</value>
+  </data>
+  <data name="Goals_MenuArchive" xml:space="preserve">
+    <value>أرشفة</value>
+  </data>
+  <data name="Goals_MenuRestore" xml:space="preserve">
+    <value>إلغاء الأرشفة</value>
+  </data>
+  <data name="Goals_MenuDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Goals_ProgressTitle" xml:space="preserve">
+    <value>تسجيل تقدّم</value>
+  </data>
+  <data name="Goals_AddToday" xml:space="preserve">
+    <value>أضف إلى تقدّم اليوم</value>
+  </data>
+  <data name="Goals_AddTotal" xml:space="preserve">
+    <value>أضف إلى تقدّمك</value>
+  </data>
+  <data name="Goals_TargetIs" xml:space="preserve">
+    <value>الهدف {0} {1}</value>
+  </data>
+  <data name="Goals_AfterSave" xml:space="preserve">
+    <value>بعد الحفظ</value>
+  </data>
+  <data name="Goals_WillCompleteToday" xml:space="preserve">
+    <value>يكتمل هدف اليوم</value>
+  </data>
+  <data name="Goals_WillComplete" xml:space="preserve">
+    <value>يكتمل الهدف</value>
+  </data>
+  <data name="Goals_SaveProgress" xml:space="preserve">
+    <value>حفظ التقدّم</value>
+  </data>
+  <data name="Goals_ProgressSaved" xml:space="preserve">
+    <value>تم حفظ التقدّم في «{0}».</value>
+  </data>
+  <data name="Goals_ProgressSavedDone" xml:space="preserve">
+    <value>أحسنت! وصلت إلى هدفك في «{0}».</value>
+  </data>
+  <data name="Goals_OnlyInRamadan" xml:space="preserve">
+    <value>يبدأ تسجيل التقدّم مع أول يوم من رمضان.</value>
+  </data>
+  <data name="Goals_Archived" xml:space="preserve">
+    <value>نُقل «{0}» إلى الأرشيف.</value>
+  </data>
+  <data name="Goals_Restored" xml:space="preserve">
+    <value>عاد «{0}» إلى الأهداف النشطة.</value>
+  </data>
+  <data name="Goals_DeleteTitle" xml:space="preserve">
+    <value>حذف الهدف؟</value>
+  </data>
+  <data name="Goals_DeleteText" xml:space="preserve">
+    <value>سيُحذف هدف «{0}» وكل سجلات التقدّم المرتبطة به. إن أردت الاحتفاظ به دون متابعة فاختر الأرشفة.</value>
+  </data>
+  <data name="Goals_Deleted" xml:space="preserve">
+    <value>تم حذف «{0}».</value>
+  </data>
 </root>

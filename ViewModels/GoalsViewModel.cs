@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -20,6 +20,7 @@ namespace RamadanCompanion.ViewModels
 
         [ObservableProperty] private string _errorMessage = string.Empty;
         [ObservableProperty] private string _infoMessage = string.Empty;
+        [ObservableProperty] private string _successMessage = string.Empty;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsEmpty))]
@@ -103,6 +104,13 @@ namespace RamadanCompanion.ViewModels
         // ---------- إضافة هدف ----------
 
         [ObservableProperty] private bool _isAddOpen;
+
+        // null = إضافة، وإلا تعديل هذا الهدف
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(DialogTitle))]
+        private GoalItemViewModel? _editingGoal;
+
+        public string DialogTitle => LanguageService.Get(EditingGoal is null ? "Goals_AddTitle" : "Goals_EditTitle");
         [ObservableProperty] private string _newTitle = string.Empty;
         [ObservableProperty] private string _newDescription = string.Empty;
 
@@ -147,6 +155,7 @@ namespace RamadanCompanion.ViewModels
             NewTitle = NewDescription = NewUnit = NewTarget = string.Empty;
             NewType = GoalRepository.CumulativeType;
             TitleError = UnitError = TargetError = string.Empty;
+            EditingGoal = null;
             IsAddOpen = true;
         }
 
@@ -180,12 +189,225 @@ namespace RamadanCompanion.ViewModels
 
             try
             {
-                await _goals.AddAsync(goal);
-                _all.Insert(0, new GoalItemViewModel(goal, Array.Empty<GoalProgress>(), CurrentDay, DaysCount));
-                ShowArchived = false;
-                SearchText = string.Empty;
+                if (EditingGoal is not null)
+                {
+                    goal.GoalId = EditingGoal.Goal.GoalId;
+                    goal.IsArchived = EditingGoal.Goal.IsArchived;
+                    goal.CreatedAt = EditingGoal.Goal.CreatedAt;
+                    await _goals.UpdateAsync(goal);
+                    int index = _all.IndexOf(EditingGoal);
+                    _all[index] = new GoalItemViewModel(goal, EditingGoal.Progress, CurrentDay, DaysCount);
+                    SuccessMessage = LanguageService.Format("Goals_Updated", goal.Title);
+                }
+                else
+                {
+                    await _goals.AddAsync(goal);
+                    _all.Insert(0, new GoalItemViewModel(goal, Array.Empty<GoalProgress>(), CurrentDay, DaysCount));
+                    ShowArchived = false;
+                    SearchText = string.Empty;
+                }
+
                 ApplyFilter();
                 IsAddOpen = false;
+                EditingGoal = null;
+            }
+            catch (Exception)
+            {
+                ErrorMessage = LanguageService.Get("Error_Database");
+            }
+        }
+
+        [RelayCommand]
+        private void OpenEdit(GoalItemViewModel? item)
+        {
+            if (item is null)
+            {
+                return;
+            }
+
+            var g = item.Goal;
+            NewTitle = g.Title;
+            NewDescription = g.Description ?? string.Empty;
+            NewType = g.GoalType;
+            NewUnit = g.Unit;
+            NewTarget = GoalItemViewModel.Num(g.TargetValue);
+            TitleError = UnitError = TargetError = string.Empty;
+            EditingGoal = item;
+            IsAddOpen = true;
+        }
+
+        // ---------- تسجيل تقدّم ----------
+
+        public record QuickAdd(string Text, int Value);
+
+        public ObservableCollection<QuickAdd> QuickAdds { get; } = new();
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ProgressPreviewText), nameof(ProgressPreviewPercent), nameof(ProgressLabel))]
+        private GoalItemViewModel? _progressGoal;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ProgressPreviewText), nameof(ProgressPreviewPercent))]
+        [NotifyCanExecuteChangedFor(nameof(SaveProgressCommand), nameof(DecreaseAmountCommand))]
+        private int _progressAmount = 1;
+
+        [ObservableProperty] private string _progressError = string.Empty;
+
+        public string ProgressLabel => ProgressGoal is null ? string.Empty
+            : LanguageService.Get(ProgressGoal.IsDaily ? "Goals_AddToday" : "Goals_AddTotal");
+
+        public string ProgressGoalSubtitle => ProgressGoal is null ? string.Empty
+            : $"{ProgressGoal.TypeText} · " + LanguageService.Format("Goals_TargetIs",
+                GoalItemViewModel.Num(ProgressGoal.Goal.TargetValue), ProgressGoal.Goal.Unit);
+
+        private decimal AfterSave => (ProgressGoal?.Current ?? 0) + ProgressAmount;
+
+        public double ProgressPreviewPercent => ProgressGoal is null || ProgressGoal.Goal.TargetValue <= 0 ? 0
+            : Math.Min(100, (double)(AfterSave / ProgressGoal.Goal.TargetValue) * 100);
+
+        public string ProgressPreviewText
+        {
+            get
+            {
+                if (ProgressGoal is null)
+                {
+                    return string.Empty;
+                }
+
+                string value = $"{GoalItemViewModel.Num(AfterSave)} / {GoalItemViewModel.Num(ProgressGoal.Goal.TargetValue)}";
+                return AfterSave >= ProgressGoal.Goal.TargetValue
+                    ? value + " · " + LanguageService.Get(ProgressGoal.IsDaily ? "Goals_WillCompleteToday" : "Goals_WillComplete")
+                    : value;
+            }
+        }
+
+        [RelayCommand]
+        private void OpenProgress(GoalItemViewModel? item)
+        {
+            if (item is null)
+            {
+                return;
+            }
+
+            if (AppState.Instance.DayInfo.Phase != RamadanPhase.During)
+            {
+                ErrorMessage = LanguageService.Get("Goals_OnlyInRamadan");
+                return;
+            }
+
+            ProgressGoal = item;
+            OnPropertyChanged(nameof(ProgressGoalSubtitle));
+            ProgressError = string.Empty;
+
+            // أزرار سريعة تناسب حجم الهدف
+            QuickAdds.Clear();
+            int[] steps = item.Goal.TargetValue >= 100 ? new[] { 10, 33, 100 } : item.Goal.TargetValue >= 20 ? new[] { 1, 5, 10 } : new[] { 1, 2, 5 };
+            foreach (int step in steps)
+            {
+                QuickAdds.Add(new QuickAdd($"+{step}", step));
+            }
+
+            ProgressAmount = steps[0];
+        }
+
+        [RelayCommand]
+        private void CloseProgress() => ProgressGoal = null;
+
+        [RelayCommand]
+        private void IncreaseAmount() => ProgressAmount = Math.Min(ProgressAmount + 1, 99_999);
+
+        [RelayCommand(CanExecute = nameof(CanDecreaseAmount))]
+        private void DecreaseAmount() => ProgressAmount--;
+
+        private bool CanDecreaseAmount() => ProgressAmount > 1;
+
+        [RelayCommand]
+        private void AddQuick(QuickAdd? quick)
+        {
+            if (quick is not null)
+            {
+                ProgressAmount = quick.Value;
+            }
+        }
+
+        private bool CanSaveProgress() => ProgressAmount > 0;
+
+        [RelayCommand(CanExecute = nameof(CanSaveProgress))]
+        private async Task SaveProgressAsync()
+        {
+            if (ProgressGoal is null)
+            {
+                return;
+            }
+
+            try
+            {
+                string title = ProgressGoal.Title;
+                bool completes = AfterSave >= ProgressGoal.Goal.TargetValue;
+                await _goals.AddProgressAsync(ProgressGoal.Goal.GoalId, AppState.Instance.DayInfo.Day, ProgressAmount);
+                ProgressGoal = null;
+                await LoadAsync();
+                SuccessMessage = LanguageService.Format(completes ? "Goals_ProgressSavedDone" : "Goals_ProgressSaved", title);
+            }
+            catch (Exception)
+            {
+                ProgressError = LanguageService.Get("Error_Database");
+            }
+        }
+
+        // ---------- الأرشفة والحذف ----------
+
+        [RelayCommand]
+        private async Task ToggleArchiveAsync(GoalItemViewModel? item)
+        {
+            if (item is null)
+            {
+                return;
+            }
+
+            try
+            {
+                bool archive = !item.Goal.IsArchived;
+                await _goals.SetArchivedAsync(item.Goal.GoalId, archive);
+                item.Goal.IsArchived = archive;
+                ApplyFilter();
+                SuccessMessage = LanguageService.Format(archive ? "Goals_Archived" : "Goals_Restored", item.Title);
+            }
+            catch (Exception)
+            {
+                ErrorMessage = LanguageService.Get("Error_Database");
+            }
+        }
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(DeleteText))]
+        private GoalItemViewModel? _deletingGoal;
+
+        public string DeleteText => DeletingGoal is null ? string.Empty
+            : LanguageService.Format("Goals_DeleteText", DeletingGoal.Title);
+
+        [RelayCommand]
+        private void AskDelete(GoalItemViewModel? item) => DeletingGoal = item;
+
+        [RelayCommand]
+        private void CancelDelete() => DeletingGoal = null;
+
+        [RelayCommand]
+        private async Task ConfirmDeleteAsync()
+        {
+            if (DeletingGoal is null)
+            {
+                return;
+            }
+
+            var item = DeletingGoal;
+            DeletingGoal = null;
+            try
+            {
+                await _goals.DeleteAsync(item.Goal.GoalId);
+                _all.Remove(item);
+                ApplyFilter();
+                SuccessMessage = LanguageService.Format("Goals_Deleted", item.Title);
             }
             catch (Exception)
             {

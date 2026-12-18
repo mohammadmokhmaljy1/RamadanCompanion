@@ -981,4 +981,73 @@ Error details:
   <data name="Goals_LogProgress" xml:space="preserve">
     <value>Log progress</value>
   </data>
+  <data name="Goals_EditTitle" xml:space="preserve">
+    <value>Edit goal</value>
+  </data>
+  <data name="Goals_Updated" xml:space="preserve">
+    <value>"{0}" updated.</value>
+  </data>
+  <data name="Goals_MenuLog" xml:space="preserve">
+    <value>Log progress</value>
+  </data>
+  <data name="Goals_MenuEdit" xml:space="preserve">
+    <value>Edit goal</value>
+  </data>
+  <data name="Goals_MenuArchive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Goals_MenuRestore" xml:space="preserve">
+    <value>Restore from archive</value>
+  </data>
+  <data name="Goals_MenuDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Goals_ProgressTitle" xml:space="preserve">
+    <value>Log progress</value>
+  </data>
+  <data name="Goals_AddToday" xml:space="preserve">
+    <value>Add to today's progress</value>
+  </data>
+  <data name="Goals_AddTotal" xml:space="preserve">
+    <value>Add to your progress</value>
+  </data>
+  <data name="Goals_TargetIs" xml:space="preserve">
+    <value>target {0} {1}</value>
+  </data>
+  <data name="Goals_AfterSave" xml:space="preserve">
+    <value>After saving</value>
+  </data>
+  <data name="Goals_WillCompleteToday" xml:space="preserve">
+    <value>completes today's goal</value>
+  </data>
+  <data name="Goals_WillComplete" xml:space="preserve">
+    <value>completes the goal</value>
+  </data>
+  <data name="Goals_SaveProgress" xml:space="preserve">
+    <value>Save progress</value>
+  </data>
+  <data name="Goals_ProgressSaved" xml:space="preserve">
+    <value>Progress saved for "{0}".</value>
+  </data>
+  <data name="Goals_ProgressSavedDone" xml:space="preserve">
+    <value>Well done! You reached your target for "{0}".</value>
+  </data>
+  <data name="Goals_OnlyInRamadan" xml:space="preserve">
+    <value>Progress can be logged from the first day of Ramadan.</value>
+  </data>
+  <data name="Goals_Archived" xml:space="preserve">
+    <value>"{0}" moved to the archive.</value>
+  </data>
+  <data name="Goals_Restored" xml:space="preserve">
+    <value>"{0}" is active again.</value>
+  </data>
+  <data name="Goals_DeleteTitle" xml:space="preserve">
+    <value>Delete the goal?</value>
+  </data>
+  <data name="Goals_DeleteText" xml:space="preserve">
+    <value>The goal "{0}" and all its progress records will be deleted. To keep it without following it, archive it instead.</value>
+  </data>
+  <data name="Goals_Deleted" xml:space="preserve">
+    <value>"{0}" deleted.</value>
+  </data>
 </root>

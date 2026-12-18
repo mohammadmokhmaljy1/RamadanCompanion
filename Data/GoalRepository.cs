@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using Microsoft.Data.SqlClient;
 using RamadanCompanion.Models;
 
@@ -95,6 +95,98 @@ namespace RamadanCompanion.Data
             goal.GoalId = (int)(await cmd.ExecuteScalarAsync())!;
             goal.CreatedAt = DateTime.Now;
             return goal.GoalId;
+        }
+
+        public async Task<bool> UpdateAsync(Goal goal)
+        {
+            const string sql = @"
+                UPDATE dbo.Goals
+                SET Title = @Title, Description = @Description, GoalType = @Type, Unit = @Unit, TargetValue = @Target
+                WHERE GoalId = @GoalId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@GoalId", SqlDbType.Int).Value = goal.GoalId;
+            cmd.Parameters.Add("@Title", SqlDbType.NVarChar, 100).Value = goal.Title;
+            cmd.Parameters.Add("@Description", SqlDbType.NVarChar, 300).Value = (object?)goal.Description ?? DBNull.Value;
+            cmd.Parameters.Add("@Type", SqlDbType.TinyInt).Value = goal.GoalType;
+            cmd.Parameters.Add("@Unit", SqlDbType.NVarChar, 30).Value = goal.Unit;
+            var target = cmd.Parameters.Add("@Target", SqlDbType.Decimal);
+            target.Precision = 10;
+            target.Scale = 2;
+            target.Value = goal.TargetValue;
+            return await cmd.ExecuteNonQueryAsync() == 1;
+        }
+
+        // تقدّم اليوم: سطر واحد لكل هدف ويوم، فنضيف القيمة إلى الموجود أو ننشئ السطر
+        public async Task AddProgressAsync(int goalId, int ramadanDay, decimal value)
+        {
+            const string sql = @"
+                MERGE dbo.GoalProgress WITH (HOLDLOCK) AS target
+                USING (SELECT @GoalId AS GoalId, @Day AS RamadanDay) AS source
+                    ON target.GoalId = source.GoalId AND target.RamadanDay = source.RamadanDay
+                WHEN MATCHED THEN
+                    UPDATE SET Value = target.Value + @Value, UpdatedAt = SYSDATETIME()
+                WHEN NOT MATCHED THEN
+                    INSERT (GoalId, RamadanDay, Value) VALUES (@GoalId, @Day, @Value);";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@GoalId", SqlDbType.Int).Value = goalId;
+            cmd.Parameters.Add("@Day", SqlDbType.TinyInt).Value = ramadanDay;
+            var v = cmd.Parameters.Add("@Value", SqlDbType.Decimal);
+            v.Precision = 10;
+            v.Scale = 2;
+            v.Value = value;
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        // الأرشفة (Soft Delete): نخفي الهدف من النشطة ونبقي سجلاته
+        public async Task SetArchivedAsync(int goalId, bool archived)
+        {
+            const string sql = "UPDATE dbo.Goals SET IsArchived = @Archived WHERE GoalId = @GoalId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@GoalId", SqlDbType.Int).Value = goalId;
+            cmd.Parameters.Add("@Archived", SqlDbType.Bit).Value = archived;
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        // الحذف النهائي: سجلات التقدّم أولاً ثم الهدف (بسبب المفتاح الأجنبي) داخل Transaction واحدة
+        public async Task DeleteAsync(int goalId)
+        {
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+            await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync();
+
+            try
+            {
+                await using (SqlCommand progress = new("DELETE FROM dbo.GoalProgress WHERE GoalId = @GoalId;", connection, transaction))
+                {
+                    progress.Parameters.Add("@GoalId", SqlDbType.Int).Value = goalId;
+                    await progress.ExecuteNonQueryAsync();
+                }
+
+                await using (SqlCommand goal = new("DELETE FROM dbo.Goals WHERE GoalId = @GoalId;", connection, transaction))
+                {
+                    goal.Parameters.Add("@GoalId", SqlDbType.Int).Value = goalId;
+                    await goal.ExecuteNonQueryAsync();
+                }
+
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
         }
     }
 }
