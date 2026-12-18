@@ -67,14 +67,16 @@ namespace RamadanCompanion.Views
 
         public async Task CompleteLoadingAnimationAsync()
         {
-            if (PART_ProgressFill.Width >= 239)
+            // نقرأ العرض الحالي قبل إيقاف الحركة، لأن Stop يعيد العرض إلى 0 فيقفز الشريط إلى البداية
+            double current = PART_ProgressFill.ActualWidth;
+            if (current >= 239)
                 return;
 
             _loadingStoryboard?.Stop(this);
 
             var finishAnimation = new DoubleAnimation
             {
-                From = PART_ProgressFill.Width,
+                From = current,
                 To = 240,
                 Duration = TimeSpan.FromMilliseconds(200),
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
