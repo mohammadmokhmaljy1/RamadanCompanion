@@ -1,4 +1,4 @@
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 using RamadanCompanion.Data;
 using RamadanCompanion.Models;
 
@@ -87,6 +87,9 @@ namespace RamadanCompanion.Services
                 // قيد UNIQUE على البريد (في حال سجّل شخص آخر بنفس البريد في نفس اللحظة)
                 return (SignUpResult.EmailExists, null);
             }
+
+            // التذكيرات الافتراضية (يحدّدها المشرف) تصبح إعدادات المستخدم الأولى
+            await new NotificationSettingsRepository().CopyDefaultsAsync(user.UserId);
 
             user.CreatedAt = DateTime.Now;
             return (SignUpResult.Success, user);

@@ -1716,4 +1716,55 @@
   <data name="Count_Results_Many" xml:space="preserve">
     <value>{0} نتيجة</value>
   </data>
+  <data name="Admin_RemindersSubtitle" xml:space="preserve">
+    <value>القيم التي تُنشأ بها إعدادات التذكير لكل مستخدم جديد</value>
+  </data>
+  <data name="Admin_ColReminderType" xml:space="preserve">
+    <value>نوع التذكير</value>
+  </data>
+  <data name="Admin_ColDefaultEnabled" xml:space="preserve">
+    <value>مفعّل افتراضياً</value>
+  </data>
+  <data name="Admin_ColTiming" xml:space="preserve">
+    <value>التوقيت</value>
+  </data>
+  <data name="Admin_ColSound" xml:space="preserve">
+    <value>تشغيل صوت</value>
+  </data>
+  <data name="Admin_Revert" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="Admin_SaveDefaults" xml:space="preserve">
+    <value>حفظ الافتراضيات</value>
+  </data>
+  <data name="Admin_RemindersNote" xml:space="preserve">
+    <value>التغيير يطبَّق على المستخدمين الجدد فقط، ولا يغيّر إعدادات المستخدمين الحاليين.</value>
+  </data>
+  <data name="Admin_RemindersSaved" xml:space="preserve">
+    <value>حُفظت الإعدادات الافتراضية، وستطبَّق على المستخدمين الجدد.</value>
+  </data>
+  <data name="Admin_RemindersLoadFailed" xml:space="preserve">
+    <value>تعذّر تحميل الإعدادات من الخادم. حاول مجدداً.</value>
+  </data>
+  <data name="Admin_ReminderEditName" xml:space="preserve">
+    <value>تعديل الاسم</value>
+  </data>
+  <data name="Admin_ReminderEditTitle" xml:space="preserve">
+    <value>تعديل «{0}»</value>
+  </data>
+  <data name="Admin_ReminderNameAr" xml:space="preserve">
+    <value>الاسم بالعربية</value>
+  </data>
+  <data name="Admin_ReminderNameEn" xml:space="preserve">
+    <value>الاسم بالإنجليزية</value>
+  </data>
+  <data name="Admin_ReminderNameHint" xml:space="preserve">
+    <value>يُحفظ الاسم مع «حفظ الافتراضيات».</value>
+  </data>
+  <data name="Admin_ReminderApply" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Admin_ReminderNameRequired" xml:space="preserve">
+    <value>الاسم بالعربية مطلوب</value>
+  </data>
 </root>

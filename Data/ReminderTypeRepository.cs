@@ -94,5 +94,43 @@ namespace RamadanCompanion.Data
                 DefaultPlaySound = reader.GetBoolean(playSoundOrdinal)
             };
         }
+
+        // للمشرف: حفظ الأسماء والقيم الافتراضية لكل الأنواع دفعة واحدة (Transaction)
+        public async Task UpdateDefaultsAsync(IEnumerable<ReminderType> types)
+        {
+            const string sql = @"
+                UPDATE dbo.ReminderTypes
+                SET NameAr = @NameAr, NameEn = @NameEn,
+                    DefaultEnabled = @Enabled, DefaultOffsetMinutes = @Offset,
+                    DefaultFixedTime = @FixedTime, DefaultPlaySound = @PlaySound
+                WHERE ReminderTypeId = @Id;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+            await using SqlTransaction transaction = (SqlTransaction)await connection.BeginTransactionAsync();
+
+            try
+            {
+                foreach (var type in types)
+                {
+                    await using SqlCommand cmd = new(sql, connection, transaction);
+                    cmd.Parameters.Add("@Id", SqlDbType.TinyInt).Value = type.ReminderTypeId;
+                    cmd.Parameters.Add("@NameAr", SqlDbType.NVarChar, 50).Value = type.NameAr;
+                    cmd.Parameters.Add("@NameEn", SqlDbType.NVarChar, 50).Value = (object?)type.NameEn ?? DBNull.Value;
+                    cmd.Parameters.Add("@Enabled", SqlDbType.Bit).Value = type.DefaultEnabled;
+                    cmd.Parameters.Add("@Offset", SqlDbType.SmallInt).Value = (object?)type.DefaultOffsetMinutes ?? DBNull.Value;
+                    cmd.Parameters.Add("@FixedTime", SqlDbType.Time).Value = (object?)type.DefaultFixedTime ?? DBNull.Value;
+                    cmd.Parameters.Add("@PlaySound", SqlDbType.Bit).Value = type.DefaultPlaySound;
+                    await cmd.ExecuteNonQueryAsync();
+                }
+
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
     }
 }

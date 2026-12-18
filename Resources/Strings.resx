@@ -1716,4 +1716,55 @@ Error details:
   <data name="Count_Results_Many" xml:space="preserve">
     <value>{0} results</value>
   </data>
+  <data name="Admin_RemindersSubtitle" xml:space="preserve">
+    <value>The values every new user's reminder settings start with</value>
+  </data>
+  <data name="Admin_ColReminderType" xml:space="preserve">
+    <value>Reminder type</value>
+  </data>
+  <data name="Admin_ColDefaultEnabled" xml:space="preserve">
+    <value>Enabled by default</value>
+  </data>
+  <data name="Admin_ColTiming" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="Admin_ColSound" xml:space="preserve">
+    <value>Play sound</value>
+  </data>
+  <data name="Admin_Revert" xml:space="preserve">
+    <value>Revert</value>
+  </data>
+  <data name="Admin_SaveDefaults" xml:space="preserve">
+    <value>Save defaults</value>
+  </data>
+  <data name="Admin_RemindersNote" xml:space="preserve">
+    <value>Changes apply to new users only and don't change existing users' settings.</value>
+  </data>
+  <data name="Admin_RemindersSaved" xml:space="preserve">
+    <value>Defaults saved. They will apply to new users.</value>
+  </data>
+  <data name="Admin_RemindersLoadFailed" xml:space="preserve">
+    <value>Couldn't load the settings from the server. Try again.</value>
+  </data>
+  <data name="Admin_ReminderEditName" xml:space="preserve">
+    <value>Edit name</value>
+  </data>
+  <data name="Admin_ReminderEditTitle" xml:space="preserve">
+    <value>Edit «{0}»</value>
+  </data>
+  <data name="Admin_ReminderNameAr" xml:space="preserve">
+    <value>Arabic name</value>
+  </data>
+  <data name="Admin_ReminderNameEn" xml:space="preserve">
+    <value>English name</value>
+  </data>
+  <data name="Admin_ReminderNameHint" xml:space="preserve">
+    <value>The name is saved with «Save defaults».</value>
+  </data>
+  <data name="Admin_ReminderApply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Admin_ReminderNameRequired" xml:space="preserve">
+    <value>The Arabic name is required</value>
+  </data>
 </root>

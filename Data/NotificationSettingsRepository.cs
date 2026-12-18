@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using Microsoft.Data.SqlClient;
 using RamadanCompanion.Models;
 
@@ -76,6 +76,24 @@ namespace RamadanCompanion.Data
                 await transaction.RollbackAsync();
                 throw;
             }
+        }
+
+        // مستخدم جديد: نسخ القيم الافتراضية التي حدّدها المشرف إلى إعداداته باستعلام واحد
+        public async Task CopyDefaultsAsync(int userId)
+        {
+            const string sql = @"
+                INSERT INTO dbo.NotificationSettings (UserId, ReminderTypeId, IsEnabled, OffsetMinutes, FixedTime, PlaySound)
+                SELECT @UserId, t.ReminderTypeId, t.DefaultEnabled, t.DefaultOffsetMinutes, t.DefaultFixedTime, t.DefaultPlaySound
+                FROM dbo.ReminderTypes t
+                WHERE NOT EXISTS (SELECT 1 FROM dbo.NotificationSettings n
+                                  WHERE n.UserId = @UserId AND n.ReminderTypeId = t.ReminderTypeId);";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            await cmd.ExecuteNonQueryAsync();
         }
     }
 }
