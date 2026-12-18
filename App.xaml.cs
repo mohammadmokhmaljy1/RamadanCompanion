@@ -38,7 +38,11 @@ namespace RamadanCompanion
 
                 ShutdownMode = ShutdownMode.OnLastWindowClose;
                 WindowService.ShowAuth();
-                splashWindow.Close();
+
+                if (splashWindow.IsVisible)
+                {
+                    splashWindow.Close();
+                }
             }
             catch (Exception ex)
             {
