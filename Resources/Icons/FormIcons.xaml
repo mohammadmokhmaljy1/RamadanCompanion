@@ -44,4 +44,5 @@
     <Geometry x:Key="IconGrid">M3,3 H10 V10 H3 Z M14,3 H21 V10 H14 Z M14,14 H21 V21 H14 Z M3,14 H10 V21 H3 Z</Geometry>
     <Geometry x:Key="IconMessage">M21,15 A2,2 0 0 1 19,17 H7 L3,21 V5 A2,2 0 0 1 5,3 H19 A2,2 0 0 1 21,5 Z</Geometry>
     <Geometry x:Key="IconTrend">M23,6 L13.5,15.5 L8.5,10.5 L1,18 M17,6 H23 V12</Geometry>
+    <Geometry x:Key="IconEye">M1,12 C1,12 5,4 12,4 C19,4 23,12 23,12 C23,12 19,20 12,20 C5,20 1,12 1,12 Z M9,12 A3,3 0 1 0 15,12 A3,3 0 1 0 9,12 Z</Geometry>
 </ResourceDictionary>

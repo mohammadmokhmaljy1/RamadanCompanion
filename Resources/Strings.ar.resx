@@ -1449,4 +1449,118 @@
   <data name="Login_NotAdmin" xml:space="preserve">
     <value>هذا الحساب ليس حساب مشرف.</value>
   </data>
+  <data name="Admin_SeasonsSubtitle" xml:space="preserve">
+    <value>بداية كل موسم وعدد أيامه، ويُحسب منها يوم رمضان</value>
+  </data>
+  <data name="Admin_SeasonAdd" xml:space="preserve">
+    <value>إضافة موسم</value>
+  </data>
+  <data name="Admin_SeasonSearch" xml:space="preserve">
+    <value>ابحث بالسنة الهجرية</value>
+  </data>
+  <data name="Admin_ColSeason" xml:space="preserve">
+    <value>الموسم</value>
+  </data>
+  <data name="Admin_ColStart" xml:space="preserve">
+    <value>تاريخ البداية</value>
+  </data>
+  <data name="Admin_ColDays" xml:space="preserve">
+    <value>عدد الأيام</value>
+  </data>
+  <data name="Admin_ColStatus" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Admin_ColUsers" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Admin_ColActions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="Season_StatusCurrent" xml:space="preserve">
+    <value>الحالي</value>
+  </data>
+  <data name="Season_StatusUpcoming" xml:space="preserve">
+    <value>قادم</value>
+  </data>
+  <data name="Season_StatusEnded" xml:space="preserve">
+    <value>منتهٍ</value>
+  </data>
+  <data name="Admin_SeasonEdit" xml:space="preserve">
+    <value>تعديل الموسم</value>
+  </data>
+  <data name="Admin_SeasonView" xml:space="preserve">
+    <value>عرض الموسم</value>
+  </data>
+  <data name="Admin_SeasonDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Admin_SeasonNoResults" xml:space="preserve">
+    <value>لا يوجد موسم بهذه السنة</value>
+  </data>
+  <data name="Admin_SeasonsNote" xml:space="preserve">
+    <value>يعتمد التطبيق على الموسم الحالي لحساب يوم رمضان والأيام المتبقية للورد.</value>
+  </data>
+  <data name="Admin_SeasonAddTitle" xml:space="preserve">
+    <value>إضافة موسم رمضان</value>
+  </data>
+  <data name="Admin_SeasonEditTitle" xml:space="preserve">
+    <value>تعديل رمضان {0}</value>
+  </data>
+  <data name="Admin_SeasonViewTitle" xml:space="preserve">
+    <value>رمضان {0}</value>
+  </data>
+  <data name="Admin_SeasonYear" xml:space="preserve">
+    <value>السنة الهجرية</value>
+  </data>
+  <data name="Admin_SeasonStart" xml:space="preserve">
+    <value>تاريخ البداية (ميلادي)</value>
+  </data>
+  <data name="Admin_Days29" xml:space="preserve">
+    <value>29 يوماً</value>
+  </data>
+  <data name="Admin_Days30" xml:space="preserve">
+    <value>30 يوماً</value>
+  </data>
+  <data name="Admin_SeasonDateHint" xml:space="preserve">
+    <value>يمكن تعديل البداية لاحقاً إذا أُعلن الهلال بيوم مختلف.</value>
+  </data>
+  <data name="Admin_SeasonLinkedHint" xml:space="preserve">
+    <value>هذا الموسم مرتبط ببيانات المستخدمين، لذلك يمكن تعديل تاريخ بدايته فقط.</value>
+  </data>
+  <data name="Admin_SeasonSave" xml:space="preserve">
+    <value>حفظ الموسم</value>
+  </data>
+  <data name="Admin_SeasonYearInvalid" xml:space="preserve">
+    <value>أدخل سنة هجرية بين 1400 و1600</value>
+  </data>
+  <data name="Admin_SeasonYearExists" xml:space="preserve">
+    <value>موسم رمضان {0} موجود مسبقاً</value>
+  </data>
+  <data name="Admin_SeasonDateRequired" xml:space="preserve">
+    <value>اختر تاريخ البداية</value>
+  </data>
+  <data name="Admin_SeasonAdded" xml:space="preserve">
+    <value>تمت إضافة موسم رمضان {0}.</value>
+  </data>
+  <data name="Admin_SeasonUpdated" xml:space="preserve">
+    <value>تم تعديل موسم رمضان {0}.</value>
+  </data>
+  <data name="Admin_SeasonDeleted" xml:space="preserve">
+    <value>تم حذف موسم رمضان {0}.</value>
+  </data>
+  <data name="Admin_SeasonDeleteTitle" xml:space="preserve">
+    <value>حذف هذا الموسم؟</value>
+  </data>
+  <data name="Admin_SeasonDeleteText" xml:space="preserve">
+    <value>سيُحذف موسم رمضان {0} مع أدعيته اليومية، ولا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Admin_SeasonBlockedTitle" xml:space="preserve">
+    <value>لا يمكن حذف هذا الموسم</value>
+  </data>
+  <data name="Admin_SeasonLinkedCurrent" xml:space="preserve">
+    <value>موسم رمضان {0} هو الموسم الحالي، ومرتبط بـ {1} مستخدماً وخطط ختمات وسجلات عبادات. يمكنك تعديل تاريخ بدايته فقط.</value>
+  </data>
+  <data name="Admin_SeasonLinked" xml:space="preserve">
+    <value>موسم رمضان {0} مرتبط بـ {1} مستخدماً وخطط ختمات وسجلات عبادات أو أهداف. يمكنك تعديل تاريخ بدايته فقط.</value>
+  </data>
 </root>
