@@ -168,4 +168,13 @@
   <data name="Common_Logout" xml:space="preserve">
     <value>تسجيل الخروج</value>
   </data>
+  <data name="Prayer_NoConnection" xml:space="preserve">
+    <value>لا يوجد اتصال بالإنترنت. تعذّر جلب المواقيت.</value>
+  </data>
+  <data name="Prayer_InvalidCity" xml:space="preserve">
+    <value>لم نجد مواقيت لهذه المدينة. تأكد من اسم المدينة والبلد.</value>
+  </data>
+  <data name="Home_TempFajr" xml:space="preserve">
+    <value>موعد الفجر اليوم في دمشق: {0}</value>
+  </data>
 </root>

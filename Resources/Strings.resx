@@ -168,4 +168,13 @@ Error details:
   <data name="Common_Logout" xml:space="preserve">
     <value>Sign out</value>
   </data>
+  <data name="Prayer_NoConnection" xml:space="preserve">
+    <value>No internet connection. Could not fetch prayer times.</value>
+  </data>
+  <data name="Prayer_InvalidCity" xml:space="preserve">
+    <value>Could not find prayer times for this city. Check the city and country names.</value>
+  </data>
+  <data name="Home_TempFajr" xml:space="preserve">
+    <value>Fajr today in Damascus: {0}</value>
+  </data>
 </root>
