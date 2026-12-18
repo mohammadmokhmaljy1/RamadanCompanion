@@ -1197,4 +1197,22 @@ Error details:
   <data name="Reports_GoToWorship" xml:space="preserve">
     <value>Log today's worship</value>
   </data>
+  <data name="Db_Error_NoServer" xml:space="preserve">
+    <value>Could not reach SQL Server LocalDB. Make sure it is installed and running (sqllocaldb start MSSQLLocalDB), or change the connection string in appsettings.json.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoDatabase" xml:space="preserve">
+    <value>The RamadanCompanionDb database does not exist yet. Run Database\01_CreateTables.sql then Database\02_SeedData.sql.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoTables" xml:space="preserve">
+    <value>The database exists but its tables are missing. Run Database\01_CreateTables.sql then Database\02_SeedData.sql.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoSeed" xml:space="preserve">
+    <value>The database has no reference data yet. Run Database\02_SeedData.sql.</value>
+  </data>
 </root>
