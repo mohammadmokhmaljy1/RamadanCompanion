@@ -33,7 +33,10 @@ namespace RamadanCompanion
             try
             {
                 // فحص الاتصال بقاعدة البيانات والتأكد من جاهزية جدول ReminderTypes
-                _ = await DbHelper.TestReminderTypesCountAsync();
+                if (await DbHelper.TestReminderTypesCountAsync() == 0)
+                {
+                    throw new DatabaseNotSeededException();
+                }
 
                 await splashWindow.CompleteLoadingAnimationAsync();
 
@@ -57,8 +60,9 @@ namespace RamadanCompanion
             {
                 splashWindow.Close();
 
+                // رسالة تشرح السبب وخطوة الحل (تثبيت LocalDB، تشغيل السكربتات...)
                 MessageBox.Show(
-                    LanguageService.Format("Db_ErrorStartup", ex.Message),
+                    LanguageService.Format(DbHelper.StartupErrorKey(ex), ex.Message),
                     LanguageService.Get("Db_ErrorTitle"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
