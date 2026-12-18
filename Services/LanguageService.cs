@@ -14,8 +14,11 @@ namespace RamadanCompanion.Services
         public const string Arabic = "ar";
         public const string English = "en";
 
-        private static readonly ResourceManager _strings =
-            new("RamadanCompanion.Resources.Strings", typeof(LanguageService).Assembly);
+        private static ResourceManager _strings => RamadanCompanion.Resources.Strings.ResourceManager;
+
+        // لغة الواجهة الحالية. لا نعتمد على CultureInfo.CurrentUICulture لأن تغييرها داخل OnStartup (دالة async)
+        // لا يبقى بعد أول await، فترجع الأوامر اللاحقة إلى لغة Windows
+        private static CultureInfo _culture = new(Arabic);
 
         [ObservableProperty]
         private string _currentLanguage = Arabic;
@@ -40,6 +43,7 @@ namespace RamadanCompanion.Services
         {
             string lang = language == English ? English : Arabic;
             var culture = new CultureInfo(lang);
+            _culture = culture;
 
             CultureInfo.CurrentUICulture = culture;
             CultureInfo.DefaultThreadCurrentUICulture = culture;
@@ -67,7 +71,7 @@ namespace RamadanCompanion.Services
         // لجلب نص مترجم من داخل الـ ViewModels
         public static string Get(string key)
         {
-            return _strings.GetString(key, CultureInfo.CurrentUICulture) ?? key;
+            return _strings.GetString(key, _culture) ?? key;
         }
 
         // اسم الشهر الميلادي بلغة الواجهة (شباط/فبراير...)
