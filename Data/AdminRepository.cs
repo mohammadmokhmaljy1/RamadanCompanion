@@ -1,10 +1,13 @@
-using System.Data;
+﻿using System.Data;
 using Microsoft.Data.SqlClient;
 
 namespace RamadanCompanion.Data
 {
     // أرقام لوحة تحكم المشرف
     public record DashboardStats(int UsersCount, int NewThisWeek, int ActiveToday, int DuasCount, IReadOnlyList<byte> DaysWithoutDua);
+
+    // ملخص نشاط مستخدم في موسم (لصفحة تفاصيل المستخدم)
+    public record UserSeasonSummary(int Pages, int FastedDays, int LoggedDays, int Goals, int CompletedGoals);
 
     // مستخدم في قائمة «أحدث المسجّلين»
     public record RecentUser(int UserId, string FullName, string? City, DateTime CreatedAt);
@@ -124,6 +127,54 @@ namespace RamadanCompanion.Data
             }
 
             return users;
+        }
+
+        // نشاط مستخدم في موسم: الصفحات المقروءة، أيام الصيام، أيام التسجيل، والأهداف
+        public async Task<UserSeasonSummary> GetUserSummaryAsync(int userId, int seasonId)
+        {
+            const string sql = @"
+                SELECT ISNULL(SUM(r.PagesCount), 0)
+                FROM dbo.QuranReadingLogs r
+                JOIN dbo.QuranPlans p ON p.PlanId = r.PlanId
+                WHERE p.UserId = @UserId AND p.SeasonId = @SeasonId;
+
+                SELECT COUNT(CASE WHEN Fasted = 1 THEN 1 END), COUNT(1)
+                FROM dbo.DailyWorshipLogs
+                WHERE UserId = @UserId AND SeasonId = @SeasonId;
+
+                SELECT COUNT(1),
+                       COUNT(CASE WHEN g.GoalType = 2
+                                   AND (SELECT ISNULL(SUM(gp.Value), 0) FROM dbo.GoalProgress gp WHERE gp.GoalId = g.GoalId) >= g.TargetValue
+                                  THEN 1 END)
+                FROM dbo.Goals g
+                WHERE g.UserId = @UserId AND g.SeasonId = @SeasonId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            cmd.Parameters.Add("@SeasonId", SqlDbType.Int).Value = seasonId;
+
+            await using SqlDataReader reader = await cmd.ExecuteReaderAsync();
+            int pages = await ReadCountAsync(reader);
+            await reader.NextResultAsync();
+            int fasted = 0, logged = 0;
+            if (await reader.ReadAsync())
+            {
+                fasted = reader.GetInt32(0);
+                logged = reader.GetInt32(1);
+            }
+
+            await reader.NextResultAsync();
+            int goals = 0, completed = 0;
+            if (await reader.ReadAsync())
+            {
+                goals = reader.GetInt32(0);
+                completed = reader.GetInt32(1);
+            }
+
+            return new UserSeasonSummary(pages, fasted, logged, goals, completed);
         }
     }
 }

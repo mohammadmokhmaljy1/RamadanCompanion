@@ -1626,4 +1626,94 @@ Error details:
   <data name="Admin_DuaSaved" xml:space="preserve">
     <value>The dua of day {0} has been saved.</value>
   </data>
+  <data name="Admin_UsersSearch" xml:space="preserve">
+    <value>Search by name or email</value>
+  </data>
+  <data name="Admin_AllCities" xml:space="preserve">
+    <value>All cities</value>
+  </data>
+  <data name="Admin_ColUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Admin_ColJoined" xml:space="preserve">
+    <value>Signed up</value>
+  </data>
+  <data name="Admin_ColLastSeen" xml:space="preserve">
+    <value>Last activity</value>
+  </data>
+  <data name="Admin_UserActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Admin_UserDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Admin_UserDetails" xml:space="preserve">
+    <value>User details</value>
+  </data>
+  <data name="Admin_UsersNoResults" xml:space="preserve">
+    <value>No user matches your search</value>
+  </data>
+  <data name="Admin_UsersNoResultsHint" xml:space="preserve">
+    <value>Check the name or email, or clear the search to see all users.</value>
+  </data>
+  <data name="Admin_ClearSearch" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="Admin_UserSeasonActivity" xml:space="preserve">
+    <value>Activity in Ramadan {0}</value>
+  </data>
+  <data name="Admin_UserPages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Admin_UserFasting" xml:space="preserve">
+    <value>Fasting days</value>
+  </data>
+  <data name="Admin_UserGoals" xml:space="preserve">
+    <value>Goals</value>
+  </data>
+  <data name="Admin_UserGoalsCompleted" xml:space="preserve">
+    <value>Completed cumulative goals: {0}</value>
+  </data>
+  <data name="Admin_UserPrivacy" xml:space="preserve">
+    <value>The admin can't see the password. They can only disable the account.</value>
+  </data>
+  <data name="Admin_DisableAccount" xml:space="preserve">
+    <value>Disable account</value>
+  </data>
+  <data name="Admin_EnableAccount" xml:space="preserve">
+    <value>Enable account</value>
+  </data>
+  <data name="Admin_UserDisabledMsg" xml:space="preserve">
+    <value>{0}'s account has been disabled. They can no longer sign in.</value>
+  </data>
+  <data name="Admin_UserEnabledMsg" xml:space="preserve">
+    <value>{0}'s account has been enabled.</value>
+  </data>
+  <data name="Common_Comma" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Count_Users_One" xml:space="preserve">
+    <value>1 registered user</value>
+  </data>
+  <data name="Count_Users_Two" xml:space="preserve">
+    <value>2 registered users</value>
+  </data>
+  <data name="Count_Users_Few" xml:space="preserve">
+    <value>{0} registered users</value>
+  </data>
+  <data name="Count_Users_Many" xml:space="preserve">
+    <value>{0} registered users</value>
+  </data>
+  <data name="Count_Results_One" xml:space="preserve">
+    <value>1 result</value>
+  </data>
+  <data name="Count_Results_Two" xml:space="preserve">
+    <value>2 results</value>
+  </data>
+  <data name="Count_Results_Few" xml:space="preserve">
+    <value>{0} results</value>
+  </data>
+  <data name="Count_Results_Many" xml:space="preserve">
+    <value>{0} results</value>
+  </data>
 </root>

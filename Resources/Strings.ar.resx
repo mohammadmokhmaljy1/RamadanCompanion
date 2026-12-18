@@ -1626,4 +1626,94 @@
   <data name="Admin_DuaSaved" xml:space="preserve">
     <value>تم حفظ دعاء اليوم {0}.</value>
   </data>
+  <data name="Admin_UsersSearch" xml:space="preserve">
+    <value>ابحث بالاسم أو البريد</value>
+  </data>
+  <data name="Admin_AllCities" xml:space="preserve">
+    <value>كل المدن</value>
+  </data>
+  <data name="Admin_ColUser" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="Admin_ColJoined" xml:space="preserve">
+    <value>تاريخ التسجيل</value>
+  </data>
+  <data name="Admin_ColLastSeen" xml:space="preserve">
+    <value>آخر نشاط</value>
+  </data>
+  <data name="Admin_UserActive" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Admin_UserDisabled" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
+  <data name="Admin_UserDetails" xml:space="preserve">
+    <value>تفاصيل المستخدم</value>
+  </data>
+  <data name="Admin_UsersNoResults" xml:space="preserve">
+    <value>لا يوجد مستخدم بهذا الاسم</value>
+  </data>
+  <data name="Admin_UsersNoResultsHint" xml:space="preserve">
+    <value>تأكد من كتابة الاسم أو البريد بشكل صحيح، أو امسح البحث لعرض كل المستخدمين.</value>
+  </data>
+  <data name="Admin_ClearSearch" xml:space="preserve">
+    <value>مسح البحث</value>
+  </data>
+  <data name="Admin_UserSeasonActivity" xml:space="preserve">
+    <value>نشاط موسم رمضان {0}</value>
+  </data>
+  <data name="Admin_UserPages" xml:space="preserve">
+    <value>صفحة</value>
+  </data>
+  <data name="Admin_UserFasting" xml:space="preserve">
+    <value>يوم صيام</value>
+  </data>
+  <data name="Admin_UserGoals" xml:space="preserve">
+    <value>أهداف</value>
+  </data>
+  <data name="Admin_UserGoalsCompleted" xml:space="preserve">
+    <value>الأهداف التراكمية المكتملة: {0}</value>
+  </data>
+  <data name="Admin_UserPrivacy" xml:space="preserve">
+    <value>لا يرى المشرف كلمة المرور، ويمكنه تعطيل الحساب فقط.</value>
+  </data>
+  <data name="Admin_DisableAccount" xml:space="preserve">
+    <value>تعطيل الحساب</value>
+  </data>
+  <data name="Admin_EnableAccount" xml:space="preserve">
+    <value>تفعيل الحساب</value>
+  </data>
+  <data name="Admin_UserDisabledMsg" xml:space="preserve">
+    <value>تم تعطيل حساب {0}، ولن يستطيع تسجيل الدخول.</value>
+  </data>
+  <data name="Admin_UserEnabledMsg" xml:space="preserve">
+    <value>تم تفعيل حساب {0}.</value>
+  </data>
+  <data name="Common_Comma" xml:space="preserve">
+    <value>، </value>
+  </data>
+  <data name="Count_Users_One" xml:space="preserve">
+    <value>مستخدم واحد مسجّل</value>
+  </data>
+  <data name="Count_Users_Two" xml:space="preserve">
+    <value>مستخدمان مسجّلان</value>
+  </data>
+  <data name="Count_Users_Few" xml:space="preserve">
+    <value>{0} مستخدمين مسجّلين</value>
+  </data>
+  <data name="Count_Users_Many" xml:space="preserve">
+    <value>{0} مستخدماً مسجّلاً</value>
+  </data>
+  <data name="Count_Results_One" xml:space="preserve">
+    <value>نتيجة واحدة</value>
+  </data>
+  <data name="Count_Results_Two" xml:space="preserve">
+    <value>نتيجتان</value>
+  </data>
+  <data name="Count_Results_Few" xml:space="preserve">
+    <value>{0} نتائج</value>
+  </data>
+  <data name="Count_Results_Many" xml:space="preserve">
+    <value>{0} نتيجة</value>
+  </data>
 </root>

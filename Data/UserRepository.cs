@@ -170,5 +170,59 @@ namespace RamadanCompanion.Data
 
             return await cmd.ExecuteNonQueryAsync() == 1;
         }
+
+        // للمشرف: كل المستخدمين العاديين مع موقعهم (بدون كلمة المرور)
+        public async Task<List<AdminUser>> GetUsersForAdminAsync()
+        {
+            const string sql = @"
+                SELECT u.UserId, u.FullName, u.Email, u.PreferredLanguage, u.IsActive, u.CreatedAt, u.LastLoginAt,
+                       s.Country, s.City, s.CalculationMethod, s.HijriAdjustment
+                FROM dbo.Users u
+                LEFT JOIN dbo.UserSettings s ON s.UserId = u.UserId
+                WHERE u.Role = N'User'
+                ORDER BY u.CreatedAt DESC;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            await using SqlDataReader reader = await cmd.ExecuteReaderAsync();
+
+            var users = new List<AdminUser>();
+            while (await reader.ReadAsync())
+            {
+                users.Add(new AdminUser
+                {
+                    UserId = reader.GetInt32(0),
+                    FullName = reader.GetString(1),
+                    Email = reader.GetString(2),
+                    PreferredLanguage = reader.IsDBNull(3) ? null : reader.GetString(3).Trim(),
+                    IsActive = reader.GetBoolean(4),
+                    CreatedAt = reader.GetDateTime(5),
+                    LastLoginAt = reader.IsDBNull(6) ? null : reader.GetDateTime(6),
+                    Country = reader.IsDBNull(7) ? null : reader.GetString(7),
+                    City = reader.IsDBNull(8) ? null : reader.GetString(8),
+                    CalculationMethod = reader.IsDBNull(9) ? null : reader.GetByte(9),
+                    HijriAdjustment = reader.IsDBNull(10) ? null : reader.GetInt16(10)
+                });
+            }
+
+            return users;
+        }
+
+        // المشرف يعطّل الحساب أو يعيد تفعيله (لا يحذفه)
+        public async Task<bool> SetActiveAsync(int userId, bool isActive)
+        {
+            const string sql = "UPDATE dbo.Users SET IsActive = @IsActive WHERE UserId = @UserId AND Role = N'User';";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            cmd.Parameters.Add("@IsActive", SqlDbType.Bit).Value = isActive;
+
+            return await cmd.ExecuteNonQueryAsync() == 1;
+        }
     }
 }
