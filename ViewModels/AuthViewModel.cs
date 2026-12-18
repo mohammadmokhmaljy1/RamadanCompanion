@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using RamadanCompanion.Models;
 using RamadanCompanion.Services;
 
@@ -15,9 +15,27 @@ namespace RamadanCompanion.ViewModels
             ShowLogin();
         }
 
-        public void ShowSignUp() => CurrentViewModel = new SignUpViewModel(this);
+        public void ShowSignUp()
+        {
+            IsAdminLogin = false;
+            CurrentViewModel = new SignUpViewModel(this);
+        }
 
-        public void ShowLogin(string? email = null) => CurrentViewModel = new LoginViewModel(this, email);
+        // شاشة دخول المشرفين تأخذ النافذة كاملة (بدون اللوحة الزخرفية)
+        [ObservableProperty]
+        private bool _isAdminLogin;
+
+        public void ShowLogin(string? email = null)
+        {
+            IsAdminLogin = false;
+            CurrentViewModel = new LoginViewModel(this, email);
+        }
+
+        public void ShowAdminLogin()
+        {
+            IsAdminLogin = true;
+            CurrentViewModel = new LoginViewModel(this, adminOnly: true);
+        }
 
         // بعد إنشاء الحساب ندخل المستخدم مباشرة ونكمل إلى الإعداد الأولي
         public async Task OnSignedUpAsync(User user)

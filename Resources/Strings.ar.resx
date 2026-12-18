@@ -1317,4 +1317,136 @@
   <data name="Settings_LogoutText" xml:space="preserve">
     <value>ستتوقف التذكيرات على هذا الجهاز حتى تسجّل الدخول مرة أخرى. بياناتك محفوظة في حسابك.</value>
   </data>
+  <data name="Admin_Badge" xml:space="preserve">
+    <value>لوحة المشرف</value>
+  </data>
+  <data name="Admin_Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="Admin_DashboardSubtitle" xml:space="preserve">
+    <value>نظرة عامة على الموسم الحالي</value>
+  </data>
+  <data name="Admin_Seasons" xml:space="preserve">
+    <value>مواسم رمضان</value>
+  </data>
+  <data name="Admin_Duas" xml:space="preserve">
+    <value>الأدعية اليومية</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Admin_Reminders" xml:space="preserve">
+    <value>التذكيرات الافتراضية</value>
+  </data>
+  <data name="Admin_StatUsers" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Admin_StatActive" xml:space="preserve">
+    <value>نشطون اليوم</value>
+  </data>
+  <data name="Admin_StatSeason" xml:space="preserve">
+    <value>الموسم الحالي</value>
+  </data>
+  <data name="Admin_StatDuas" xml:space="preserve">
+    <value>الأدعية اليومية</value>
+  </data>
+  <data name="Admin_NewThisWeek" xml:space="preserve">
+    <value>+{0} هذا الأسبوع</value>
+  </data>
+  <data name="Admin_ActivePercent" xml:space="preserve">
+    <value>{0}% من المستخدمين</value>
+  </data>
+  <data name="Admin_SeasonName" xml:space="preserve">
+    <value>رمضان {0}</value>
+  </data>
+  <data name="Admin_SeasonDay" xml:space="preserve">
+    <value>اليوم {0} من {1}</value>
+  </data>
+  <data name="Admin_SeasonStarts" xml:space="preserve">
+    <value>يبدأ {0}</value>
+  </data>
+  <data name="Admin_SeasonEnded" xml:space="preserve">
+    <value>انتهى الموسم</value>
+  </data>
+  <data name="Admin_NoSeason" xml:space="preserve">
+    <value>لم يُضف أي موسم بعد</value>
+  </data>
+  <data name="Admin_DuasComplete" xml:space="preserve">
+    <value>دعاء لكل يوم</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_One" xml:space="preserve">
+    <value>يوم واحد بلا دعاء</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Two" xml:space="preserve">
+    <value>يومان بلا دعاء</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Few" xml:space="preserve">
+    <value>{0} أيام بلا دعاء</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Many" xml:space="preserve">
+    <value>{0} يوماً بلا دعاء</value>
+  </data>
+  <data name="Admin_DuasWarning" xml:space="preserve">
+    <value>الأيام {0} بلا دعاء بعد. سيظهر للمستخدم نص افتراضي إن لم يُضَف.</value>
+  </data>
+  <data name="Admin_DaysRange" xml:space="preserve">
+    <value>({0} يوماً)</value>
+  </data>
+  <data name="Common_And" xml:space="preserve">
+    <value> و</value>
+  </data>
+  <data name="Admin_AddDuas" xml:space="preserve">
+    <value>إضافة الأدعية</value>
+  </data>
+  <data name="Admin_ActiveChart" xml:space="preserve">
+    <value>المستخدمون النشطون يومياً</value>
+  </data>
+  <data name="Admin_ChartEmpty" xml:space="preserve">
+    <value>يظهر الرسم عند بدء رمضان وبدء المستخدمين بالتسجيل.</value>
+  </data>
+  <data name="Admin_RecentUsers" xml:space="preserve">
+    <value>أحدث المسجّلين</value>
+  </data>
+  <data name="Admin_NoUsers" xml:space="preserve">
+    <value>لا يوجد مستخدمون بعد</value>
+  </data>
+  <data name="Admin_NoCity" xml:space="preserve">
+    <value>لم يحدد المدينة</value>
+  </data>
+  <data name="Ago_Now" xml:space="preserve">
+    <value>الآن</value>
+  </data>
+  <data name="Ago_Minutes" xml:space="preserve">
+    <value>قبل {0} د</value>
+  </data>
+  <data name="Ago_Hour" xml:space="preserve">
+    <value>قبل ساعة</value>
+  </data>
+  <data name="Ago_Hours" xml:space="preserve">
+    <value>قبل {0} س</value>
+  </data>
+  <data name="Ago_Yesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="Ago_Days" xml:space="preserve">
+    <value>قبل {0} أيام</value>
+  </data>
+  <data name="AdminLogin_Title" xml:space="preserve">
+    <value>دخول المشرفين</value>
+  </data>
+  <data name="AdminLogin_Subtitle" xml:space="preserve">
+    <value>إدارة مواسم رمضان والأدعية اليومية والمستخدمين</value>
+  </data>
+  <data name="AdminLogin_Note" xml:space="preserve">
+    <value>هذه الصفحة للمشرفين فقط، ولا تظهر في تطبيق المستخدم</value>
+  </data>
+  <data name="AdminLogin_BackToUser" xml:space="preserve">
+    <value>العودة إلى دخول المستخدمين</value>
+  </data>
+  <data name="Login_AdminLink" xml:space="preserve">
+    <value>دخول المشرفين</value>
+  </data>
+  <data name="Login_NotAdmin" xml:space="preserve">
+    <value>هذا الحساب ليس حساب مشرف.</value>
+  </data>
 </root>

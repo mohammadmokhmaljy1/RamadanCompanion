@@ -1,4 +1,4 @@
-<UserControl x:Class="RamadanCompanion.Views.Controls.AlertBanner"
+﻿<UserControl x:Class="RamadanCompanion.Views.Controls.AlertBanner"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Name="Root">
@@ -20,7 +20,8 @@
             <Button x:Name="PART_Action" Grid.Column="2" Margin="12,0,0,0"
                     Style="{StaticResource LinkButton}"
                     Content="{Binding ActionText, ElementName=Root}"
-                    Command="{Binding ActionCommand, ElementName=Root}" />
+                    Command="{Binding ActionCommand, ElementName=Root}"
+                    CommandParameter="{Binding ActionCommandParameter, ElementName=Root}" />
         </Grid>
     </Border>
 </UserControl>

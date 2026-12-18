@@ -1317,4 +1317,136 @@ Error details:
   <data name="Settings_LogoutText" xml:space="preserve">
     <value>Reminders on this device will stop until you log in again. Your data stays saved in your account.</value>
   </data>
+  <data name="Admin_Badge" xml:space="preserve">
+    <value>Admin panel</value>
+  </data>
+  <data name="Admin_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Admin_DashboardSubtitle" xml:space="preserve">
+    <value>An overview of the current season</value>
+  </data>
+  <data name="Admin_Seasons" xml:space="preserve">
+    <value>Ramadan seasons</value>
+  </data>
+  <data name="Admin_Duas" xml:space="preserve">
+    <value>Daily duas</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Admin_Reminders" xml:space="preserve">
+    <value>Default reminders</value>
+  </data>
+  <data name="Admin_StatUsers" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Admin_StatActive" xml:space="preserve">
+    <value>Active today</value>
+  </data>
+  <data name="Admin_StatSeason" xml:space="preserve">
+    <value>Current season</value>
+  </data>
+  <data name="Admin_StatDuas" xml:space="preserve">
+    <value>Daily duas</value>
+  </data>
+  <data name="Admin_NewThisWeek" xml:space="preserve">
+    <value>+{0} this week</value>
+  </data>
+  <data name="Admin_ActivePercent" xml:space="preserve">
+    <value>{0}% of users</value>
+  </data>
+  <data name="Admin_SeasonName" xml:space="preserve">
+    <value>Ramadan {0}</value>
+  </data>
+  <data name="Admin_SeasonDay" xml:space="preserve">
+    <value>Day {0} of {1}</value>
+  </data>
+  <data name="Admin_SeasonStarts" xml:space="preserve">
+    <value>Starts {0}</value>
+  </data>
+  <data name="Admin_SeasonEnded" xml:space="preserve">
+    <value>The season has ended</value>
+  </data>
+  <data name="Admin_NoSeason" xml:space="preserve">
+    <value>No season added yet</value>
+  </data>
+  <data name="Admin_DuasComplete" xml:space="preserve">
+    <value>A dua for every day</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_One" xml:space="preserve">
+    <value>One day without a dua</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Two" xml:space="preserve">
+    <value>Two days without a dua</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Few" xml:space="preserve">
+    <value>{0} days without a dua</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Many" xml:space="preserve">
+    <value>{0} days without a dua</value>
+  </data>
+  <data name="Admin_DuasWarning" xml:space="preserve">
+    <value>Days {0} have no dua yet. Users will see a default text until one is added.</value>
+  </data>
+  <data name="Admin_DaysRange" xml:space="preserve">
+    <value>({0} days)</value>
+  </data>
+  <data name="Common_And" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="Admin_AddDuas" xml:space="preserve">
+    <value>Add duas</value>
+  </data>
+  <data name="Admin_ActiveChart" xml:space="preserve">
+    <value>Daily active users</value>
+  </data>
+  <data name="Admin_ChartEmpty" xml:space="preserve">
+    <value>The chart appears once Ramadan starts and users begin logging.</value>
+  </data>
+  <data name="Admin_RecentUsers" xml:space="preserve">
+    <value>Latest sign-ups</value>
+  </data>
+  <data name="Admin_NoUsers" xml:space="preserve">
+    <value>No users yet</value>
+  </data>
+  <data name="Admin_NoCity" xml:space="preserve">
+    <value>No city yet</value>
+  </data>
+  <data name="Ago_Now" xml:space="preserve">
+    <value>Just now</value>
+  </data>
+  <data name="Ago_Minutes" xml:space="preserve">
+    <value>{0} min ago</value>
+  </data>
+  <data name="Ago_Hour" xml:space="preserve">
+    <value>An hour ago</value>
+  </data>
+  <data name="Ago_Hours" xml:space="preserve">
+    <value>{0} h ago</value>
+  </data>
+  <data name="Ago_Yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="Ago_Days" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="AdminLogin_Title" xml:space="preserve">
+    <value>Admin sign-in</value>
+  </data>
+  <data name="AdminLogin_Subtitle" xml:space="preserve">
+    <value>Manage Ramadan seasons, daily duas and users</value>
+  </data>
+  <data name="AdminLogin_Note" xml:space="preserve">
+    <value>This page is for admins only and does not appear in the user app</value>
+  </data>
+  <data name="AdminLogin_BackToUser" xml:space="preserve">
+    <value>Back to user sign-in</value>
+  </data>
+  <data name="Login_AdminLink" xml:space="preserve">
+    <value>Admin sign-in</value>
+  </data>
+  <data name="Login_NotAdmin" xml:space="preserve">
+    <value>This account is not an admin account.</value>
+  </data>
 </root>

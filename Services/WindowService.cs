@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using RamadanCompanion.Views;
 
 namespace RamadanCompanion.Services
@@ -31,15 +31,34 @@ namespace RamadanCompanion.Services
                 return;
             }
 
+            // المشرف له نافذته الخاصة ولا يحتاج الإعداد الأولي
+            if (SessionService.IsAdmin)
+            {
+                ShowAdmin();
+                return;
+            }
+
             bool hasSettings = await new Data.UserSettingsRepository().ExistsAsync(SessionService.CurrentUser.UserId);
 
-            if (!hasSettings && !SessionService.IsAdmin)
+            if (!hasSettings)
             {
                 ShowOnboarding();
                 return;
             }
 
             ShowMain();
+        }
+
+        // لوحة المشرف: لا تُفتح إلا لحساب Role = 'Admin'
+        public static void ShowAdmin()
+        {
+            if (!SessionService.IsAdmin)
+            {
+                ShowAuth();
+                return;
+            }
+
+            SwitchTo(new Views.Admin.AdminWindow());
         }
 
         public static void ShowOnboarding() => SwitchTo(new OnboardingWindow());

@@ -1,0 +1,97 @@
+<UserControl x:Class="RamadanCompanion.Views.Admin.AdminDashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             xmlns:controls="clr-namespace:RamadanCompanion.Views.Controls"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF">
+    <StackPanel>
+        <controls:AlertBanner Kind="Danger" Margin="0,0,0,20" Message="{Binding ErrorMessage}" />
+
+        <!-- بطاقات الأرقام -->
+        <UniformGrid Rows="1" Margin="-10,0">
+            <controls:StatCard Margin="10,0" Title="{lex:Loc Admin_StatUsers}" Value="{Binding UsersText}" Hint="{Binding UsersHint}"
+                               Icon="{StaticResource IconUsers}" IconBrush="{StaticResource Primary300Brush}" IconBackground="{StaticResource PrimarySubtleBrush}" />
+            <controls:StatCard Margin="10,0" Title="{lex:Loc Admin_StatActive}" Value="{Binding ActiveText}" Hint="{Binding ActiveHint}"
+                               Icon="{StaticResource IconTrend}" IconBrush="{StaticResource Primary300Brush}" IconBackground="{StaticResource PrimarySubtleBrush}" />
+            <controls:StatCard Margin="10,0" Title="{lex:Loc Admin_StatSeason}" Value="{Binding SeasonText}" Hint="{Binding SeasonHint}"
+                               Icon="{StaticResource IconMoon}" IconBrush="{StaticResource Gold400Brush}" IconBackground="{StaticResource GoldSubtleBrush}" />
+            <controls:StatCard Margin="10,0" Title="{lex:Loc Admin_StatDuas}" Value="{Binding DuasText}" Hint="{Binding DuasHint}"
+                               Icon="{StaticResource IconMessage}" IconBrush="{StaticResource Info500Brush}" IconBackground="{StaticResource InfoSubtleBrush}" />
+        </UniformGrid>
+
+        <!-- تنبيه الأدعية الناقصة -->
+        <controls:AlertBanner Kind="Info" Margin="0,20,0,0" Message="{Binding DuasWarning}"
+                              ActionText="{lex:Loc Admin_AddDuas}"
+                              ActionCommand="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                              ActionCommandParameter="Duas" />
+
+        <Grid Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- المستخدمون النشطون يومياً -->
+            <Border Style="{StaticResource CardBorder}" VerticalAlignment="Top">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,16">
+                        <Border DockPanel.Dock="Right" Style="{StaticResource BadgeBorder}" VerticalAlignment="Center"
+                                Visibility="{Binding SeasonBadge, Converter={StaticResource ToVisibility}}">
+                            <TextBlock Text="{Binding SeasonBadge}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" />
+                        </Border>
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="18" Height="18" Margin="0,0,8,0">
+                                <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconChart}" />
+                            </Viewbox>
+                            <TextBlock Style="{StaticResource SectionTitleText}" Text="{lex:Loc Admin_ActiveChart}" />
+                        </StackPanel>
+                    </DockPanel>
+                    <lvc:CartesianChart Height="220" FlowDirection="LeftToRight"
+                                        Series="{Binding ActiveSeries}" XAxes="{Binding XAxes}" YAxes="{Binding YAxes}"
+                                        LegendPosition="Hidden" TooltipPosition="Hidden"
+                                        Visibility="{Binding HasChart, Converter={StaticResource BoolToVisibility}}" />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,40" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                               Text="{lex:Loc Admin_ChartEmpty}"
+                               Visibility="{Binding HasChart, Converter={StaticResource ToVisibilityInverted}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- أحدث المسجّلين -->
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}" VerticalAlignment="Top">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <Viewbox Width="18" Height="18" Margin="0,0,8,0">
+                            <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconUsers}" />
+                        </Viewbox>
+                        <TextBlock Style="{StaticResource SectionTitleText}" Text="{lex:Loc Admin_RecentUsers}" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding RecentUsers}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,8" Padding="12,8" CornerRadius="10" Background="{StaticResource SurfaceInputBrush}">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Left" Width="34" Height="34" CornerRadius="17" BorderThickness="1"
+                                                Background="{StaticResource GoldSubtleBrush}" BorderBrush="{StaticResource Gold600Brush}">
+                                            <TextBlock Text="{Binding Initials}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource Gold300Brush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding When}" FontSize="11" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource TextMutedBrush}" />
+                                        <StackPanel Margin="10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding City}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,20" HorizontalAlignment="Center"
+                               Text="{lex:Loc Admin_NoUsers}"
+                               Visibility="{Binding RecentUsers.Count, Converter={StaticResource ToVisibilityInverted}}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

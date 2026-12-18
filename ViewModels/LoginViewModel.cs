@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Data.SqlClient;
 using RamadanCompanion.Services;
@@ -24,10 +24,14 @@ namespace RamadanCompanion.ViewModels
         [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
         private bool _isBusy;
 
-        public LoginViewModel(AuthViewModel shell, string? email = null)
+        // دخول المشرفين: نفس المنطق، لكن يُرفض أي حساب ليس Admin
+        public bool AdminOnly { get; }
+
+        public LoginViewModel(AuthViewModel shell, string? email = null, bool adminOnly = false)
         {
             _shell = shell;
             _email = email ?? string.Empty;
+            AdminOnly = adminOnly;
         }
 
         partial void OnEmailChanged(string value) => ErrorMessage = string.Empty;
@@ -62,7 +66,13 @@ namespace RamadanCompanion.ViewModels
                         ErrorMessage = LanguageService.Get("Login_Disabled");
                         break;
                     default:
-                        await _shell.OnLoggedInAsync(user!, RememberMe);
+                        if (AdminOnly && user!.Role != "Admin")
+                        {
+                            ErrorMessage = LanguageService.Get("Login_NotAdmin");
+                            break;
+                        }
+
+                        await _shell.OnLoggedInAsync(user!, RememberMe && !AdminOnly);
                         break;
                 }
             }
@@ -81,5 +91,11 @@ namespace RamadanCompanion.ViewModels
 
         [RelayCommand]
         private void GoToSignUp() => _shell.ShowSignUp();
+
+        [RelayCommand]
+        private void GoToAdminLogin() => _shell.ShowAdminLogin();
+
+        [RelayCommand]
+        private void GoToUserLogin() => _shell.ShowLogin();
     }
 }

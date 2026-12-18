@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -28,6 +28,11 @@ namespace RamadanCompanion.Views.Controls
         public Geometry? Icon { get => (Geometry?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
         public string ActionText { get => (string)GetValue(ActionTextProperty); set => SetValue(ActionTextProperty, value); }
         public ICommand? ActionCommand { get => (ICommand?)GetValue(ActionCommandProperty); set => SetValue(ActionCommandProperty, value); }
+
+        public static readonly DependencyProperty ActionCommandParameterProperty =
+            DependencyProperty.Register(nameof(ActionCommandParameter), typeof(object), typeof(AlertBanner), new PropertyMetadata(null));
+
+        public object? ActionCommandParameter { get => GetValue(ActionCommandParameterProperty); set => SetValue(ActionCommandParameterProperty, value); }
 
         public AlertBanner()
         {
