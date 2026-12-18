@@ -1,0 +1,65 @@
+<UserControl x:Class="RamadanCompanion.Views.Controls.AuthHeroPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             xmlns:services="clr-namespace:RamadanCompanion.Services"
+             FlowDirection="LeftToRight"
+             ClipToBounds="True">
+    <!-- اللوحة الزخرفية في شاشات الدخول والإعداد: تدرّج أخضر، نقش هندسي، فوانيس، وهلال -->
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0.3,0" EndPoint="0.7,1">
+                <GradientStop Color="#1A5A44" Offset="0" />
+                <GradientStop Color="#0F3328" Offset="0.55" />
+                <GradientStop Color="#081712" Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Rectangle Fill="{StaticResource GeometricStarPatternBrush}" Opacity="0.6" IsHitTestVisible="False" />
+
+        <!-- توهج ذهبي خلف الهلال -->
+        <Ellipse Width="420" Height="420" Margin="0,-160,0,0" IsHitTestVisible="False"
+                 HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#55D2A747" Offset="0" />
+                    <GradientStop Color="#00D2A747" Offset="1" />
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- الفوانيس المعلّقة -->
+        <Canvas IsHitTestVisible="False">
+            <Image Source="{StaticResource LanternIconImage}" Width="56" Height="112" Stretch="Fill" Canvas.Left="100" Canvas.Top="-6" />
+            <Image Source="{StaticResource LanternIconImage}" Width="76" Height="152" Stretch="Fill" Canvas.Left="535" Canvas.Top="-6" />
+            <Image Source="{StaticResource LanternIconImage}" Width="46" Height="92" Stretch="Fill" Canvas.Left="610" Canvas.Top="-6" />
+        </Canvas>
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40,0">
+            <Viewbox Width="150" Height="150" Margin="0,0,0,40">
+                <Path Data="{StaticResource CrescentLogoGeometry}" Fill="{StaticResource Gold400Brush}"
+                      Effect="{StaticResource GlowGoldEffect}" />
+            </Viewbox>
+            <TextBlock Text="{lex:Loc Hero_Title}"
+                       HorizontalAlignment="Center"
+                       FontSize="40" FontWeight="Bold"
+                       Foreground="{StaticResource Gold400Brush}" />
+            <TextBlock Text="شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ"
+                       HorizontalAlignment="Center"
+                       Margin="0,14,0,0"
+                       FlowDirection="RightToLeft"
+                       FontFamily="{StaticResource QuranFont}"
+                       FontSize="24"
+                       Foreground="{StaticResource TextPrimaryBrush}" />
+            <TextBlock Text="{lex:Loc Hero_Subtitle}"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       MaxWidth="460"
+                       Margin="0,14,0,0"
+                       FlowDirection="{Binding FlowDirection, Source={x:Static services:LanguageService.Instance}}"
+                       FontSize="15"
+                       Foreground="{StaticResource TextSecondaryBrush}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -36,11 +36,8 @@ namespace RamadanCompanion
 
                 await splashWindow.CompleteLoadingAnimationAsync();
 
-                var mainWindow = new MainWindow();
-                MainWindow = mainWindow;
-                ShutdownMode = ShutdownMode.OnMainWindowClose;
-
-                mainWindow.Show();
+                ShutdownMode = ShutdownMode.OnLastWindowClose;
+                WindowService.ShowAuth();
                 splashWindow.Close();
             }
             catch (Exception ex)

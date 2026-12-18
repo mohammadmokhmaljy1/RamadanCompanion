@@ -127,10 +127,16 @@ GO
 /* =========================================================
    5. حساب المشرف (Users - Role = 'Admin')
    ========================================================= */
--- TODO: توليد تشفير كلمة المرور (Hash) حقيقياً في مهمة إنشاء الحساب
+-- كلمة المرور الافتراضية للمشرف: Admin@12345 (مشفّرة بـ BCrypt). غيّرها بعد أول دخول.
 IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Role = N'Admin')
 BEGIN
     INSERT INTO dbo.Users (FullName, Email, PasswordHash, Role, PreferredLanguage, IsActive)
-    VALUES (N'مشرف النظام', N'admin@ramadancompanion.local', N'TODO_PLACEHOLDER_HASH', N'Admin', 'ar', 1);
+    VALUES (N'مشرف النظام', N'admin@ramadancompanion.local', N'$2a$11$f2GxB90relHdl52pvYfuIuFLeLss.FnXGFmL.EBDuTCY9gl/FLx9q', N'Admin', 'ar', 1);
 END
+GO
+
+-- تحديث القواعد القديمة التي ما زال فيها الـ Hash المؤقت
+UPDATE dbo.Users
+SET PasswordHash = N'$2a$11$f2GxB90relHdl52pvYfuIuFLeLss.FnXGFmL.EBDuTCY9gl/FLx9q'
+WHERE Role = N'Admin' AND PasswordHash = N'TODO_PLACEHOLDER_HASH';
 GO
