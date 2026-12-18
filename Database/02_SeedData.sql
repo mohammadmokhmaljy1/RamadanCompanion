@@ -50,14 +50,14 @@ DELETE FROM dbo.ReminderTypes WHERE ReminderTypeId > 8;
 GO
 
 /* =========================================================
-   2. أسباب عدم الصيام (FastMissReasons) - بالعربية فقط
+   2. أسباب عدم الصيام (FastMissReasons) بالعربية والإنكليزية
    ========================================================= */
 MERGE dbo.FastMissReasons AS target
 USING (VALUES
-    (CAST(1 AS TINYINT), N'مرض',       NULL),
-    (CAST(2 AS TINYINT), N'سفر',       NULL),
-    (CAST(3 AS TINYINT), N'عذر شرعي', NULL),
-    (CAST(4 AS TINYINT), N'أخرى',      NULL)
+    (CAST(1 AS TINYINT), N'مرض',       N'Illness'),
+    (CAST(2 AS TINYINT), N'سفر',       N'Travel'),
+    (CAST(3 AS TINYINT), N'عذر شرعي', N'Religious excuse'),
+    (CAST(4 AS TINYINT), N'أخرى',      N'Other')
 ) AS source (FastMissReasonId, NameAr, NameEn)
 ON target.FastMissReasonId = source.FastMissReasonId
 WHEN MATCHED THEN

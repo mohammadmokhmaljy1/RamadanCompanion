@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -14,6 +14,12 @@ namespace RamadanCompanion.Views.Controls
 
         public static readonly DependencyProperty DecreaseCommandProperty =
             DependencyProperty.Register(nameof(DecreaseCommand), typeof(ICommand), typeof(Counter));
+
+        // يُمرَّر إلى الأمرين، فيمكن لأمر واحد أن يخدم عدة عدّادات (مثل التراويح والقيام)
+        public static readonly DependencyProperty CommandParameterProperty =
+            DependencyProperty.Register(nameof(CommandParameter), typeof(object), typeof(Counter));
+
+        public object? CommandParameter { get => GetValue(CommandParameterProperty); set => SetValue(CommandParameterProperty, value); }
 
         public object Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
         public ICommand? IncreaseCommand { get => (ICommand?)GetValue(IncreaseCommandProperty); set => SetValue(IncreaseCommandProperty, value); }

@@ -759,4 +759,118 @@
   <data name="Quran_AddKhatma" xml:space="preserve">
     <value>إضافة ختمة جديدة</value>
   </data>
+  <data name="Worship_Subtitle" xml:space="preserve">
+    <value>سجّل ما أنجزته اليوم، غالباً بعد التراويح</value>
+  </data>
+  <data name="Worship_OnlyInRamadan" xml:space="preserve">
+    <value>يبدأ تسجيل العبادات مع أول يوم من رمضان.</value>
+  </data>
+  <data name="Worship_DayLabel" xml:space="preserve">
+    <value>رمضان</value>
+  </data>
+  <data name="Worship_TodayDone" xml:space="preserve">
+    <value>إنجاز اليوم</value>
+  </data>
+  <data name="Worship_DoneOf" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
+  <data name="Worship_Fasting" xml:space="preserve">
+    <value>الصيام</value>
+  </data>
+  <data name="Worship_Fasted" xml:space="preserve">
+    <value>صائم اليوم</value>
+  </data>
+  <data name="Worship_NotFasted" xml:space="preserve">
+    <value>لم أصُم اليوم</value>
+  </data>
+  <data name="Worship_Reason" xml:space="preserve">
+    <value>سبب عدم الصيام</value>
+  </data>
+  <data name="Worship_ReasonPlaceholder" xml:space="preserve">
+    <value>اختر السبب</value>
+  </data>
+  <data name="Worship_ReasonRequired" xml:space="preserve">
+    <value>اختر السبب قبل الحفظ</value>
+  </data>
+  <data name="Worship_QadaNote" xml:space="preserve">
+    <value>سيُضاف هذا اليوم إلى قائمة القضاء في التقرير الشهري.</value>
+  </data>
+  <data name="Worship_Congregation" xml:space="preserve">
+    <value>صلاة الجماعة</value>
+  </data>
+  <data name="Worship_CongOf" xml:space="preserve">
+    <value>{0} من 5 صلوات</value>
+  </data>
+  <data name="Worship_Tarawih" xml:space="preserve">
+    <value>التراويح</value>
+  </data>
+  <data name="Worship_Rakats" xml:space="preserve">
+    <value>عدد الركعات</value>
+  </data>
+  <data name="Worship_TarawihNote" xml:space="preserve">
+    <value>تراويح الليلة تُحسب ليوم {0} لأن اليوم يتغيّر بعد أذان العشاء.</value>
+  </data>
+  <data name="Worship_Qiyam" xml:space="preserve">
+    <value>قيام الليل</value>
+  </data>
+  <data name="Worship_Nawafil" xml:space="preserve">
+    <value>النوافل والسنن الرواتب</value>
+  </data>
+  <data name="Worship_Adhkar" xml:space="preserve">
+    <value>الأذكار</value>
+  </data>
+  <data name="Worship_AdhkarSub" xml:space="preserve">
+    <value>الصباح والمساء</value>
+  </data>
+  <data name="Worship_Morning" xml:space="preserve">
+    <value>أذكار الصباح</value>
+  </data>
+  <data name="Worship_Evening" xml:space="preserve">
+    <value>أذكار المساء</value>
+  </data>
+  <data name="Worship_AfterFajr" xml:space="preserve">
+    <value>بعد الفجر</value>
+  </data>
+  <data name="Worship_AfterAsr" xml:space="preserve">
+    <value>بعد العصر</value>
+  </data>
+  <data name="Worship_Sadaqah" xml:space="preserve">
+    <value>الصدقة</value>
+  </data>
+  <data name="Worship_SadaqahNone" xml:space="preserve">
+    <value>لم تُسجَّل بعد</value>
+  </data>
+  <data name="Worship_SadaqahDone" xml:space="preserve">
+    <value>تصدّقت اليوم</value>
+  </data>
+  <data name="Worship_Save" xml:space="preserve">
+    <value>حفظ سجل اليوم</value>
+  </data>
+  <data name="Worship_Revert" xml:space="preserve">
+    <value>تراجع عن التغييرات</value>
+  </data>
+  <data name="Worship_LastSaved" xml:space="preserve">
+    <value>آخر حفظ: {0}</value>
+  </data>
+  <data name="Worship_NotSavedYet" xml:space="preserve">
+    <value>لم يُحفظ هذا اليوم بعد</value>
+  </data>
+  <data name="Worship_Saved" xml:space="preserve">
+    <value>تم حفظ سجل يوم {0}. أنجزت {1} من {2} عبادات.</value>
+  </data>
+  <data name="Home_WorshipTitle" xml:space="preserve">
+    <value>عبادات اليوم</value>
+  </data>
+  <data name="Home_LogWorship" xml:space="preserve">
+    <value>سجّل عباداتك</value>
+  </data>
+  <data name="Worship_Rakats8" xml:space="preserve">
+    <value>8 ركعات</value>
+  </data>
+  <data name="Worship_Rakats11" xml:space="preserve">
+    <value>11 ركعة</value>
+  </data>
+  <data name="Worship_Rakats20" xml:space="preserve">
+    <value>20 ركعة</value>
+  </data>
 </root>

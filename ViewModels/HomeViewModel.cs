@@ -25,6 +25,9 @@ namespace RamadanCompanion.ViewModels
 
     public record PrepareItem(string Title, string Subtitle, bool IsDone);
 
+    // سطر في بطاقة «عبادات اليوم»
+    public record WorshipSummaryRow(string Name, string Value, bool IsDone);
+
     public partial class HomeViewModel : PageViewModel
     {
         private readonly DailyDuaRepository _duas = new();
@@ -69,6 +72,11 @@ namespace RamadanCompanion.ViewModels
         [ObservableProperty] private string _wirdText = string.Empty;
         [ObservableProperty] private string _wirdHint = string.Empty;
         [ObservableProperty] private double _wirdProgress;
+
+        // بطاقة عبادات اليوم
+        public ObservableCollection<WorshipSummaryRow> WorshipRows { get; } = new();
+        [ObservableProperty] private string _worshipDoneText = string.Empty;
+        [ObservableProperty] private double _worshipPercent;
 
         // حالة «قبل رمضان»
         private RamadanDayInfo? _dayInfo;
@@ -119,7 +127,43 @@ namespace RamadanCompanion.ViewModels
             BuildPrayers();
             _ = LoadDuaAsync();
             _ = LoadWirdAsync();
+            _ = LoadWorshipAsync();
         }
+
+        private async Task LoadWorshipAsync()
+        {
+            var state = AppState.Instance;
+            var info = state.DayInfo;
+            WorshipRows.Clear();
+            if (SessionService.CurrentUser is null || state.Season is null || info.Phase != RamadanPhase.During)
+            {
+                return;
+            }
+
+            Models.DailyWorshipLog? log = null;
+            try
+            {
+                log = await new DailyWorshipLogRepository().GetAsync(SessionService.CurrentUser.UserId, state.Season.SeasonId, info.Day);
+            }
+            catch (Exception)
+            {
+            }
+
+            int done = WorshipSummary.DoneCount(log);
+            WorshipDoneText = LanguageService.Format("Worship_DoneOf", done, WorshipSummary.ItemsCount);
+            WorshipPercent = done * 100.0 / WorshipSummary.ItemsCount;
+
+            int cong = log is null ? 0 : WorshipSummary.CongregationCount(log);
+            WorshipRows.Add(new WorshipSummaryRow(LanguageService.Get("Worship_Fasting"), string.Empty, log?.Fasted == true));
+            WorshipRows.Add(new WorshipSummaryRow(LanguageService.Get("Worship_Congregation"), $"{cong} / 5", cong > 0));
+            WorshipRows.Add(new WorshipSummaryRow(LanguageService.Get("Worship_Tarawih"), Rakats(log?.TarawihRakats), log?.TarawihRakats > 0));
+            WorshipRows.Add(new WorshipSummaryRow(LanguageService.Get("Worship_Qiyam"), Rakats(log?.QiyamRakats), log?.QiyamRakats > 0));
+            WorshipRows.Add(new WorshipSummaryRow(LanguageService.Get("Worship_Nawafil"), Rakats(log?.NawafilRakats), log?.NawafilRakats > 0));
+            WorshipRows.Add(new WorshipSummaryRow(LanguageService.Get("Worship_Adhkar"), string.Empty, log is not null && (log.MorningAdhkar || log.EveningAdhkar)));
+            WorshipRows.Add(new WorshipSummaryRow(LanguageService.Get("Worship_Sadaqah"), string.Empty, log?.Sadaqah == true));
+        }
+
+        private static string Rakats(byte? n) => n is > 0 ? n.Value.ToString() : string.Empty;
 
         private async Task LoadWirdAsync()
         {
