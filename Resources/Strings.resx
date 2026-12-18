@@ -873,4 +873,112 @@ Error details:
   <data name="Worship_Rakats20" xml:space="preserve">
     <value>20 rakats</value>
   </data>
+  <data name="Goals_Subtitle" xml:space="preserve">
+    <value>Personal goals you set and follow all month</value>
+  </data>
+  <data name="Goals_TabActive" xml:space="preserve">
+    <value>Active ({0})</value>
+  </data>
+  <data name="Goals_TabArchived" xml:space="preserve">
+    <value>Archived ({0})</value>
+  </data>
+  <data name="Goals_Search" xml:space="preserve">
+    <value>Search your goals</value>
+  </data>
+  <data name="Goals_Add" xml:space="preserve">
+    <value>Add goal</value>
+  </data>
+  <data name="Goals_TypeDaily" xml:space="preserve">
+    <value>Daily, repeating</value>
+  </data>
+  <data name="Goals_TypeCumulative" xml:space="preserve">
+    <value>Cumulative over the month</value>
+  </data>
+  <data name="Goals_TypeDailyHint" xml:space="preserve">
+    <value>Resets every day</value>
+  </data>
+  <data name="Goals_TypeCumulativeHint" xml:space="preserve">
+    <value>Adds up until the end of the month</value>
+  </data>
+  <data name="Goals_Value" xml:space="preserve">
+    <value>{0} / {1} {2}</value>
+  </data>
+  <data name="Goals_ValueToday" xml:space="preserve">
+    <value>{0} / {1} {2} today</value>
+  </data>
+  <data name="Goals_Done" xml:space="preserve">
+    <value>Goal completed</value>
+  </data>
+  <data name="Goals_DoneToday" xml:space="preserve">
+    <value>Completed today</value>
+  </data>
+  <data name="Goals_Streak" xml:space="preserve">
+    <value>{0} in a row</value>
+  </data>
+  <data name="Goals_LeftPerDay" xml:space="preserve">
+    <value>{0} {1} left · {2} a day</value>
+  </data>
+  <data name="Goals_NoProgress" xml:space="preserve">
+    <value>No progress logged yet</value>
+  </data>
+  <data name="Goals_LastLog" xml:space="preserve">
+    <value>Last logged: {0}</value>
+  </data>
+  <data name="Goals_Today" xml:space="preserve">
+    <value>today</value>
+  </data>
+  <data name="Goals_Yesterday" xml:space="preserve">
+    <value>yesterday</value>
+  </data>
+  <data name="Goals_EmptyTitle" xml:space="preserve">
+    <value>No goals yet</value>
+  </data>
+  <data name="Goals_EmptyText" xml:space="preserve">
+    <value>Add your first goal, like reading a book, memorizing a surah or daily istighfar, and follow your progress every day.</value>
+  </data>
+  <data name="Goals_NoResults" xml:space="preserve">
+    <value>No goals match your search.</value>
+  </data>
+  <data name="Goals_AddTitle" xml:space="preserve">
+    <value>Add a new goal</value>
+  </data>
+  <data name="Goals_FieldTitle" xml:space="preserve">
+    <value>Goal title</value>
+  </data>
+  <data name="Goals_FieldTitlePh" xml:space="preserve">
+    <value>Read "The Sealed Nectar"</value>
+  </data>
+  <data name="Goals_FieldDescription" xml:space="preserve">
+    <value>Description (optional)</value>
+  </data>
+  <data name="Goals_FieldType" xml:space="preserve">
+    <value>Goal type</value>
+  </data>
+  <data name="Goals_FieldUnit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="Goals_FieldUnitPh" xml:space="preserve">
+    <value>page</value>
+  </data>
+  <data name="Goals_FieldTarget" xml:space="preserve">
+    <value>Target value</value>
+  </data>
+  <data name="Goals_PerDayHint" xml:space="preserve">
+    <value>About {0} {1} a day</value>
+  </data>
+  <data name="Goals_Save" xml:space="preserve">
+    <value>Save goal</value>
+  </data>
+  <data name="Goals_TitleRequired" xml:space="preserve">
+    <value>Enter the goal title</value>
+  </data>
+  <data name="Goals_UnitRequired" xml:space="preserve">
+    <value>Enter the unit (page, verse, time...)</value>
+  </data>
+  <data name="Goals_TargetInvalid" xml:space="preserve">
+    <value>Enter a number greater than zero</value>
+  </data>
+  <data name="Goals_LogProgress" xml:space="preserve">
+    <value>Log progress</value>
+  </data>
 </root>

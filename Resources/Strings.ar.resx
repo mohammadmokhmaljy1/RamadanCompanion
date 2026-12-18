@@ -873,4 +873,112 @@
   <data name="Worship_Rakats20" xml:space="preserve">
     <value>20 ركعة</value>
   </data>
+  <data name="Goals_Subtitle" xml:space="preserve">
+    <value>أهداف شخصية تضيفها بنفسك وتتابعها طوال الشهر</value>
+  </data>
+  <data name="Goals_TabActive" xml:space="preserve">
+    <value>النشطة ({0})</value>
+  </data>
+  <data name="Goals_TabArchived" xml:space="preserve">
+    <value>المؤرشفة ({0})</value>
+  </data>
+  <data name="Goals_Search" xml:space="preserve">
+    <value>ابحث في أهدافك</value>
+  </data>
+  <data name="Goals_Add" xml:space="preserve">
+    <value>إضافة هدف</value>
+  </data>
+  <data name="Goals_TypeDaily" xml:space="preserve">
+    <value>يومي متكرر</value>
+  </data>
+  <data name="Goals_TypeCumulative" xml:space="preserve">
+    <value>تراكمي على الشهر</value>
+  </data>
+  <data name="Goals_TypeDailyHint" xml:space="preserve">
+    <value>يتجدد كل يوم</value>
+  </data>
+  <data name="Goals_TypeCumulativeHint" xml:space="preserve">
+    <value>يتجمع حتى نهاية الشهر</value>
+  </data>
+  <data name="Goals_Value" xml:space="preserve">
+    <value>{0} / {1} {2}</value>
+  </data>
+  <data name="Goals_ValueToday" xml:space="preserve">
+    <value>{0} / {1} {2} اليوم</value>
+  </data>
+  <data name="Goals_Done" xml:space="preserve">
+    <value>اكتمل الهدف</value>
+  </data>
+  <data name="Goals_DoneToday" xml:space="preserve">
+    <value>اكتمل اليوم</value>
+  </data>
+  <data name="Goals_Streak" xml:space="preserve">
+    <value>سلسلة {0} متتالية</value>
+  </data>
+  <data name="Goals_LeftPerDay" xml:space="preserve">
+    <value>بقي {0} {1} · {2} يومياً</value>
+  </data>
+  <data name="Goals_NoProgress" xml:space="preserve">
+    <value>لم يُسجَّل تقدّم بعد</value>
+  </data>
+  <data name="Goals_LastLog" xml:space="preserve">
+    <value>آخر تسجيل: {0}</value>
+  </data>
+  <data name="Goals_Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Goals_Yesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="Goals_EmptyTitle" xml:space="preserve">
+    <value>لا توجد أهداف بعد</value>
+  </data>
+  <data name="Goals_EmptyText" xml:space="preserve">
+    <value>أضف هدفك الأول، مثل قراءة كتاب أو حفظ سورة أو الاستغفار يومياً، وتابع تقدّمك كل يوم.</value>
+  </data>
+  <data name="Goals_NoResults" xml:space="preserve">
+    <value>لا توجد أهداف تطابق بحثك.</value>
+  </data>
+  <data name="Goals_AddTitle" xml:space="preserve">
+    <value>إضافة هدف جديد</value>
+  </data>
+  <data name="Goals_FieldTitle" xml:space="preserve">
+    <value>عنوان الهدف</value>
+  </data>
+  <data name="Goals_FieldTitlePh" xml:space="preserve">
+    <value>قراءة كتاب الرحيق المختوم</value>
+  </data>
+  <data name="Goals_FieldDescription" xml:space="preserve">
+    <value>الوصف (اختياري)</value>
+  </data>
+  <data name="Goals_FieldType" xml:space="preserve">
+    <value>نوع الهدف</value>
+  </data>
+  <data name="Goals_FieldUnit" xml:space="preserve">
+    <value>الوحدة</value>
+  </data>
+  <data name="Goals_FieldUnitPh" xml:space="preserve">
+    <value>صفحة</value>
+  </data>
+  <data name="Goals_FieldTarget" xml:space="preserve">
+    <value>القيمة المستهدفة</value>
+  </data>
+  <data name="Goals_PerDayHint" xml:space="preserve">
+    <value>تقريباً {0} {1} يومياً</value>
+  </data>
+  <data name="Goals_Save" xml:space="preserve">
+    <value>حفظ الهدف</value>
+  </data>
+  <data name="Goals_TitleRequired" xml:space="preserve">
+    <value>أدخل عنوان الهدف</value>
+  </data>
+  <data name="Goals_UnitRequired" xml:space="preserve">
+    <value>أدخل الوحدة (صفحة، آية، مرة...)</value>
+  </data>
+  <data name="Goals_TargetInvalid" xml:space="preserve">
+    <value>أدخل رقماً أكبر من صفر</value>
+  </data>
+  <data name="Goals_LogProgress" xml:space="preserve">
+    <value>تسجيل تقدّم</value>
+  </data>
 </root>
