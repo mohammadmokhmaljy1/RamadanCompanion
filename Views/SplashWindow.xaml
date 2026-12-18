@@ -4,6 +4,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RamadanCompanion.Views"
+        xmlns:lex="http://wpflocalizeextension.codeplex.com"
+        xmlns:services="clr-namespace:RamadanCompanion.Services"
+        lex:LocalizeDictionary.DesignCulture="ar"
+        lex:ResxLocalizationProvider.DefaultAssembly="RamadanCompanion"
+        lex:ResxLocalizationProvider.DefaultDictionary="Strings"
         mc:Ignorable="d"
       Title="رفيق رمضان"
        Width="1376"
@@ -14,7 +19,7 @@
         WindowStyle="None"
       
         ResizeMode="NoResize"
-        FlowDirection="RightToLeft"
+        FlowDirection="{Binding FlowDirection, Source={x:Static services:LanguageService.Instance}}"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
         Background="{StaticResource BgBaseBrush}"
@@ -83,7 +88,7 @@
                   Effect="{StaticResource GlowGoldEffect}"
                   HorizontalAlignment="Center" />
 
-            <TextBlock Text="رفيق رمضان"
+            <TextBlock Text="{lex:Loc App_Name}"
                        MinWidth="244"
                        MinHeight="56"
                        Margin="0,20,0,0"
@@ -94,7 +99,7 @@
                        FontSize="36"
                        FontWeight="Bold" />
 
-            <TextBlock Text="جارٍ تحميل بياناتك ومواقيت اليوم..."
+            <TextBlock Text="{lex:Loc Splash_Loading}"
                        MinWidth="260"
                        MinHeight="26"
                        Margin="0,20,0,0"

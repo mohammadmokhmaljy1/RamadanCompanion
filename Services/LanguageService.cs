@@ -1,0 +1,66 @@
+using System.Globalization;
+using System.Resources;
+using System.Windows;
+using CommunityToolkit.Mvvm.ComponentModel;
+using WPFLocalizeExtension.Engine;
+
+namespace RamadanCompanion.Services
+{
+    // خدمة اللغة: تغيّر لغة الواجهة واتجاهها (عربي من اليمين لليسار، إنكليزي من اليسار لليمين)
+    public partial class LanguageService : ObservableObject
+    {
+        public static LanguageService Instance { get; } = new();
+
+        public const string Arabic = "ar";
+        public const string English = "en";
+
+        private static readonly ResourceManager _strings =
+            new("RamadanCompanion.Resources.Strings", typeof(LanguageService).Assembly);
+
+        [ObservableProperty]
+        private string _currentLanguage = Arabic;
+
+        [ObservableProperty]
+        private FlowDirection _flowDirection = FlowDirection.RightToLeft;
+
+        private LanguageService()
+        {
+        }
+
+        public bool IsArabic => CurrentLanguage == Arabic;
+
+        // يُستدعى عند بدء التطبيق، اللغة الافتراضية هي العربية
+        public void Initialize(string? language = null)
+        {
+            LocalizeDictionary.Instance.SetCurrentThreadCulture = true;
+            SetLanguage(language ?? Arabic);
+        }
+
+        public void SetLanguage(string? language)
+        {
+            string lang = language == English ? English : Arabic;
+            var culture = new CultureInfo(lang);
+
+            CultureInfo.CurrentUICulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+            LocalizeDictionary.Instance.Culture = culture;
+
+            CurrentLanguage = lang;
+            FlowDirection = lang == Arabic ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            OnPropertyChanged(nameof(IsArabic));
+        }
+
+        public void Toggle() => SetLanguage(IsArabic ? English : Arabic);
+
+        // لجلب نص مترجم من داخل الـ ViewModels
+        public static string Get(string key)
+        {
+            return _strings.GetString(key, CultureInfo.CurrentUICulture) ?? key;
+        }
+
+        public static string Format(string key, params object?[] args)
+        {
+            return string.Format(Get(key), args);
+        }
+    }
+}

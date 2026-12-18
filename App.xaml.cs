@@ -1,4 +1,6 @@
 ﻿using RamadanCompanion.Data;
+using RamadanCompanion.Services;
+using WPFLocalizeExtension.Providers;
 using RamadanCompanion.Views;
 using System.Configuration;
 using System.Data;
@@ -14,6 +16,12 @@ namespace RamadanCompanion
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+
+            // إعداد الترجمة: ملف Strings هو القاموس الافتراضي لكل الشاشات، والعربية هي اللغة الافتراضية
+            ResxLocalizationProvider.Instance.FallbackAssembly = "RamadanCompanion";
+            ResxLocalizationProvider.Instance.FallbackDictionary = "Strings";
+            LanguageService.Instance.Initialize();
+
             var splashWindow = new SplashWindow();
             splashWindow.Show();
             splashWindow.StartLoadingAnimation();
@@ -40,8 +48,8 @@ namespace RamadanCompanion
                 splashWindow.Close();
 
                 MessageBox.Show(
-                    $"تعذّر الاتصال بقاعدة البيانات (RamadanCompanionDb).\n\nتفاصيل الخطأ:\n{ex.Message}",
-                    "خطأ في الاتصال",
+                    LanguageService.Format("Db_ErrorStartup", ex.Message),
+                    LanguageService.Get("Db_ErrorTitle"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
 
