@@ -169,9 +169,9 @@ namespace RamadanCompanion.ViewModels
                     FromPage = _progress.NextPage.ToString();
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ErrorMessage = LanguageService.Get("Error_Database");
+                ReportLoadFailure(ex);
             }
             finally
             {

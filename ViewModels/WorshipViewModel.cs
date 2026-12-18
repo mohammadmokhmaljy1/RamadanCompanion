@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using RamadanCompanion.Data;
@@ -199,9 +199,9 @@ namespace RamadanCompanion.ViewModels
                 _windowStart = Math.Max(1, CurrentDay - VisibleDays + 1);
                 await SelectDayAsync(CurrentDay);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ErrorMessage = LanguageService.Get("Error_Database");
+                ReportLoadFailure(ex);
             }
         }
 

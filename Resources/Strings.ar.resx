@@ -1836,4 +1836,40 @@
   <data name="Notify_WirdText" xml:space="preserve">
     <value>بقي {0} على ورد اليوم. سجّل قراءتك من التطبيق.</value>
   </data>
+  <data name="ErrorState_Title" xml:space="preserve">
+    <value>حدث خطأ غير متوقع</value>
+  </data>
+  <data name="ErrorState_Message" xml:space="preserve">
+    <value>تعذّر الاتصال بقاعدة البيانات. تأكّد من أن SQL Server LocalDB يعمل ثم أعد المحاولة.</value>
+  </data>
+  <data name="ErrorState_ShowSaved" xml:space="preserve">
+    <value>عرض البيانات المحفوظة</value>
+  </data>
+  <data name="ErrorState_Code" xml:space="preserve">
+    <value>رمز الخطأ: {0}</value>
+  </data>
+  <data name="Unhandled_Title" xml:space="preserve">
+    <value>خطأ غير متوقع</value>
+  </data>
+  <data name="Unhandled_Message" xml:space="preserve">
+    <value>حدث خطأ غير متوقع، لكن بياناتك محفوظة ويمكنك متابعة استخدام التطبيق. (رمز الخطأ: {0})</value>
+  </data>
+  <data name="SessionLock_Title" xml:space="preserve">
+    <value>انتهت جلستك</value>
+  </data>
+  <data name="SessionLock_Message" xml:space="preserve">
+    <value>حفاظاً على خصوصيتك أقفلنا التطبيق بعد 30 دقيقة من عدم الاستخدام. أدخل كلمة المرور للمتابعة.</value>
+  </data>
+  <data name="SessionLock_Continue" xml:space="preserve">
+    <value>متابعة</value>
+  </data>
+  <data name="SessionLock_OtherAccount" xml:space="preserve">
+    <value>تسجيل الدخول بحساب آخر</value>
+  </data>
+  <data name="SessionLock_WrongPassword" xml:space="preserve">
+    <value>كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="SessionLock_PasswordRequired" xml:space="preserve">
+    <value>أدخل كلمة المرور.</value>
+  </data>
 </root>

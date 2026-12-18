@@ -23,6 +23,8 @@ namespace RamadanCompanion.ViewModels
 
         public AppState State => AppState.Instance;
 
+        public SessionLockViewModel SessionLock { get; }
+
         // رأس الصفحة: التاريخ الهجري والميلادي
         [ObservableProperty] private string _dateText = string.Empty;
 
@@ -33,6 +35,8 @@ namespace RamadanCompanion.ViewModels
 
         public MainViewModel()
         {
+            SessionLock = new SessionLockViewModel(Logout);
+            SessionLock.Start();
             AppState.Instance.Loaded += (_, _) => System.Windows.Application.Current.Dispatcher.Invoke(UpdateHeader);
             LanguageService.Instance.PropertyChanged += Language_PropertyChanged;
             SessionService.CurrentUserChanged += Session_CurrentUserChanged;
@@ -158,6 +162,7 @@ namespace RamadanCompanion.ViewModels
             SessionService.CurrentUserChanged -= Session_CurrentUserChanged;
             NotificationService.OpenRequested -= Notification_OpenRequested;
             ReminderScheduler.Stop();
+            SessionLock.Stop();
             WindowService.Logout();
         }
 
@@ -181,5 +186,9 @@ namespace RamadanCompanion.ViewModels
 
         [RelayCommand]
         private Task RetryAsync() => AppState.Instance.LoadAsync();
+
+        // «عرض البيانات المحفوظة» من شاشة خطأ قاعدة البيانات
+        [RelayCommand]
+        private void DismissDatabaseError() => AppState.Instance.IsDatabaseError = false;
     }
 }

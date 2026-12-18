@@ -16,6 +16,7 @@ namespace RamadanCompanion
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            RegisterSafetyNets();
 
             // إعداد الترجمة: ملف Strings هو القاموس الافتراضي لكل الشاشات، والعربية هي اللغة الافتراضية
             ResxLocalizationProvider.Instance.FallbackAssembly = "RamadanCompanion";
@@ -67,6 +68,36 @@ namespace RamadanCompanion
 
         }
 
-    }
+        // شبكة الأمان الأخيرة: أي خطأ لم يُلتقط في مكانه يُسجَّل ويظهر للمستخدم بدل أن ينهار التطبيق
+        private void RegisterSafetyNets()
+        {
+            DispatcherUnhandledException += (_, args) =>
+            {
+                ErrorLog.Write(args.Exception, "Dispatcher");
+                args.Handled = true;
 
+                MessageBox.Show(
+                    LanguageService.Format("Unhandled_Message", ErrorLog.CodeOf(args.Exception)),
+                    LanguageService.Get("Unhandled_Title"),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            };
+
+            // مهمة async لم ينتظرها أحد (مثل _ = LoadAsync())
+            TaskScheduler.UnobservedTaskException += (_, args) =>
+            {
+                ErrorLog.Write(args.Exception, "Task");
+                args.SetObserved();
+            };
+
+            // خطأ في خيط آخر: لا يمكن إيقاف الإغلاق، لكن نسجّله على الأقل
+            AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            {
+                if (args.ExceptionObject is Exception ex)
+                {
+                    ErrorLog.Write(ex, "AppDomain");
+                }
+            };
+        }
+    }
 }

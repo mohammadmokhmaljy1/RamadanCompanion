@@ -76,9 +76,9 @@ namespace RamadanCompanion.ViewModels
                     .ToList();
                 ApplyFilter();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ErrorMessage = LanguageService.Get("Error_Database");
+                ReportLoadFailure(ex);
             }
             finally
             {

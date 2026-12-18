@@ -17,8 +17,12 @@ namespace RamadanCompanion.ViewModels
         [ObservableProperty] private string _currentPage = "Dashboard";
         [ObservableProperty] private string _dateText = string.Empty;
 
+        public SessionLockViewModel SessionLock { get; }
+
         public AdminViewModel()
         {
+            SessionLock = new SessionLockViewModel(Logout);
+            SessionLock.Start();
             LanguageService.Instance.PropertyChanged += Language_PropertyChanged;
             UpdateDate();
             Navigate("Dashboard");
@@ -90,6 +94,7 @@ namespace RamadanCompanion.ViewModels
         {
             CurrentViewModel?.OnDeactivated();
             LanguageService.Instance.PropertyChanged -= Language_PropertyChanged;
+            SessionLock.Stop();
             WindowService.Logout();
         }
     }

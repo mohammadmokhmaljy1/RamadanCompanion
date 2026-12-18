@@ -22,6 +22,10 @@ namespace RamadanCompanion.Services
         [ObservableProperty] private bool _isLoading;
         [ObservableProperty] private string _loadError = string.Empty;
 
+        // قاعدة البيانات لم تستجب أثناء التحميل: تظهر شاشة الخطأ فوق المحتوى
+        [ObservableProperty] private bool _isDatabaseError;
+        [ObservableProperty] private string _databaseErrorCode = string.Empty;
+
         public event EventHandler? Loaded;
 
         private AppState()
@@ -55,6 +59,7 @@ namespace RamadanCompanion.Services
 
             IsLoading = true;
             LoadError = string.Empty;
+            IsDatabaseError = false;
 
             try
             {
@@ -87,9 +92,12 @@ namespace RamadanCompanion.Services
                 IsOffline = ex.IsConnectionError;
                 LoadError = ex.Message;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                ErrorLog.Write(ex, nameof(AppState));
                 LoadError = LanguageService.Get("Error_Database");
+                DatabaseErrorCode = ErrorLog.CodeOf(ex);
+                IsDatabaseError = true;
             }
             finally
             {

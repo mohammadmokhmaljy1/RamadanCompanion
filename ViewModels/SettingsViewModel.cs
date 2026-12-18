@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.Reflection;
@@ -131,9 +131,9 @@ namespace RamadanCompanion.ViewModels
 
                 FillAccount(user);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ErrorMessage = LanguageService.Get("Error_Database");
+                ReportLoadFailure(ex);
             }
             finally
             {

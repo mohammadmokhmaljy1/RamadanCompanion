@@ -118,9 +118,9 @@ namespace RamadanCompanion.ViewModels
                 HasNoSeason = Seasons.Count == 0;
                 SelectedSeason = Seasons.FirstOrDefault(s => s.Season.SeasonId == (keep ?? current?.SeasonId)) ?? Seasons.FirstOrDefault();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ErrorMessage = LanguageService.Get("Error_Database");
+                ReportLoadFailure(ex);
             }
             finally
             {
@@ -158,9 +158,9 @@ namespace RamadanCompanion.ViewModels
                     Rows.Add(new DuaRow(day, duas.GetValueOrDefault(day), day == today));
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ErrorMessage = LanguageService.Get("Error_Database");
+                ReportLoadFailure(ex);
             }
 
             UpdateCounts();

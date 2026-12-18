@@ -230,6 +230,26 @@ SnapsToDevicePixels="True"
             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
                 <ContentControl Margin="32,24,32,32" Content="{Binding CurrentViewModel}" />
             </ScrollViewer>
+            <!-- فشل تحميل الشاشة الحالية (قاعدة البيانات) -->
+            <Grid Grid.Row="2" Background="{StaticResource BgBaseBrush}"
+                  Visibility="{Binding CurrentViewModel.PageLoadFailed, Converter={StaticResource BoolToVisibility}}">
+                <controls:ErrorState Title="{lex:Loc ErrorState_Title}" Message="{lex:Loc ErrorState_Message}"
+                                     RetryText="{lex:Loc Common_Retry}" RetryCommand="{Binding CurrentViewModel.RetryLoadCommand}"
+                                     SecondaryText="{lex:Loc ErrorState_ShowSaved}" SecondaryCommand="{Binding CurrentViewModel.DismissFailureCommand}"
+                                     Code="{Binding CurrentViewModel.LoadFailureCode}" />
+            </Grid>
+            <!-- قاعدة البيانات لم تستجب عند تحميل بيانات التطبيق -->
+            <Grid Grid.Row="2" Background="{StaticResource BgBaseBrush}"
+                  Visibility="{Binding State.IsDatabaseError, Converter={StaticResource BoolToVisibility}}">
+                <controls:ErrorState Title="{lex:Loc ErrorState_Title}" Message="{lex:Loc ErrorState_Message}"
+                                     RetryText="{lex:Loc Common_Retry}" RetryCommand="{Binding RetryCommand}"
+                                     SecondaryText="{lex:Loc ErrorState_ShowSaved}" SecondaryCommand="{Binding DismissDatabaseErrorCommand}"
+                                     Code="{Binding State.DatabaseErrorCode}" />
+            </Grid>
         </Grid>
+
+        <!-- انتهاء الجلسة بعد 30 دقيقة بلا استعمال -->
+        <controls:SessionLockOverlay Grid.ColumnSpan="2" DataContext="{Binding SessionLock}"
+                                     Visibility="{Binding IsLocked, Converter={StaticResource BoolToVisibility}}" />
     </Grid>
 </Window>

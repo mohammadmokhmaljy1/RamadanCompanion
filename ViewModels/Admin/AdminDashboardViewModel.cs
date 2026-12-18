@@ -79,9 +79,9 @@ namespace RamadanCompanion.ViewModels
                 await FillChartAsync(season, day);
                 await FillRecentAsync();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                ErrorMessage = LanguageService.Get("Error_Database");
+                ReportLoadFailure(ex);
             }
             finally
             {
