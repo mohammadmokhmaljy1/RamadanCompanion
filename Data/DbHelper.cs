@@ -32,6 +32,23 @@ namespace RamadanCompanion.Data
             return new SqlConnection(GetConnectionString());
         }
 
+        // مفتاح رسالة واضحة لسبب فشل الاتصال عند بدء التطبيق (تُترجم في App.xaml.cs)
+        public static string StartupErrorKey(Exception ex)
+        {
+            if (ex is SqlException sql)
+            {
+                return sql.Number switch
+                {
+                    4060 => "Db_Error_NoDatabase",      // القاعدة RamadanCompanionDb غير موجودة
+                    208 => "Db_Error_NoTables",         // الجداول غير موجودة
+                    -1 or 2 or 53 or -2146232060 => "Db_Error_NoServer", // LocalDB غير مثبّت أو متوقف
+                    _ => "Db_ErrorStartup"
+                };
+            }
+
+            return ex is DatabaseNotSeededException ? "Db_Error_NoSeed" : "Db_ErrorStartup";
+        }
+
         public static async Task<int> TestReminderTypesCountAsync()
         {
             const string sql = "SELECT COUNT(*) FROM ReminderTypes;";
@@ -45,6 +62,9 @@ namespace RamadanCompanion.Data
             return result is null || result == DBNull.Value ? 0 : Convert.ToInt32(result);
         }
     }
-}
-    
 
+    // الجداول موجودة لكن سكربت البيانات الأولية (02_SeedData.sql) لم يُشغَّل
+    public class DatabaseNotSeededException : Exception
+    {
+    }
+}
