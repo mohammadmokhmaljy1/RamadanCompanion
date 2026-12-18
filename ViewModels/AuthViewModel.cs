@@ -12,21 +12,24 @@ namespace RamadanCompanion.ViewModels
 
         public AuthViewModel()
         {
-            ShowSignUp();
+            ShowLogin();
         }
 
         public void ShowSignUp() => CurrentViewModel = new SignUpViewModel(this);
 
-        public void ShowLogin(string? email = null)
+        public void ShowLogin(string? email = null) => CurrentViewModel = new LoginViewModel(this, email);
+
+        // بعد إنشاء الحساب ندخل المستخدم مباشرة ونكمل إلى الإعداد الأولي
+        public async Task OnSignedUpAsync(User user)
         {
-            // شاشة تسجيل الدخول تُضاف في المهمة 19
-            ShowSignUp();
+            SessionService.Start(user, remember: true);
+            await WindowService.ShowHomeForCurrentUserAsync();
         }
 
-        public Task OnSignedUpAsync(User user)
+        public async Task OnLoggedInAsync(User user, bool remember)
         {
-            WindowService.ShowMain();
-            return Task.CompletedTask;
+            SessionService.Start(user, remember);
+            await WindowService.ShowHomeForCurrentUserAsync();
         }
     }
 }

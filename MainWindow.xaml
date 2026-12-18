@@ -35,6 +35,37 @@ SnapsToDevicePixels="True"
                 BorderThickness="1,0,0,0"
                 Padding="16,24,16,24">
             <DockPanel LastChildFill="True">
+            <!-- المستخدم الحالي وزر تسجيل الخروج -->
+            <Border DockPanel.Dock="Bottom"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="8,16,0,0"
+                    Margin="0,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="40" Height="40" CornerRadius="20"
+                            Background="{StaticResource GoldSubtleBrush}"
+                            BorderBrush="{StaticResource Gold600Brush}" BorderThickness="1">
+                        <TextBlock Text="{Binding UserInitials}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   FontWeight="Bold" Foreground="{StaticResource Gold400Brush}" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding UserName}" FontSize="14" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock Text="{Binding UserEmail}" FontSize="11"
+                                   TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextMutedBrush}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{StaticResource IconButton}"
+                            Tag="{StaticResource IconLogout}"
+                            ToolTip="{lex:Loc Common_Logout}"
+                            Command="{Binding LogoutCommand}" />
+                </Grid>
+            </Border>
+
             <!-- زر مؤقت لتبديل اللغة (سينتقل إلى الإعدادات لاحقاً) -->
             <Button DockPanel.Dock="Bottom"
                     Style="{StaticResource SecondaryButton}"

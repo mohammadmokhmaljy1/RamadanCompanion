@@ -51,6 +51,23 @@ namespace RamadanCompanion.ViewModels
                 _ => _homeViewModel
             };
         }
+        public string UserName => SessionService.CurrentUser?.FullName ?? string.Empty;
+
+        public string UserEmail => SessionService.CurrentUser?.Email ?? string.Empty;
+
+        // أول حرفين من الاسم لصورة المستخدم
+        public string UserInitials
+        {
+            get
+            {
+                string name = UserName.Trim();
+                return name.Length <= 2 ? name : name[..2];
+            }
+        }
+
+        [RelayCommand]
+        private void Logout() => WindowService.Logout();
+
         [RelayCommand]
         private void ToggleLanguage()
         {

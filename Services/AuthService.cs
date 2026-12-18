@@ -10,6 +10,13 @@ namespace RamadanCompanion.Services
         EmailExists
     }
 
+    public enum LoginResult
+    {
+        Success,
+        InvalidCredentials,
+        Disabled
+    }
+
     // خدمة الحسابات: تشفير كلمة المرور بـ BCrypt وإنشاء الحساب
     public class AuthService
     {
@@ -31,6 +38,26 @@ namespace RamadanCompanion.Services
         }
 
         public static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
+
+        public async Task<(LoginResult Result, User? User)> LoginAsync(string email, string password)
+        {
+            User? user = await _users.GetByEmailAsync(NormalizeEmail(email));
+
+            // رسالة واحدة للبريد الخاطئ أو كلمة المرور الخاطئة (لا نكشف أيهما الخاطئ)
+            if (user is null || !VerifyPassword(password, user.PasswordHash))
+            {
+                return (LoginResult.InvalidCredentials, null);
+            }
+
+            if (!user.IsActive)
+            {
+                return (LoginResult.Disabled, null);
+            }
+
+            await _users.UpdateLastLoginAsync(user.UserId);
+            user.LastLoginAt = DateTime.Now;
+            return (LoginResult.Success, user);
+        }
 
         public async Task<(SignUpResult Result, User? User)> SignUpAsync(string fullName, string email, string password)
         {

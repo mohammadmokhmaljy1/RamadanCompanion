@@ -21,5 +21,34 @@ namespace RamadanCompanion.Services
         public static void ShowAuth() => SwitchTo(new AuthWindow());
 
         public static void ShowMain() => SwitchTo(new MainWindow());
+
+        // بعد الدخول: من لم يكمل الإعداد الأولي يذهب إليه، وإلا إلى النافذة الرئيسية
+        public static async Task ShowHomeForCurrentUserAsync()
+        {
+            if (SessionService.CurrentUser is null)
+            {
+                ShowAuth();
+                return;
+            }
+
+            bool hasSettings = await new Data.UserSettingsRepository().ExistsAsync(SessionService.CurrentUser.UserId);
+
+            if (!hasSettings && !SessionService.IsAdmin)
+            {
+                ShowOnboarding();
+                return;
+            }
+
+            ShowMain();
+        }
+
+        // الإعداد الأولي يُضاف في المهمة 23
+        public static void ShowOnboarding() => ShowMain();
+
+        public static void Logout()
+        {
+            SessionService.End();
+            ShowAuth();
+        }
     }
 }

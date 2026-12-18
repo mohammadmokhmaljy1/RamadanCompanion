@@ -37,7 +37,15 @@ namespace RamadanCompanion
                 await splashWindow.CompleteLoadingAnimationAsync();
 
                 ShutdownMode = ShutdownMode.OnLastWindowClose;
-                WindowService.ShowAuth();
+                // إذا اختار المستخدم «تذكّرني» سابقاً ندخله مباشرة
+                if (await SessionService.TryRestoreAsync())
+                {
+                    await WindowService.ShowHomeForCurrentUserAsync();
+                }
+                else
+                {
+                    WindowService.ShowAuth();
+                }
 
                 if (splashWindow.IsVisible)
                 {
