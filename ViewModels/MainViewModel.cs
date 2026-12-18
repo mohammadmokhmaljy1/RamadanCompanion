@@ -1,19 +1,12 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using RamadanCompanion.Data;
 using RamadanCompanion.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Media.Animation;
 
 namespace RamadanCompanion.ViewModels
 {
-   public partial class MainViewModel: ObservableObject
+    public partial class MainViewModel : ObservableObject
     {
-        // نستخدم ObservableObject لتفعيل نظام ربط البيانات تلقائياً
         private readonly HomeViewModel _homeViewModel = new();
         private readonly PrayerTimesViewModel _prayerTimesViewModel = new();
         private readonly QuranViewModel _quranViewModel = new();
@@ -23,25 +16,33 @@ namespace RamadanCompanion.ViewModels
         private readonly SettingsViewModel _settingsViewModel = new();
 
         [ObservableProperty]
-        private string _welcomeMessage = "أهلاً بك في تطبيق رفيق رمضان - النسخة الأولى!";
+        private PageViewModel? _currentViewModel;
 
         [ObservableProperty]
-        private object? _currentViewModel;
-        [ObservableProperty]
-        private string _dbStatusMessage = LanguageService.Get("Db_Checking");
+        private string _currentPage = "Home";
+
+        public AppState State => AppState.Instance;
+
+        // رأس الصفحة: التاريخ الهجري والميلادي
+        [ObservableProperty] private string _dateText = string.Empty;
+
+        // بطاقة اليوم في القائمة الجانبية
+        [ObservableProperty] private string _sidebarDayTitle = string.Empty;
+        [ObservableProperty] private string _sidebarDaySubtitle = string.Empty;
+        [ObservableProperty] private double _sidebarDayProgress;
 
         public MainViewModel()
         {
-            _currentViewModel = _homeViewModel;
-            _ = LoadDbStatusAsync();
+            AppState.Instance.Loaded += (_, _) => System.Windows.Application.Current.Dispatcher.Invoke(UpdateHeader);
+            Navigate("Home");
+            _ = AppState.Instance.LoadAsync();
         }
 
         [RelayCommand]
         private void Navigate(string? destination)
         {
-            CurrentViewModel = destination switch
+            PageViewModel next = destination switch
             {
-                "Home" => _homeViewModel,
                 "PrayerTimes" => _prayerTimesViewModel,
                 "Quran" => _quranViewModel,
                 "Worship" => _worshipViewModel,
@@ -50,7 +51,38 @@ namespace RamadanCompanion.ViewModels
                 "Settings" => _settingsViewModel,
                 _ => _homeViewModel
             };
+
+            CurrentViewModel?.OnDeactivated();
+            CurrentPage = destination ?? "Home";
+            CurrentViewModel = next;
+            next.OnActivated();
         }
+
+        private void UpdateHeader()
+        {
+            var today = AppState.Instance.Today;
+            if (today is not null)
+            {
+                var culture = LanguageService.Instance.IsArabic ? new CultureInfo("ar-EG") : new CultureInfo("en-US");
+                culture.DateTimeFormat.Calendar = new GregorianCalendar();
+                string weekday = today.Date.ToString("dddd", culture);
+                string hijriMonth = LanguageService.Instance.IsArabic ? today.HijriMonthAr : today.HijriMonthEn;
+                string gregorian = today.Date.ToString("d MMMM yyyy", culture);
+                DateText = LanguageService.Format("Header_Date", weekday, today.HijriDay, hijriMonth, today.HijriYear, gregorian);
+            }
+
+            var season = AppState.Instance.Season;
+            if (season is not null)
+            {
+                int day = Math.Clamp((DateTime.Today - season.StartDate.Date).Days + 1, 0, season.DaysCount);
+                SidebarDayTitle = day > 0 ? LanguageService.Format("Sidebar_Day", day) : LanguageService.Get("Sidebar_BeforeRamadan");
+                SidebarDaySubtitle = LanguageService.Format("Sidebar_DaysToEid", season.DaysCount - day);
+                SidebarDayProgress = (double)day / season.DaysCount;
+            }
+
+            CurrentViewModel?.RefreshTitles();
+        }
+
         public string UserName => SessionService.CurrentUser?.FullName ?? string.Empty;
 
         public string UserEmail => SessionService.CurrentUser?.Email ?? string.Empty;
@@ -66,26 +98,21 @@ namespace RamadanCompanion.ViewModels
         }
 
         [RelayCommand]
-        private void Logout() => WindowService.Logout();
+        private void Logout()
+        {
+            CurrentViewModel?.OnDeactivated();
+            WindowService.Logout();
+        }
 
         [RelayCommand]
         private void ToggleLanguage()
         {
             LanguageService.Instance.Toggle();
+            UpdateHeader();
+            CurrentViewModel?.OnActivated();
         }
 
-        public async Task LoadDbStatusAsync()
-        {
-            try
-            {
-                int count = await DbHelper.TestReminderTypesCountAsync();
-                DbStatusMessage = LanguageService.Format("Db_Connected", count);
-            }
-            catch (Exception ex)
-            {
-                DbStatusMessage = LanguageService.Format("Db_Failed", ex.Message);
-            }
-        }
+        [RelayCommand]
+        private Task RetryAsync() => AppState.Instance.LoadAsync();
     }
 }
-

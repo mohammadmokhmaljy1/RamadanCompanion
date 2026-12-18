@@ -74,3 +74,22 @@ namespace RamadanCompanion.Helpers
             => value is true ? parameter ?? Binding.DoNothing : Binding.DoNothing;
     }
 }
+
+namespace RamadanCompanion.Helpers
+{
+    // true => نص مترجم (TrueKey) ، false => FalseKey أو فارغ
+    public class BoolToTextConverter : IValueConverter
+    {
+        public string TrueKey { get; set; } = string.Empty;
+        public string FalseKey { get; set; } = string.Empty;
+
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        {
+            string key = value is true ? TrueKey : FalseKey;
+            return string.IsNullOrEmpty(key) ? string.Empty : Services.LanguageService.Get(key);
+        }
+
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+            => throw new NotSupportedException();
+    }
+}

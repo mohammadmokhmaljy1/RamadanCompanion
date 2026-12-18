@@ -324,4 +324,58 @@
   <data name="Reminder_QURAN_WIRD_Desc" xml:space="preserve">
     <value>يُلغى تلقائياً عند إكماله</value>
   </data>
+  <data name="Home_Greeting" xml:space="preserve">
+    <value>السلام عليكم يا {0}. تقبّل الله صيامك</value>
+  </data>
+  <data name="Home_TodayTimesIn" xml:space="preserve">
+    <value>مواقيت اليوم · {0}</value>
+  </data>
+  <data name="Home_DaysLeft" xml:space="preserve">
+    <value>بقي {0} يوماً</value>
+  </data>
+  <data name="Home_DayBadge" xml:space="preserve">
+    <value>اليوم {0} من رمضان {1}</value>
+  </data>
+  <data name="Home_OfDays" xml:space="preserve">
+    <value>من {0} يوماً</value>
+  </data>
+  <data name="Home_TimeLeftTo" xml:space="preserve">
+    <value>باقٍ على أذان {0}</value>
+  </data>
+  <data name="Home_Iftar" xml:space="preserve">
+    <value>الإفطار {0}</value>
+  </data>
+  <data name="Home_ImsakTomorrow" xml:space="preserve">
+    <value>إمساك الغد {0}</value>
+  </data>
+  <data name="Home_Next" xml:space="preserve">
+    <value>القادمة</value>
+  </data>
+  <data name="Home_DuaTitle" xml:space="preserve">
+    <value>دعاء اليوم</value>
+  </data>
+  <data name="Home_Loading" xml:space="preserve">
+    <value>جارٍ تحميل بياناتك ومواقيت اليوم...</value>
+  </data>
+  <data name="Header_Date" xml:space="preserve">
+    <value>{0} {1} {2} {3} هـ · {4}</value>
+  </data>
+  <data name="Header_Online" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="Header_Offline" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="Offline_Banner" xml:space="preserve">
+    <value>أنت غير متصل. نعرض المواقيت والدعاء من البيانات المحفوظة، وتسجيل القراءة والعبادات متوقف مؤقتاً.</value>
+  </data>
+  <data name="Sidebar_Day" xml:space="preserve">
+    <value>اليوم {0} من رمضان</value>
+  </data>
+  <data name="Sidebar_BeforeRamadan" xml:space="preserve">
+    <value>لم يبدأ رمضان بعد</value>
+  </data>
+  <data name="Sidebar_DaysToEid" xml:space="preserve">
+    <value>بقي {0} يوماً على العيد</value>
+  </data>
 </root>

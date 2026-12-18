@@ -9,6 +9,7 @@
     <h:InverseBoolConverter x:Key="InverseBool" />
     <h:EqualsConverter x:Key="EqualsConverter" />
     <h:EqualsConverter x:Key="NotEqualsConverter" Invert="True" />
+    <h:BoolToTextConverter x:Key="OfflineMessage" TrueKey="Offline_Banner" />
 
     <!-- أيقونة خطية (Stroke) بحجم 24 تُصغَّر داخل Viewbox -->
     <Style x:Key="StrokeIcon" TargetType="Path">

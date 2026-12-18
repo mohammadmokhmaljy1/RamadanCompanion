@@ -324,4 +324,58 @@ Error details:
   <data name="Reminder_QURAN_WIRD_Desc" xml:space="preserve">
     <value>Cancelled automatically once completed</value>
   </data>
+  <data name="Home_Greeting" xml:space="preserve">
+    <value>Peace be upon you, {0}. May Allah accept your fasting.</value>
+  </data>
+  <data name="Home_TodayTimesIn" xml:space="preserve">
+    <value>Today's times · {0}</value>
+  </data>
+  <data name="Home_DaysLeft" xml:space="preserve">
+    <value>{0} days left</value>
+  </data>
+  <data name="Home_DayBadge" xml:space="preserve">
+    <value>Day {0} of Ramadan {1}</value>
+  </data>
+  <data name="Home_OfDays" xml:space="preserve">
+    <value>of {0} days</value>
+  </data>
+  <data name="Home_TimeLeftTo" xml:space="preserve">
+    <value>Time left until {0}</value>
+  </data>
+  <data name="Home_Iftar" xml:space="preserve">
+    <value>Iftar {0}</value>
+  </data>
+  <data name="Home_ImsakTomorrow" xml:space="preserve">
+    <value>Tomorrow's imsak {0}</value>
+  </data>
+  <data name="Home_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Home_DuaTitle" xml:space="preserve">
+    <value>Today's dua</value>
+  </data>
+  <data name="Home_Loading" xml:space="preserve">
+    <value>Loading your data and today's prayer times...</value>
+  </data>
+  <data name="Header_Date" xml:space="preserve">
+    <value>{0} {1} {2} {3} AH · {4}</value>
+  </data>
+  <data name="Header_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Header_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Offline_Banner" xml:space="preserve">
+    <value>You are offline. We show prayer times and dua from saved data, and recording Quran and worship is paused.</value>
+  </data>
+  <data name="Sidebar_Day" xml:space="preserve">
+    <value>Day {0} of Ramadan</value>
+  </data>
+  <data name="Sidebar_BeforeRamadan" xml:space="preserve">
+    <value>Ramadan hasn't started yet</value>
+  </data>
+  <data name="Sidebar_DaysToEid" xml:space="preserve">
+    <value>{0} days left until Eid</value>
+  </data>
 </root>
