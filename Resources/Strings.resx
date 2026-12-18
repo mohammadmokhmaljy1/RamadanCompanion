@@ -264,4 +264,64 @@ Error details:
   <data name="Time_PM" xml:space="preserve">
     <value>PM</value>
   </data>
+  <data name="Onboarding_RemindersTitle" xml:space="preserve">
+    <value>When should we remind you?</value>
+  </data>
+  <data name="Onboarding_RemindersSubtitle" xml:space="preserve">
+    <value>Choose the reminders you want. They arrive as Windows notifications even when the app is minimized.</value>
+  </data>
+  <data name="Onboarding_PlaySound" xml:space="preserve">
+    <value>Play a sound with the Windows notification</value>
+  </data>
+  <data name="Onboarding_ReadyTitle" xml:space="preserve">
+    <value>All set, {0}</value>
+  </data>
+  <data name="Onboarding_ReadySubtitle" xml:space="preserve">
+    <value>We saved the month's prayer times on your device and scheduled your reminders. We'll calculate the Ramadan day automatically, and it changes after the Isha adhan.</value>
+  </data>
+  <data name="Onboarding_MethodLabel" xml:space="preserve">
+    <value>Calculation method</value>
+  </data>
+  <data name="Onboarding_RemindersEnabled" xml:space="preserve">
+    <value>{0} reminders enabled</value>
+  </data>
+  <data name="Onboarding_RamadanStart" xml:space="preserve">
+    <value>Ramadan {0} starts</value>
+  </data>
+  <data name="Onboarding_Start" xml:space="preserve">
+    <value>Start your journey</value>
+  </data>
+  <data name="Reminder_AtTime" xml:space="preserve">
+    <value>On time</value>
+  </data>
+  <data name="Reminder_Before" xml:space="preserve">
+    <value>{0} min before</value>
+  </data>
+  <data name="Reminder_After" xml:space="preserve">
+    <value>{0} min after</value>
+  </data>
+  <data name="Reminder_ADHAN_Desc" xml:space="preserve">
+    <value>When the prayer time starts</value>
+  </data>
+  <data name="Reminder_SAHUR_Desc" xml:space="preserve">
+    <value>Before Fajr</value>
+  </data>
+  <data name="Reminder_IMSAK_Desc" xml:space="preserve">
+    <value>Before Fajr</value>
+  </data>
+  <data name="Reminder_IFTAR_Desc" xml:space="preserve">
+    <value>At the Maghrib adhan</value>
+  </data>
+  <data name="Reminder_TARAWIH_Desc" xml:space="preserve">
+    <value>After Isha</value>
+  </data>
+  <data name="Reminder_QIYAM_Desc" xml:space="preserve">
+    <value>The last third of the night</value>
+  </data>
+  <data name="Reminder_ADHKAR_Desc" xml:space="preserve">
+    <value>After Fajr and Asr</value>
+  </data>
+  <data name="Reminder_QURAN_WIRD_Desc" xml:space="preserve">
+    <value>Cancelled automatically once completed</value>
+  </data>
 </root>

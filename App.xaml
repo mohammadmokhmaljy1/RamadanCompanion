@@ -16,6 +16,7 @@
                 <ResourceDictionary Source="Resources/Icons/AppIcons.xaml" />
                 <ResourceDictionary Source="Resources/Icons/FormIcons.xaml" />
                 <ResourceDictionary Source="Resources/FormStyles.xaml" />
+                <ResourceDictionary Source="Resources/Templates.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <!-- ربط كل ViewModel بشاشته -->
             <DataTemplate DataType="{x:Type vm:HomeViewModel}">

@@ -193,12 +193,98 @@
                         </ContentControl.Content>
                     </ContentControl>
 
+
+                    <!-- الخطوة 2: التذكيرات -->
+                    <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource EqualsConverter}, ConverterParameter=2}">
+                        <TextBlock Style="{StaticResource PageTitleText}" FontSize="24" Text="{lex:Loc Onboarding_RemindersTitle}" />
+                        <TextBlock Style="{StaticResource PageSubtitleText}" Margin="0,8,0,18" Text="{lex:Loc Onboarding_RemindersSubtitle}" />
+                        <ItemsControl Margin="-6,0" ItemsSource="{Binding Reminders}" ItemTemplate="{StaticResource ReminderItemTemplate}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <Border Margin="0,16,0,0" Padding="16,12" CornerRadius="12" Background="{StaticResource GoldSubtleBrush}">
+                            <DockPanel>
+                                <ToggleButton DockPanel.Dock="Right" Style="{StaticResource ToggleSwitchStyle}" IsChecked="{Binding PlaySound}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Viewbox Width="16" Height="16" Margin="0,0,8,0">
+                                        <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconBell}" />
+                                    </Viewbox>
+                                    <TextBlock Text="{lex:Loc Onboarding_PlaySound}" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource Gold300Brush}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- الخطوة 3: جاهز -->
+                    <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource EqualsConverter}, ConverterParameter=3}">
+                        <Border Width="96" Height="96" CornerRadius="48" HorizontalAlignment="Center"
+                                Background="{StaticResource GoldSubtleBrush}" BorderBrush="{StaticResource Gold500Brush}" BorderThickness="2"
+                                Effect="{StaticResource GlowGoldEffect}">
+                            <Viewbox Width="40" Height="40">
+                                <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" StrokeThickness="1.5" Data="{StaticResource IconCheck}" />
+                            </Viewbox>
+                        </Border>
+                        <TextBlock Style="{StaticResource PageTitleText}" FontSize="26" Margin="0,20,0,0" HorizontalAlignment="Center" Text="{Binding ReadyTitle}" />
+                        <TextBlock Style="{StaticResource PageSubtitleText}" Margin="40,10,40,22" TextAlignment="Center" Text="{lex:Loc Onboarding_ReadySubtitle}" />
+                        <Border CornerRadius="14" BorderThickness="1" BorderBrush="{StaticResource BorderSubtleBrush}" Background="{StaticResource SurfaceInputBrush}">
+                            <StackPanel>
+                                    <Border Style="{StaticResource SummaryRowBorder}">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding SummaryCity}" FontSize="13" FontWeight="SemiBold" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <Viewbox Width="16" Height="16" Margin="0,0,10,0">
+                                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconMapPin}" />
+                                                </Viewbox>
+                                                <TextBlock Text="{lex:Loc Field_City}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource SummaryRowBorder}">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding SummaryMethod}" FontSize="13" FontWeight="SemiBold" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <Viewbox Width="16" Height="16" Margin="0,0,10,0">
+                                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconClockSmall}" />
+                                                </Viewbox>
+                                                <TextBlock Text="{lex:Loc Onboarding_MethodLabel}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource SummaryRowBorder}">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding SummaryReminders}" FontSize="13" FontWeight="SemiBold" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <Viewbox Width="16" Height="16" Margin="0,0,10,0">
+                                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconBell}" />
+                                                </Viewbox>
+                                                <TextBlock Text="{lex:Loc Onboarding_Step2}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource SummaryRowBorder}">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding SummaryRamadanStart}" FontSize="13" FontWeight="SemiBold" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <Viewbox Width="16" Height="16" Margin="0,0,10,0">
+                                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconMoon}" />
+                                                </Viewbox>
+                                                <TextBlock Text="{Binding SummaryRamadanLabel}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
                     <controls:AlertBanner Kind="Danger" Margin="0,20,0,0" Message="{Binding SaveError}" />
 
                     <!-- أزرار التنقل -->
                     <DockPanel Margin="0,28,0,0" LastChildFill="False">
                         <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" MinWidth="84" MinHeight="44"
-                                Content="{lex:Loc Common_Next}" Command="{Binding NextCommand}" />
+                                Content="{Binding NextText}" Command="{Binding NextCommand}" />
                         <Button DockPanel.Dock="Left" Style="{StaticResource LinkButton}" Foreground="{StaticResource Primary300Brush}"
                                 Content="{lex:Loc Common_Back}" Command="{Binding BackCommand}"
                                 Visibility="{Binding CurrentStep, Converter={StaticResource NotEqualsConverter}, ConverterParameter=1}" />

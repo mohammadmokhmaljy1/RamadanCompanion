@@ -66,6 +66,16 @@ namespace RamadanCompanion.Services
             return date.ToString("MMMM", culture);
         }
 
+        // الاثنين 8 فبراير 2027 / Monday, February 8, 2027
+        public static string LongDate(DateTime date)
+        {
+            var culture = Instance.IsArabic ? new CultureInfo("ar-EG") : new CultureInfo("en-US");
+            culture.DateTimeFormat.Calendar = new GregorianCalendar();
+            return Instance.IsArabic
+                ? date.ToString("dddd d MMMM yyyy", culture)
+                : date.ToString("dddd, MMMM d, yyyy", culture);
+        }
+
         public static string Format(string key, params object?[] args)
         {
             return string.Format(Get(key), args);

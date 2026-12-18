@@ -264,4 +264,64 @@
   <data name="Time_PM" xml:space="preserve">
     <value>م</value>
   </data>
+  <data name="Onboarding_RemindersTitle" xml:space="preserve">
+    <value>متى نذكّرك؟</value>
+  </data>
+  <data name="Onboarding_RemindersSubtitle" xml:space="preserve">
+    <value>اختر التذكيرات التي تريدها. تصلك كإشعارات ويندوز حتى لو كان التطبيق مصغّراً.</value>
+  </data>
+  <data name="Onboarding_PlaySound" xml:space="preserve">
+    <value>تشغيل صوت مع إشعار ويندوز</value>
+  </data>
+  <data name="Onboarding_ReadyTitle" xml:space="preserve">
+    <value>كل شيء جاهز يا {0}</value>
+  </data>
+  <data name="Onboarding_ReadySubtitle" xml:space="preserve">
+    <value>حفظنا مواقيت الشهر على جهازك وجدولنا تذكيراتك. سنحسب يوم رمضان تلقائياً، ويتغيّر اليوم بعد أذان العشاء.</value>
+  </data>
+  <data name="Onboarding_MethodLabel" xml:space="preserve">
+    <value>طريقة الحساب</value>
+  </data>
+  <data name="Onboarding_RemindersEnabled" xml:space="preserve">
+    <value>{0} تذكيرات مفعّلة</value>
+  </data>
+  <data name="Onboarding_RamadanStart" xml:space="preserve">
+    <value>بداية رمضان {0}</value>
+  </data>
+  <data name="Onboarding_Start" xml:space="preserve">
+    <value>ابدأ رحلتك</value>
+  </data>
+  <data name="Reminder_AtTime" xml:space="preserve">
+    <value>عند الوقت</value>
+  </data>
+  <data name="Reminder_Before" xml:space="preserve">
+    <value>قبل {0} د</value>
+  </data>
+  <data name="Reminder_After" xml:space="preserve">
+    <value>بعد {0} د</value>
+  </data>
+  <data name="Reminder_ADHAN_Desc" xml:space="preserve">
+    <value>عند دخول الوقت</value>
+  </data>
+  <data name="Reminder_SAHUR_Desc" xml:space="preserve">
+    <value>قبل الفجر</value>
+  </data>
+  <data name="Reminder_IMSAK_Desc" xml:space="preserve">
+    <value>قبل الفجر</value>
+  </data>
+  <data name="Reminder_IFTAR_Desc" xml:space="preserve">
+    <value>عند أذان المغرب</value>
+  </data>
+  <data name="Reminder_TARAWIH_Desc" xml:space="preserve">
+    <value>بعد العشاء</value>
+  </data>
+  <data name="Reminder_QIYAM_Desc" xml:space="preserve">
+    <value>الثلث الأخير</value>
+  </data>
+  <data name="Reminder_ADHKAR_Desc" xml:space="preserve">
+    <value>بعد الفجر والعصر</value>
+  </data>
+  <data name="Reminder_QURAN_WIRD_Desc" xml:space="preserve">
+    <value>يُلغى تلقائياً عند إكماله</value>
+  </data>
 </root>
