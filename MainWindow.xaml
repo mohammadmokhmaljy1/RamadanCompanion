@@ -85,11 +85,6 @@ SnapsToDevicePixels="True"
                 </StackPanel>
             </Border>
 
-            <!-- زر مؤقت لتبديل اللغة (سينتقل إلى الإعدادات لاحقاً) -->
-            <Button DockPanel.Dock="Bottom"
-                    Style="{StaticResource SecondaryButton}"
-                    Content="{lex:Loc Lang_Switch}"
-                    Command="{Binding ToggleLanguageCommand}" />
             <StackPanel Orientation="Vertical">
 
                 <Grid Margin="8,0,8,24">

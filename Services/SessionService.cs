@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text.Json;
 using RamadanCompanion.Data;
 using RamadanCompanion.Models;
@@ -34,6 +34,7 @@ namespace RamadanCompanion.Services
         public static void Start(User user, bool remember)
         {
             CurrentUser = user;
+            ApplyLanguage(user);
 
             if (remember)
             {
@@ -78,6 +79,7 @@ namespace RamadanCompanion.Services
 
                 await new UserRepository().UpdateLastLoginAsync(user.UserId);
                 CurrentUser = user;
+                ApplyLanguage(user);
                 CurrentUserChanged?.Invoke(null, EventArgs.Empty);
                 return true;
             }
@@ -85,6 +87,15 @@ namespace RamadanCompanion.Services
             {
                 File.Delete(SessionFile);
                 return false;
+            }
+        }
+
+        // لغة الواجهة المحفوظة في حساب المستخدم (Users.PreferredLanguage)
+        private static void ApplyLanguage(User user)
+        {
+            if (!string.IsNullOrWhiteSpace(user.PreferredLanguage))
+            {
+                LanguageService.Instance.SetLanguage(user.PreferredLanguage.Trim());
             }
         }
 

@@ -93,6 +93,19 @@ namespace RamadanCompanion.Services
             return (days, file.UpdatedAt);
         }
 
+        // للإعدادات: أول وآخر يوم محفوظ للموقع الحالي ووقت آخر جلب
+        public static (DateTime First, DateTime Last, DateTime UpdatedAt)? Summary(PrayerLocation location)
+        {
+            CacheFile? file = Load();
+            if (file is null || file.Days.Count == 0
+                || !location.SameAs(new PrayerLocation(file.City, file.Country, file.Method, file.HijriAdjustment)))
+            {
+                return null;
+            }
+
+            return (file.Days.Min(d => d.Date), file.Days.Max(d => d.Date), file.UpdatedAt);
+        }
+
         // عند تغيير المدينة في الإعدادات نمسح المحفوظ القديم
         public static void Clear()
         {

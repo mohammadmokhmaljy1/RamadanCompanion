@@ -7,7 +7,7 @@ namespace RamadanCompanion.ViewModels
 {
     public partial class SignUpViewModel : ObservableObject
     {
-        private static readonly Regex EmailRegex =
+        internal static readonly Regex EmailRegex =
             new(@"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         public const int MinPasswordLength = 8;

@@ -1197,4 +1197,124 @@ Error details:
   <data name="Reports_GoToWorship" xml:space="preserve">
     <value>Log today's worship</value>
   </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>Saved to your account and applied on this device</value>
+  </data>
+  <data name="Settings_TabLocation" xml:space="preserve">
+    <value>Location &amp; reminders</value>
+  </data>
+  <data name="Settings_TabAccount" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Settings_LocationTitle" xml:space="preserve">
+    <value>Location &amp; calculation method</value>
+  </data>
+  <data name="Settings_RemindersTitle" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="Settings_RemindersBadge" xml:space="preserve">
+    <value>{0} of {1} enabled</value>
+  </data>
+  <data name="Settings_FirstDay" xml:space="preserve">
+    <value>First day of Ramadan: {0}</value>
+  </data>
+  <data name="Settings_CacheOne" xml:space="preserve">
+    <value>{0} times saved · last fetched {1}</value>
+  </data>
+  <data name="Settings_CacheTwo" xml:space="preserve">
+    <value>{0} and {1} times saved · last fetched {2}</value>
+  </data>
+  <data name="Settings_CacheEmpty" xml:space="preserve">
+    <value>No prayer times saved on this device yet</value>
+  </data>
+  <data name="Settings_Refetch" xml:space="preserve">
+    <value>Fetch again</value>
+  </data>
+  <data name="Settings_Refetching" xml:space="preserve">
+    <value>Fetching prayer times…</value>
+  </data>
+  <data name="Settings_Refetched" xml:space="preserve">
+    <value>Prayer times fetched and saved on this device.</value>
+  </data>
+  <data name="Settings_RefetchOffline" xml:space="preserve">
+    <value>No internet connection. The saved times are still in use.</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Save settings</value>
+  </data>
+  <data name="Settings_RestoreDefaults" xml:space="preserve">
+    <value>Restore defaults</value>
+  </data>
+  <data name="Settings_DefaultsRestored" xml:space="preserve">
+    <value>Default values restored. Press «Save settings» to keep them.</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="Settings_SavedNoTimes" xml:space="preserve">
+    <value>Settings saved, but the new prayer times could not be fetched. Check your connection and press «Fetch again».</value>
+  </data>
+  <data name="Settings_ProfileTitle" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Settings_MemberSince" xml:space="preserve">
+    <value>Member since {0}</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Interface language</value>
+  </data>
+  <data name="Settings_SaveProfile" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Settings_ProfileSaved" xml:space="preserve">
+    <value>Your profile has been updated.</value>
+  </data>
+  <data name="Settings_PasswordTitle" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Settings_CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Settings_NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Settings_PasswordHint" xml:space="preserve">
+    <value>At least {0} characters</value>
+  </data>
+  <data name="Settings_UpdatePassword" xml:space="preserve">
+    <value>Update password</value>
+  </data>
+  <data name="Settings_CurrentPasswordRequired" xml:space="preserve">
+    <value>Enter your current password</value>
+  </data>
+  <data name="Settings_CurrentPasswordWrong" xml:space="preserve">
+    <value>The current password is incorrect</value>
+  </data>
+  <data name="Settings_PasswordSame" xml:space="preserve">
+    <value>The new password must be different from the current one</value>
+  </data>
+  <data name="Settings_PasswordChanged" xml:space="preserve">
+    <value>Password updated.</value>
+  </data>
+  <data name="Settings_SessionTitle" xml:space="preserve">
+    <value>Session &amp; app</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Settings_TimesSource" xml:space="preserve">
+    <value>Prayer times source</value>
+  </data>
+  <data name="Settings_Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Settings_DataValue" xml:space="preserve">
+    <value>Saved in the Ramadan Companion database</value>
+  </data>
+  <data name="Settings_LogoutTitle" xml:space="preserve">
+    <value>Log out?</value>
+  </data>
+  <data name="Settings_LogoutText" xml:space="preserve">
+    <value>Reminders on this device will stop until you log in again. Your data stays saved in your account.</value>
+  </data>
 </root>

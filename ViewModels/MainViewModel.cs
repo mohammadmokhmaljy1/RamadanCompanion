@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using RamadanCompanion.Services;
@@ -34,6 +34,8 @@ namespace RamadanCompanion.ViewModels
         public MainViewModel()
         {
             AppState.Instance.Loaded += (_, _) => System.Windows.Application.Current.Dispatcher.Invoke(UpdateHeader);
+            LanguageService.Instance.PropertyChanged += Language_PropertyChanged;
+            SessionService.CurrentUserChanged += Session_CurrentUserChanged;
             Navigate("Home");
 
             // نحدّث بطاقة اليوم كل دقيقة (يتغيّر يوم رمضان بعد أذان العشاء)
@@ -125,15 +127,27 @@ namespace RamadanCompanion.ViewModels
         private void Logout()
         {
             CurrentViewModel?.OnDeactivated();
+            LanguageService.Instance.PropertyChanged -= Language_PropertyChanged;
+            SessionService.CurrentUserChanged -= Session_CurrentUserChanged;
             WindowService.Logout();
         }
 
-        [RelayCommand]
-        private void ToggleLanguage()
+        // تغيير اللغة من الإعدادات: نعيد بناء نصوص الرأس والشاشة الحالية
+        private void Language_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            LanguageService.Instance.Toggle();
-            UpdateHeader();
-            CurrentViewModel?.OnActivated();
+            if (e.PropertyName == nameof(LanguageService.CurrentLanguage))
+            {
+                UpdateHeader();
+                CurrentViewModel?.OnActivated();
+            }
+        }
+
+        // تعديل الاسم أو البريد من الإعدادات يظهر في القائمة الجانبية
+        private void Session_CurrentUserChanged(object? sender, EventArgs e)
+        {
+            OnPropertyChanged(nameof(UserName));
+            OnPropertyChanged(nameof(UserEmail));
+            OnPropertyChanged(nameof(UserInitials));
         }
 
         [RelayCommand]

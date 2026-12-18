@@ -121,5 +121,54 @@ namespace RamadanCompanion.Data
             object? result = await cmd.ExecuteScalarAsync();
             return result is null or DBNull ? 0 : Convert.ToInt32(result);
         }
+
+        // هل البريد مستخدم من حساب آخر؟ (عند تعديل الملف الشخصي)
+        public async Task<bool> EmailTakenAsync(string email, int exceptUserId)
+        {
+            const string sql = "SELECT COUNT(1) FROM dbo.Users WHERE Email = @Email AND UserId <> @UserId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 150).Value = email;
+            cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = exceptUserId;
+
+            object? result = await cmd.ExecuteScalarAsync();
+            return result is not null and not DBNull && Convert.ToInt32(result) > 0;
+        }
+
+        public async Task<bool> UpdateProfileAsync(int userId, string fullName, string email, string language)
+        {
+            const string sql = @"
+        UPDATE dbo.Users
+        SET FullName = @FullName, Email = @Email, PreferredLanguage = @Language
+        WHERE UserId = @UserId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            cmd.Parameters.Add("@FullName", SqlDbType.NVarChar, 100).Value = fullName;
+            cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 150).Value = email;
+            cmd.Parameters.Add("@Language", SqlDbType.Char, 2).Value = language;
+
+            return await cmd.ExecuteNonQueryAsync() == 1;
+        }
+
+        public async Task<bool> UpdatePasswordAsync(int userId, string passwordHash)
+        {
+            const string sql = "UPDATE dbo.Users SET PasswordHash = @Hash WHERE UserId = @UserId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            cmd.Parameters.Add("@Hash", SqlDbType.NVarChar, 256).Value = passwordHash;
+
+            return await cmd.ExecuteNonQueryAsync() == 1;
+        }
     }
 }

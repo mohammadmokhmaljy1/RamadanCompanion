@@ -1197,4 +1197,124 @@
   <data name="Reports_GoToWorship" xml:space="preserve">
     <value>سجّل عبادات اليوم</value>
   </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>تُحفظ في حسابك وتُطبَّق على هذا الجهاز</value>
+  </data>
+  <data name="Settings_TabLocation" xml:space="preserve">
+    <value>الموقع والتذكيرات</value>
+  </data>
+  <data name="Settings_TabAccount" xml:space="preserve">
+    <value>الحساب</value>
+  </data>
+  <data name="Settings_LocationTitle" xml:space="preserve">
+    <value>الموقع وطريقة الحساب</value>
+  </data>
+  <data name="Settings_RemindersTitle" xml:space="preserve">
+    <value>التذكيرات</value>
+  </data>
+  <data name="Settings_RemindersBadge" xml:space="preserve">
+    <value>{0} من {1} مفعّلة</value>
+  </data>
+  <data name="Settings_FirstDay" xml:space="preserve">
+    <value>اليوم الأول من رمضان: {0}</value>
+  </data>
+  <data name="Settings_CacheOne" xml:space="preserve">
+    <value>مواقيت {0} محفوظة · آخر جلب {1}</value>
+  </data>
+  <data name="Settings_CacheTwo" xml:space="preserve">
+    <value>مواقيت {0} و{1} محفوظة · آخر جلب {2}</value>
+  </data>
+  <data name="Settings_CacheEmpty" xml:space="preserve">
+    <value>لا توجد مواقيت محفوظة على هذا الجهاز بعد</value>
+  </data>
+  <data name="Settings_Refetch" xml:space="preserve">
+    <value>إعادة الجلب</value>
+  </data>
+  <data name="Settings_Refetching" xml:space="preserve">
+    <value>جارٍ جلب المواقيت…</value>
+  </data>
+  <data name="Settings_Refetched" xml:space="preserve">
+    <value>تم جلب المواقيت وحفظها على هذا الجهاز.</value>
+  </data>
+  <data name="Settings_RefetchOffline" xml:space="preserve">
+    <value>لا يوجد اتصال بالإنترنت. ما زالت المواقيت المحفوظة مستخدمة.</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>حفظ الإعدادات</value>
+  </data>
+  <data name="Settings_RestoreDefaults" xml:space="preserve">
+    <value>استعادة الافتراضي</value>
+  </data>
+  <data name="Settings_DefaultsRestored" xml:space="preserve">
+    <value>أُعيدت القيم الافتراضية. اضغط «حفظ الإعدادات» لاعتمادها.</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>تم حفظ الإعدادات.</value>
+  </data>
+  <data name="Settings_SavedNoTimes" xml:space="preserve">
+    <value>تم حفظ الإعدادات، لكن تعذّر جلب المواقيت الجديدة. تأكد من الاتصال واضغط «إعادة الجلب».</value>
+  </data>
+  <data name="Settings_ProfileTitle" xml:space="preserve">
+    <value>الملف الشخصي</value>
+  </data>
+  <data name="Settings_MemberSince" xml:space="preserve">
+    <value>عضو منذ {0}</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>لغة الواجهة</value>
+  </data>
+  <data name="Settings_SaveProfile" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="Settings_ProfileSaved" xml:space="preserve">
+    <value>تم تحديث ملفك الشخصي.</value>
+  </data>
+  <data name="Settings_PasswordTitle" xml:space="preserve">
+    <value>تغيير كلمة المرور</value>
+  </data>
+  <data name="Settings_CurrentPassword" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="Settings_NewPassword" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="Settings_PasswordHint" xml:space="preserve">
+    <value>{0} أحرف على الأقل</value>
+  </data>
+  <data name="Settings_UpdatePassword" xml:space="preserve">
+    <value>تحديث كلمة المرور</value>
+  </data>
+  <data name="Settings_CurrentPasswordRequired" xml:space="preserve">
+    <value>أدخل كلمة المرور الحالية</value>
+  </data>
+  <data name="Settings_CurrentPasswordWrong" xml:space="preserve">
+    <value>كلمة المرور الحالية غير صحيحة</value>
+  </data>
+  <data name="Settings_PasswordSame" xml:space="preserve">
+    <value>يجب أن تختلف كلمة المرور الجديدة عن الحالية</value>
+  </data>
+  <data name="Settings_PasswordChanged" xml:space="preserve">
+    <value>تم تحديث كلمة المرور.</value>
+  </data>
+  <data name="Settings_SessionTitle" xml:space="preserve">
+    <value>الجلسة والتطبيق</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>الإصدار</value>
+  </data>
+  <data name="Settings_TimesSource" xml:space="preserve">
+    <value>مصدر المواقيت</value>
+  </data>
+  <data name="Settings_Data" xml:space="preserve">
+    <value>البيانات</value>
+  </data>
+  <data name="Settings_DataValue" xml:space="preserve">
+    <value>محفوظة في قاعدة بيانات رفيق رمضان</value>
+  </data>
+  <data name="Settings_LogoutTitle" xml:space="preserve">
+    <value>تسجيل الخروج؟</value>
+  </data>
+  <data name="Settings_LogoutText" xml:space="preserve">
+    <value>ستتوقف التذكيرات على هذا الجهاز حتى تسجّل الدخول مرة أخرى. بياناتك محفوظة في حسابك.</value>
+  </data>
 </root>
