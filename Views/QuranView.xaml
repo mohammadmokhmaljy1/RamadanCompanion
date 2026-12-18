@@ -165,7 +165,7 @@
                         <Border Style="{StaticResource CardBorder}">
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" VerticalAlignment="Top"
-                                        x:Name="EditPlanButton" Visibility="Collapsed">
+                                        Command="{Binding OpenEditPlanCommand}">
                                     <StackPanel Orientation="Horizontal">
                                         <Viewbox Width="14" Height="14" Margin="0,0,6,0">
                                             <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Primary300Brush}" Data="{StaticResource IconEdit}" />
@@ -267,5 +267,102 @@
                 </Grid>
             </StackPanel>
         </StackPanel>
+        <!-- نافذة تعديل الخطة -->
+        <Grid Background="#B304100C" Visibility="{Binding IsEditingPlan, Converter={StaticResource BoolToVisibility}}">
+            <Border Style="{StaticResource CardBorder}" Width="460" Padding="26" CornerRadius="20"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource ElevationDialogEffect}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Tag="{StaticResource IconX}"
+                                Command="{Binding CloseEditPlanCommand}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="36" Height="36" CornerRadius="18" Background="{StaticResource GoldSubtleBrush}">
+                                <Viewbox Width="16" Height="16">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconEdit}" />
+                                </Viewbox>
+                            </Border>
+                            <TextBlock Text="{lex:Loc Quran_EditTitle}" Margin="10,0,0,0" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock Text="{lex:Loc Quran_EditText}" Margin="0,14,0,0" FontSize="13" TextWrapping="Wrap"
+                               Foreground="{StaticResource TextSecondaryBrush}" />
+
+                    <Border Margin="0,18,0,0" Padding="14,10" CornerRadius="14" Background="{StaticResource SurfaceInputBrush}">
+                        <DockPanel>
+                            <controls:Counter DockPanel.Dock="Right" Value="{Binding EditKhatmas}"
+                                              IncreaseCommand="{Binding IncreaseEditKhatmasCommand}"
+                                              DecreaseCommand="{Binding DecreaseEditKhatmasCommand}" />
+                            <TextBlock Text="{lex:Loc Quran_KhatmasCount}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </DockPanel>
+                    </Border>
+
+                    <Border Margin="0,12,0,0" Padding="16,12" CornerRadius="14" BorderThickness="1"
+                            Background="{StaticResource SurfaceInputBrush}" BorderBrush="{StaticResource BorderSubtleBrush}">
+                        <UniformGrid Columns="3">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="{lex:Loc Quran_CurrentWird}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock Text="{Binding EditCurrentWirdText}" Margin="0,6,0,0" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="{lex:Loc Quran_NewWirdLabel}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock Text="{Binding EditNewWirdText}" Margin="0,6,0,0" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                           Foreground="{StaticResource Gold400Brush}" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="{lex:Loc Quran_RemainingDays}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock Text="{Binding EditRemainingDaysText}" Margin="0,6,0,0" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </UniformGrid>
+                    </Border>
+
+                    <controls:AlertBanner Kind="Warning" Margin="0,12,0,0" Message="{Binding EditNoteText}" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Content="{lex:Loc Quran_SaveChanges}" Command="{Binding SavePlanEditCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Content="{lex:Loc Common_Cancel}" Command="{Binding CloseEditPlanCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- تهنئة إتمام الختمة -->
+        <Grid Background="#B304100C" Visibility="{Binding ShowKhatmaDone, Converter={StaticResource BoolToVisibility}}">
+            <Border Width="460" Padding="30" CornerRadius="20" BorderThickness="1"
+                    Background="{StaticResource SurfaceRaisedBrush}" BorderBrush="{StaticResource Gold600Brush}"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource GlowGoldEffect}">
+                <StackPanel>
+                    <Grid Width="80" Height="80" HorizontalAlignment="Center">
+                        <Rectangle Width="56" Height="56" Stroke="{StaticResource Gold500Brush}" StrokeThickness="1.5" RenderTransformOrigin="0.5,0.5">
+                            <Rectangle.RenderTransform>
+                                <RotateTransform Angle="45" />
+                            </Rectangle.RenderTransform>
+                        </Rectangle>
+                        <Rectangle Width="56" Height="56" Stroke="{StaticResource Gold500Brush}" StrokeThickness="1.5" />
+                        <Viewbox Width="24" Height="24">
+                            <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconCheck}" />
+                        </Viewbox>
+                    </Grid>
+                    <TextBlock Text="{Binding KhatmaDoneTitle}" Margin="0,20,0,0" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"
+                               TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource Gold300Brush}" />
+                    <TextBlock Text="{Binding KhatmaDoneText}" Margin="0,12,0,0" FontSize="13" LineHeight="22" TextAlignment="Center"
+                               TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ" Margin="0,14,0,0" HorizontalAlignment="Center" FlowDirection="RightToLeft"
+                               FontFamily="{StaticResource QuranFont}" FontSize="22" Foreground="{StaticResource TextPrimaryBrush}" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                        <Button Style="{StaticResource GoldButton}" Command="{Binding AddKhatmaCommand}"
+                                Visibility="{Binding AllKhatmasDone, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="14" Height="14" Margin="0,0,6,0">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource TextOnGoldBrush}" Data="{StaticResource IconPlus}" />
+                                </Viewbox>
+                                <TextBlock Text="{lex:Loc Quran_AddKhatma}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Content="{lex:Loc Common_Close}"
+                                Command="{Binding CloseKhatmaDoneCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

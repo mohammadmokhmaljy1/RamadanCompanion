@@ -708,4 +708,55 @@ Error details:
   <data name="Home_CreatePlan" xml:space="preserve">
     <value>Create plan</value>
   </data>
+  <data name="Quran_EditTitle" xml:space="preserve">
+    <value>Edit khatma plan</value>
+  </data>
+  <data name="Quran_EditText" xml:space="preserve">
+    <value>Change the number of khatmas and we'll spread the remaining pages over the days left.</value>
+  </data>
+  <data name="Quran_KhatmasCount" xml:space="preserve">
+    <value>Number of khatmas</value>
+  </data>
+  <data name="Quran_CurrentWird" xml:space="preserve">
+    <value>Current wird</value>
+  </data>
+  <data name="Quran_NewWirdLabel" xml:space="preserve">
+    <value>New wird</value>
+  </data>
+  <data name="Quran_EditNote" xml:space="preserve">
+    <value>Your previous reading is kept, and the wird is calculated from the pages you've read ({0}).</value>
+  </data>
+  <data name="Quran_SaveChanges" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Quran_PlanUpdated" xml:space="preserve">
+    <value>Plan updated: {0}.</value>
+  </data>
+  <data name="Quran_NewWird" xml:space="preserve">
+    <value>Today's wird is now {0}.</value>
+  </data>
+  <data name="Quran_DoneTitle" xml:space="preserve">
+    <value>Congratulations! You completed the Quran</value>
+  </data>
+  <data name="Quran_DoneTitleMore" xml:space="preserve">
+    <value>Congratulations! You completed another khatma</value>
+  </data>
+  <data name="Quran_DoneReached" xml:space="preserve">
+    <value>You reached page {0} on Ramadan day {1}.</value>
+  </data>
+  <data name="Quran_DoneAll" xml:space="preserve">
+    <value>You've completed every khatma you planned. May Allah accept it from you.</value>
+  </data>
+  <data name="Quran_DoneLeft" xml:space="preserve">
+    <value>{0} left in your plan. May Allah accept it from you.</value>
+  </data>
+  <data name="Quran_AddKhatma" xml:space="preserve">
+    <value>Add a new khatma</value>
+  </data>
 </root>

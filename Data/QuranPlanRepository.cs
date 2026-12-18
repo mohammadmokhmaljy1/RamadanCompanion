@@ -75,5 +75,39 @@ namespace RamadanCompanion.Data
             cmd.Parameters.Add("@LastPage", SqlDbType.SmallInt).Value = lastPage;
             await cmd.ExecuteNonQueryAsync();
         }
+
+        // تعديل عدد الختمات (الورد يُعاد حسابه من الصفحات المتبقية، فلا نغيّر السجلات)
+        public async Task<bool> UpdateTargetAsync(int planId, byte targetKhatmas)
+        {
+            const string sql = @"
+                UPDATE dbo.QuranPlans
+                SET TargetKhatmas = @Target, UpdatedAt = SYSDATETIME()
+                WHERE PlanId = @PlanId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@PlanId", SqlDbType.Int).Value = planId;
+            cmd.Parameters.Add("@Target", SqlDbType.TinyInt).Value = targetKhatmas;
+            return await cmd.ExecuteNonQueryAsync() == 1;
+        }
+
+        // نحفظ عدد الختمات التي هنّأنا المستخدم عليها حتى لا تظهر شاشة الإتمام مرتين
+        public async Task UpdateCompletedAsync(int planId, byte completedKhatmas)
+        {
+            const string sql = @"
+                UPDATE dbo.QuranPlans
+                SET CompletedKhatmas = @Completed, UpdatedAt = SYSDATETIME()
+                WHERE PlanId = @PlanId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@PlanId", SqlDbType.Int).Value = planId;
+            cmd.Parameters.Add("@Completed", SqlDbType.TinyInt).Value = completedKhatmas;
+            await cmd.ExecuteNonQueryAsync();
+        }
     }
 }

@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -385,6 +385,7 @@ namespace RamadanCompanion.ViewModels
                 ToPage = string.Empty;
                 FromPage = string.Empty;
                 await LoadAsync();
+                await CheckKhatmaCompletedAsync(to);
 
                 SavedMessage = _progress is { WirdDone: true }
                     ? LanguageService.Get("Quran_SavedComplete")
@@ -450,6 +451,135 @@ namespace RamadanCompanion.ViewModels
             catch (Exception)
             {
                 ErrorMessage = LanguageService.Get("Error_Database");
+            }
+        }
+
+        // ---------- تعديل الخطة ----------
+
+        [ObservableProperty] private bool _isEditingPlan;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(EditNewWirdText))]
+        [NotifyCanExecuteChangedFor(nameof(DecreaseEditKhatmasCommand), nameof(IncreaseEditKhatmasCommand), nameof(SavePlanEditCommand))]
+        private int _editKhatmas = 1;
+
+        public string EditCurrentWirdText => _progress is null ? string.Empty : LanguageService.Count(_progress.TodayTarget, "Count_Pages");
+
+        // (الصفحات المطلوبة كلها - المقروءة قبل اليوم) ÷ الأيام المتبقية
+        public string EditNewWirdText => _progress is null ? string.Empty
+            : LanguageService.Count(QuranPlanCalculator.TodayTarget(EditKhatmas, _progress.PagesRead - _progress.ReadToday, _progress.RemainingDays), "Count_Pages");
+
+        public string EditRemainingDaysText => _progress is null ? string.Empty : LanguageService.Count(_progress.RemainingDays, "Count_Days");
+
+        public string EditNoteText => LanguageService.Format("Quran_EditNote", _progress?.PagesRead ?? 0);
+
+        // لا يقل العدد عن الختمات المكتملة
+        private int MinEditKhatmas => Math.Max(1, _progress?.CompletedKhatmas ?? 1);
+
+        [RelayCommand]
+        private void OpenEditPlan()
+        {
+            if (Plan is null)
+            {
+                return;
+            }
+
+            EditKhatmas = Plan.TargetKhatmas;
+            OnPropertyChanged(nameof(EditCurrentWirdText));
+            OnPropertyChanged(nameof(EditNewWirdText));
+            OnPropertyChanged(nameof(EditRemainingDaysText));
+            OnPropertyChanged(nameof(EditNoteText));
+            IsEditingPlan = true;
+        }
+
+        [RelayCommand]
+        private void CloseEditPlan() => IsEditingPlan = false;
+
+        [RelayCommand(CanExecute = nameof(CanDecreaseEdit))]
+        private void DecreaseEditKhatmas() => EditKhatmas--;
+
+        private bool CanDecreaseEdit() => EditKhatmas > MinEditKhatmas;
+
+        [RelayCommand(CanExecute = nameof(CanIncreaseEdit))]
+        private void IncreaseEditKhatmas() => EditKhatmas++;
+
+        private bool CanIncreaseEdit() => EditKhatmas < MaxKhatmas;
+
+        private bool CanSavePlanEdit() => Plan is not null && EditKhatmas != Plan.TargetKhatmas;
+
+        [RelayCommand(CanExecute = nameof(CanSavePlanEdit))]
+        private async Task SavePlanEditAsync()
+        {
+            await ChangeTargetAsync(EditKhatmas);
+            IsEditingPlan = false;
+        }
+
+        private async Task ChangeTargetAsync(int khatmas)
+        {
+            if (Plan is null)
+            {
+                return;
+            }
+
+            try
+            {
+                if (await _plans.UpdateTargetAsync(Plan.PlanId, (byte)khatmas))
+                {
+                    await LoadAsync();
+                    SavedMessage = LanguageService.Format("Quran_PlanUpdated", KhatmasText(khatmas))
+                                   + " " + LanguageService.Format("Quran_NewWird", LanguageService.Count(_progress?.TodayTarget ?? 0, "Count_Pages"));
+                }
+            }
+            catch (Exception)
+            {
+                ErrorMessage = LanguageService.Get("Error_Database");
+            }
+        }
+
+        // ---------- إتمام الختمة ----------
+
+        [ObservableProperty] private bool _showKhatmaDone;
+        [ObservableProperty] private string _khatmaDoneTitle = string.Empty;
+        [ObservableProperty] private string _khatmaDoneText = string.Empty;
+        [ObservableProperty] private bool _allKhatmasDone;
+
+        // تظهر مرة واحدة لكل ختمة: نقارن بما حفظناه في CompletedKhatmas
+        private async Task CheckKhatmaCompletedAsync(int lastPage)
+        {
+            if (_progress is null || Plan is null)
+            {
+                return;
+            }
+
+            int completed = _progress.CompletedKhatmas;
+            if (completed <= Plan.CompletedKhatmas)
+            {
+                return;
+            }
+
+            await _plans.UpdateCompletedAsync(Plan.PlanId, (byte)Math.Min(completed, byte.MaxValue));
+            Plan.CompletedKhatmas = (byte)completed;
+
+            AllKhatmasDone = completed >= Plan.TargetKhatmas;
+            KhatmaDoneTitle = LanguageService.Get(completed == 1 ? "Quran_DoneTitle" : "Quran_DoneTitleMore");
+            string reached = LanguageService.Format("Quran_DoneReached", lastPage, _progress.CurrentDay);
+            KhatmaDoneText = AllKhatmasDone
+                ? reached + " " + LanguageService.Get("Quran_DoneAll")
+                : reached + " " + LanguageService.Format("Quran_DoneLeft", KhatmasText(Plan.TargetKhatmas - completed));
+            ShowKhatmaDone = true;
+        }
+
+        [RelayCommand]
+        private void CloseKhatmaDone() => ShowKhatmaDone = false;
+
+        // «إضافة ختمة جديدة»: نزيد الهدف ختمة ويُعاد حساب الورد
+        [RelayCommand]
+        private async Task AddKhatmaAsync()
+        {
+            ShowKhatmaDone = false;
+            if (Plan is not null && Plan.TargetKhatmas < MaxKhatmas)
+            {
+                await ChangeTargetAsync(Plan.TargetKhatmas + 1);
             }
         }
 

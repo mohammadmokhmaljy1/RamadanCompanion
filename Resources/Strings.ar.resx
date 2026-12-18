@@ -708,4 +708,55 @@
   <data name="Home_CreatePlan" xml:space="preserve">
     <value>ضع خطتك</value>
   </data>
+  <data name="Quran_EditTitle" xml:space="preserve">
+    <value>تعديل خطة الختمة</value>
+  </data>
+  <data name="Quran_EditText" xml:space="preserve">
+    <value>غيّر عدد الختمات وسنعيد توزيع الصفحات المتبقية على أيام الشهر المتبقية.</value>
+  </data>
+  <data name="Quran_KhatmasCount" xml:space="preserve">
+    <value>عدد الختمات</value>
+  </data>
+  <data name="Quran_CurrentWird" xml:space="preserve">
+    <value>الورد الحالي</value>
+  </data>
+  <data name="Quran_NewWirdLabel" xml:space="preserve">
+    <value>الورد الجديد</value>
+  </data>
+  <data name="Quran_EditNote" xml:space="preserve">
+    <value>قراءاتك السابقة محفوظة، وسيُحسب الورد من الصفحات التي قرأتها ({0}).</value>
+  </data>
+  <data name="Quran_SaveChanges" xml:space="preserve">
+    <value>حفظ التعديل</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Quran_PlanUpdated" xml:space="preserve">
+    <value>تم تعديل الخطة: {0}.</value>
+  </data>
+  <data name="Quran_NewWird" xml:space="preserve">
+    <value>ورد اليوم الآن {0}.</value>
+  </data>
+  <data name="Quran_DoneTitle" xml:space="preserve">
+    <value>مبارك! أتممت ختمة القرآن</value>
+  </data>
+  <data name="Quran_DoneTitleMore" xml:space="preserve">
+    <value>مبارك! أتممت ختمة جديدة</value>
+  </data>
+  <data name="Quran_DoneReached" xml:space="preserve">
+    <value>وصلت إلى الصفحة {0} في اليوم {1} من رمضان.</value>
+  </data>
+  <data name="Quran_DoneAll" xml:space="preserve">
+    <value>اكتملت كل الختمات التي خططت لها، تقبّل الله منك.</value>
+  </data>
+  <data name="Quran_DoneLeft" xml:space="preserve">
+    <value>بقي في خطتك {0}، تقبّل الله منك.</value>
+  </data>
+  <data name="Quran_AddKhatma" xml:space="preserve">
+    <value>إضافة ختمة جديدة</value>
+  </data>
 </root>
