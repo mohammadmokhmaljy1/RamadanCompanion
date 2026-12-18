@@ -1563,4 +1563,67 @@
   <data name="Admin_SeasonLinked" xml:space="preserve">
     <value>موسم رمضان {0} مرتبط بـ {1} مستخدماً وخطط ختمات وسجلات عبادات أو أهداف. يمكنك تعديل تاريخ بدايته فقط.</value>
   </data>
+  <data name="Admin_DuasSubtitle" xml:space="preserve">
+    <value>دعاء لكل يوم من أيام الموسم يظهر في الصفحة الرئيسية</value>
+  </data>
+  <data name="Admin_DuasSearch" xml:space="preserve">
+    <value>ابحث في نص الدعاء</value>
+  </data>
+  <data name="Admin_DuasTabAll" xml:space="preserve">
+    <value>الكل ({0})</value>
+  </data>
+  <data name="Admin_DuasTabMissing" xml:space="preserve">
+    <value>بلا دعاء ({0})</value>
+  </data>
+  <data name="Admin_DuasShown" xml:space="preserve">
+    <value>يُعرض {0} من {1} يوماً</value>
+  </data>
+  <data name="Admin_DuasNoResults" xml:space="preserve">
+    <value>لا يوجد دعاء يطابق البحث</value>
+  </data>
+  <data name="Admin_DuasNoSeason" xml:space="preserve">
+    <value>أضف موسم رمضان أولاً، ثم أضف أدعيته.</value>
+  </data>
+  <data name="Admin_ColDay" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Admin_ColDuaAr" xml:space="preserve">
+    <value>النص العربي</value>
+  </data>
+  <data name="Admin_ColDuaEn" xml:space="preserve">
+    <value>الترجمة الإنجليزية</value>
+  </data>
+  <data name="Dua_StateComplete" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="Dua_StateToday" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Dua_StateMissing" xml:space="preserve">
+    <value>ناقص</value>
+  </data>
+  <data name="Admin_DuaMissingText" xml:space="preserve">
+    <value>لم يُضَف دعاء بعد</value>
+  </data>
+  <data name="Admin_DuaEditTitle" xml:space="preserve">
+    <value>تعديل دعاء اليوم {0}</value>
+  </data>
+  <data name="Admin_DuaAddTitle" xml:space="preserve">
+    <value>إضافة دعاء اليوم {0}</value>
+  </data>
+  <data name="Admin_DuaPreview" xml:space="preserve">
+    <value>معاينة في التطبيق · اليوم {0}</value>
+  </data>
+  <data name="Admin_DuaSave" xml:space="preserve">
+    <value>حفظ الدعاء</value>
+  </data>
+  <data name="Admin_DuaArRequired" xml:space="preserve">
+    <value>النص العربي مطلوب</value>
+  </data>
+  <data name="Admin_DuaTooLong" xml:space="preserve">
+    <value>يجب ألا يزيد النص عن {0} حرف</value>
+  </data>
+  <data name="Admin_DuaSaved" xml:space="preserve">
+    <value>تم حفظ دعاء اليوم {0}.</value>
+  </data>
 </root>

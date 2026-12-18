@@ -1563,4 +1563,67 @@ Error details:
   <data name="Admin_SeasonLinked" xml:space="preserve">
     <value>Ramadan {0} is linked to {1} users with khatma plans, worship logs or goals. You can only change its start date.</value>
   </data>
+  <data name="Admin_DuasSubtitle" xml:space="preserve">
+    <value>A dua for each day of the season, shown on the home page</value>
+  </data>
+  <data name="Admin_DuasSearch" xml:space="preserve">
+    <value>Search the dua text</value>
+  </data>
+  <data name="Admin_DuasTabAll" xml:space="preserve">
+    <value>All ({0})</value>
+  </data>
+  <data name="Admin_DuasTabMissing" xml:space="preserve">
+    <value>Without a dua ({0})</value>
+  </data>
+  <data name="Admin_DuasShown" xml:space="preserve">
+    <value>Showing {0} of {1} days</value>
+  </data>
+  <data name="Admin_DuasNoResults" xml:space="preserve">
+    <value>No dua matches your search</value>
+  </data>
+  <data name="Admin_DuasNoSeason" xml:space="preserve">
+    <value>Add a Ramadan season first, then add its duas.</value>
+  </data>
+  <data name="Admin_ColDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Admin_ColDuaAr" xml:space="preserve">
+    <value>Arabic text</value>
+  </data>
+  <data name="Admin_ColDuaEn" xml:space="preserve">
+    <value>English translation</value>
+  </data>
+  <data name="Dua_StateComplete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Dua_StateToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Dua_StateMissing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="Admin_DuaMissingText" xml:space="preserve">
+    <value>No dua added yet</value>
+  </data>
+  <data name="Admin_DuaEditTitle" xml:space="preserve">
+    <value>Edit the dua of day {0}</value>
+  </data>
+  <data name="Admin_DuaAddTitle" xml:space="preserve">
+    <value>Add the dua of day {0}</value>
+  </data>
+  <data name="Admin_DuaPreview" xml:space="preserve">
+    <value>Preview in the app · Day {0}</value>
+  </data>
+  <data name="Admin_DuaSave" xml:space="preserve">
+    <value>Save dua</value>
+  </data>
+  <data name="Admin_DuaArRequired" xml:space="preserve">
+    <value>The Arabic text is required</value>
+  </data>
+  <data name="Admin_DuaTooLong" xml:space="preserve">
+    <value>The text must not exceed {0} characters</value>
+  </data>
+  <data name="Admin_DuaSaved" xml:space="preserve">
+    <value>The dua of day {0} has been saved.</value>
+  </data>
 </root>
