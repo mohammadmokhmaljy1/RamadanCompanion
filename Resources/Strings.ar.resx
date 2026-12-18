@@ -609,4 +609,103 @@
   <data name="Quran_EditPlan" xml:space="preserve">
     <value>تعديل الخطة</value>
   </data>
+  <data name="Quran_KhatmaProgress" xml:space="preserve">
+    <value>تقدّم الختمة {0}</value>
+  </data>
+  <data name="Quran_PagesOf" xml:space="preserve">
+    <value>{0} من {1} صفحة</value>
+  </data>
+  <data name="Quran_JuzDone" xml:space="preserve">
+    <value>جزء مكتمل</value>
+  </data>
+  <data name="Quran_JuzCurrent" xml:space="preserve">
+    <value>الجزء الحالي</value>
+  </data>
+  <data name="Quran_JuzPending" xml:space="preserve">
+    <value>لم يُقرأ</value>
+  </data>
+  <data name="Quran_LogTitle" xml:space="preserve">
+    <value>تسجيل قراءة</value>
+  </data>
+  <data name="Quran_FromPage" xml:space="preserve">
+    <value>من صفحة</value>
+  </data>
+  <data name="Quran_ToPage" xml:space="preserve">
+    <value>إلى صفحة</value>
+  </data>
+  <data name="Quran_SaveReading" xml:space="preserve">
+    <value>حفظ القراءة</value>
+  </data>
+  <data name="Quran_SaveEdit" xml:space="preserve">
+    <value>حفظ التعديل</value>
+  </data>
+  <data name="Quran_CancelEdit" xml:space="preserve">
+    <value>إلغاء التعديل</value>
+  </data>
+  <data name="Quran_PageRange" xml:space="preserve">
+    <value>الصفحة بين 1 و604</value>
+  </data>
+  <data name="Quran_ToAfterFrom" xml:space="preserve">
+    <value>صفحة النهاية يجب أن تكون بعد البداية</value>
+  </data>
+  <data name="Quran_PagesInvalid" xml:space="preserve">
+    <value>أدخل أرقام صفحات بين 1 و604، والنهاية بعد البداية.</value>
+  </data>
+  <data name="Quran_PreviewComplete" xml:space="preserve">
+    <value>ستُسجَّل {0}، ويكتمل بها ورد اليوم.</value>
+  </data>
+  <data name="Quran_PreviewLeft" xml:space="preserve">
+    <value>ستُسجَّل {0}، ويبقى {1} من ورد اليوم.</value>
+  </data>
+  <data name="Quran_SavedComplete" xml:space="preserve">
+    <value>أحسنت! أكملت ورد اليوم كاملاً.</value>
+  </data>
+  <data name="Quran_Saved" xml:space="preserve">
+    <value>تم الحفظ: سُجّلت {0}، وورد اليوم الآن {1}.</value>
+  </data>
+  <data name="Quran_LogOnlyInRamadan" xml:space="preserve">
+    <value>يبدأ تسجيل القراءة مع أول يوم من رمضان.</value>
+  </data>
+  <data name="Quran_HistoryTitle" xml:space="preserve">
+    <value>سجل القراءة</value>
+  </data>
+  <data name="Quran_LastLogs" xml:space="preserve">
+    <value>آخر {0} تسجيلات</value>
+  </data>
+  <data name="Quran_NoLogs" xml:space="preserve">
+    <value>لم تسجّل أي قراءة بعد.</value>
+  </data>
+  <data name="Quran_LogRange" xml:space="preserve">
+    <value>صفحة {0} ← {1}</value>
+  </data>
+  <data name="Quran_TodayAt" xml:space="preserve">
+    <value>اليوم {0}</value>
+  </data>
+  <data name="Quran_YesterdayAt" xml:space="preserve">
+    <value>أمس {0}</value>
+  </data>
+  <data name="Quran_RamadanDay" xml:space="preserve">
+    <value>{0} رمضان</value>
+  </data>
+  <data name="Quran_DeleteTitle" xml:space="preserve">
+    <value>حذف التسجيل</value>
+  </data>
+  <data name="Quran_DeleteConfirm" xml:space="preserve">
+    <value>هل تريد حذف التسجيل «{0}»؟ سيُعاد حساب تقدّمك وورد اليوم.</value>
+  </data>
+  <data name="Home_WirdTitle" xml:space="preserve">
+    <value>ورد اليوم</value>
+  </data>
+  <data name="Home_WirdPages" xml:space="preserve">
+    <value>{0} / {1} صفحة</value>
+  </data>
+  <data name="Home_LogReading" xml:space="preserve">
+    <value>سجّل قراءة</value>
+  </data>
+  <data name="Home_NoPlan" xml:space="preserve">
+    <value>لم تحدّد خطة الختمة بعد.</value>
+  </data>
+  <data name="Home_CreatePlan" xml:space="preserve">
+    <value>ضع خطتك</value>
+  </data>
 </root>

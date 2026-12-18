@@ -1,4 +1,4 @@
-using System.Data;
+﻿using System.Data;
 using Microsoft.Data.SqlClient;
 using RamadanCompanion.Models;
 
@@ -57,6 +57,23 @@ namespace RamadanCompanion.Data
 
             plan.PlanId = (int)(await cmd.ExecuteScalarAsync())!;
             return plan.PlanId;
+        }
+
+        // آخر صفحة وصل إليها المستخدم (منها نقترح «من صفحة» في التسجيل التالي)
+        public async Task UpdateLastPageAsync(int planId, short lastPage)
+        {
+            const string sql = @"
+                UPDATE dbo.QuranPlans
+                SET LastPage = @LastPage, UpdatedAt = SYSDATETIME()
+                WHERE PlanId = @PlanId;";
+
+            await using SqlConnection connection = DbHelper.GetConnection();
+            await connection.OpenAsync();
+
+            await using SqlCommand cmd = new(sql, connection);
+            cmd.Parameters.Add("@PlanId", SqlDbType.Int).Value = planId;
+            cmd.Parameters.Add("@LastPage", SqlDbType.SmallInt).Value = lastPage;
+            await cmd.ExecuteNonQueryAsync();
         }
     }
 }

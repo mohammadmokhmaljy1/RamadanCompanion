@@ -64,6 +64,12 @@ namespace RamadanCompanion.ViewModels
 
         [ObservableProperty] private string _duaText = string.Empty;
 
+        // بطاقة ورد اليوم
+        [ObservableProperty] private bool _hasQuranPlan;
+        [ObservableProperty] private string _wirdText = string.Empty;
+        [ObservableProperty] private string _wirdHint = string.Empty;
+        [ObservableProperty] private double _wirdProgress;
+
         // حالة «قبل رمضان»
         private RamadanDayInfo? _dayInfo;
 
@@ -112,6 +118,30 @@ namespace RamadanCompanion.ViewModels
             BuildDay();
             BuildPrayers();
             _ = LoadDuaAsync();
+            _ = LoadWirdAsync();
+        }
+
+        private async Task LoadWirdAsync()
+        {
+            try
+            {
+                var progress = await new QuranProgressService().LoadAsync();
+                HasQuranPlan = progress is not null;
+                if (progress is null)
+                {
+                    return;
+                }
+
+                WirdText = LanguageService.Format("Home_WirdPages", progress.ReadToday, progress.TodayTarget);
+                WirdProgress = progress.TodayTarget == 0 ? 100 : Math.Min(100, progress.ReadToday * 100.0 / progress.TodayTarget);
+                WirdHint = progress.WirdDone
+                    ? LanguageService.Get("Quran_WirdDone")
+                    : LanguageService.Format("Quran_PagesLeftToday", LanguageService.Count(progress.LeftToday, "Count_Pages"));
+            }
+            catch (Exception)
+            {
+                HasQuranPlan = false;
+            }
         }
 
         // يوم رمضان الحقيقي (بعد أذان العشاء يبدأ اليوم التالي) وحالة «قبل رمضان»

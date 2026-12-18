@@ -1,3 +1,6 @@
+using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using RamadanCompanion.Data;
@@ -6,11 +9,27 @@ using RamadanCompanion.Services;
 
 namespace RamadanCompanion.ViewModels
 {
+    public enum JuzState
+    {
+        Pending,
+        Current,
+        Done
+    }
+
+    // خانة جزء في شبكة تقدّم الختمة
+    public record JuzCell(int Number, JuzState State);
+
+    // سطر في «سجل القراءة»
+    public record ReadingLogRow(int LogId, short FromPage, short ToPage, string WhenText, string RangeText, string PagesText);
+
     public partial class QuranViewModel : PageViewModel
     {
         private const int MaxKhatmas = 10;
+        private const int RecentLogsCount = 5;
 
         private readonly QuranPlanRepository _plans = new();
+        private readonly QuranReadingLogRepository _logs = new();
+        private readonly QuranProgressService _progressService = new();
 
         public override string Title => LanguageService.Get("Menu_Quran");
 
@@ -37,24 +56,14 @@ namespace RamadanCompanion.ViewModels
         public bool HasPlan => !IsLoading && Plan is not null;
         public bool ShowSetup => !IsLoading && !NoSeason && Plan is null;
 
+        private QuranProgress? _progress;
+
         private RamadanSeason? Season => AppState.Instance.Season;
-
-        // اليوم الذي نحسب منه: يوم رمضان الحالي، أو اليوم الأول إن لم يبدأ بعد
-        private int CurrentDay
-        {
-            get
-            {
-                var info = AppState.Instance.DayInfo;
-                return info.Phase switch
-                {
-                    RamadanPhase.During => info.Day,
-                    RamadanPhase.After => info.DaysCount,
-                    _ => 1
-                };
-            }
-        }
-
+        private int CurrentDay => QuranProgressService.CurrentDay(AppState.Instance.DayInfo);
         private int DaysCount => Season?.DaysCount ?? 30;
+
+        // التسجيل بيوم رمضان فقط، فقبل رمضان وبعده يتوقف
+        public bool CanLogToday => AppState.Instance.DayInfo.Phase == RamadanPhase.During;
 
         // ---------- إنشاء الخطة ----------
 
@@ -101,9 +110,7 @@ namespace RamadanCompanion.ViewModels
             try
             {
                 await _plans.AddAsync(plan);
-                Plan = plan;
-                RefreshTitles();
-                BuildStats();
+                await LoadAsync();
             }
             catch (Exception)
             {
@@ -113,9 +120,6 @@ namespace RamadanCompanion.ViewModels
 
         // ---------- عرض الخطة ----------
 
-        private int PagesRead { get; set; }
-        private int ReadToday { get; set; }
-
         [ObservableProperty] private string _completedText = string.Empty;
         [ObservableProperty] private string _currentKhatmaText = string.Empty;
         [ObservableProperty] private string _pagesReadText = string.Empty;
@@ -124,7 +128,16 @@ namespace RamadanCompanion.ViewModels
         [ObservableProperty] private string _todayHint = string.Empty;
         [ObservableProperty] private string _remainingDaysText = string.Empty;
         [ObservableProperty] private string _planSummary = string.Empty;
-        [ObservableProperty] private int _todayTarget;
+
+        // تقدّم الختمة الحالية
+        [ObservableProperty] private string _khatmaTitle = string.Empty;
+        [ObservableProperty] private string _khatmaPagesText = string.Empty;
+        [ObservableProperty] private double _khatmaProgress;
+
+        public ObservableCollection<JuzCell> Juz { get; } = new();
+        public ObservableCollection<ReadingLogRow> RecentLogs { get; } = new();
+
+        [ObservableProperty] private string _recentLogsBadge = string.Empty;
 
         public override void OnActivated()
         {
@@ -136,19 +149,25 @@ namespace RamadanCompanion.ViewModels
         {
             ErrorMessage = string.Empty;
             NoSeason = Season is null || SessionService.CurrentUser is null;
+            OnPropertyChanged(nameof(CanLogToday));
             if (NoSeason)
             {
                 return;
             }
 
-            IsLoading = true;
+            IsLoading = Plan is null;
             try
             {
-                Plan = await _plans.GetAsync(SessionService.CurrentUser!.UserId, Season!.SeasonId);
                 SetupDays = QuranPlanCalculator.RemainingDays(DaysCount, CurrentDay);
-                PagesRead = 0;
-                ReadToday = 0;
+                _progress = await _progressService.LoadAsync();
+                Plan = _progress?.Plan;
+                await LoadRecentLogsAsync();
                 BuildStats();
+
+                if (string.IsNullOrEmpty(FromPage) && _progress is not null && EditingLogId is null)
+                {
+                    FromPage = _progress.NextPage.ToString();
+                }
             }
             catch (Exception)
             {
@@ -163,31 +182,275 @@ namespace RamadanCompanion.ViewModels
 
         private void BuildStats()
         {
+            if (_progress is null)
+            {
+                return;
+            }
+
+            var p = _progress;
+            var (khatma, inKhatma) = QuranPlanCalculator.CurrentKhatma(p.PagesRead);
+            int percent = (int)Math.Round(inKhatma * 100.0 / QuranPlanCalculator.PagesPerKhatma);
+
+            CompletedText = $"{p.CompletedKhatmas} / {p.Plan.TargetKhatmas}";
+            CurrentKhatmaText = LanguageService.Format("Quran_CurrentKhatma", Ordinal(khatma));
+            PagesReadText = $"{inKhatma} / {QuranPlanCalculator.PagesPerKhatma}";
+            KhatmaPercentText = LanguageService.Format("Quran_PercentOfKhatma", percent);
+
+            TodayText = $"{p.ReadToday} / {p.TodayTarget}";
+            TodayHint = p.WirdDone
+                ? LanguageService.Get("Quran_WirdDone")
+                : LanguageService.Format("Quran_PagesLeftToday", LanguageService.Count(p.LeftToday, "Count_Pages"));
+            RemainingDaysText = LanguageService.Count(p.RemainingDays, "Count_Days");
+            PlanSummary = LanguageService.Format("Quran_PlanSummary", KhatmasText(p.Plan.TargetKhatmas), p.Plan.StartDay);
+
+            KhatmaTitle = LanguageService.Format("Quran_KhatmaProgress", Ordinal(khatma));
+            KhatmaPagesText = LanguageService.Format("Quran_PagesOf", inKhatma, QuranPlanCalculator.PagesPerKhatma);
+            KhatmaProgress = percent;
+
+            Juz.Clear();
+            int currentJuz = inKhatma >= QuranPlanCalculator.PagesPerKhatma ? 0 : QuranPlanCalculator.JuzOf(inKhatma + 1);
+            for (int j = 1; j <= 30; j++)
+            {
+                var state = inKhatma >= QuranPlanCalculator.JuzEndPage(j) ? JuzState.Done
+                    : j == currentJuz ? JuzState.Current
+                    : JuzState.Pending;
+                Juz.Add(new JuzCell(j, state));
+            }
+
+            UpdatePreview();
+        }
+
+        private async Task LoadRecentLogsAsync()
+        {
+            RecentLogs.Clear();
             if (Plan is null)
             {
                 return;
             }
 
-            int target = Plan.TargetKhatmas;
-            int completed = QuranPlanCalculator.CompletedKhatmas(PagesRead);
-            var (khatma, inKhatma) = QuranPlanCalculator.CurrentKhatma(PagesRead);
-            int remaining = QuranPlanCalculator.RemainingDays(DaysCount, CurrentDay);
+            var logs = await _logs.GetRecentAsync(Plan.PlanId, RecentLogsCount);
+            foreach (var log in logs)
+            {
+                RecentLogs.Add(new ReadingLogRow(
+                    log.ReadingLogId,
+                    log.FromPage,
+                    log.ToPage,
+                    WhenText(log),
+                    LanguageService.Format("Quran_LogRange", log.FromPage, log.ToPage),
+                    LanguageService.Count(log.PagesCount, "Count_Pages")));
+            }
 
-            CompletedText = $"{Math.Min(completed, 99)} / {target}";
-            CurrentKhatmaText = LanguageService.Format("Quran_CurrentKhatma", Ordinal(khatma));
-            PagesReadText = $"{inKhatma} / {QuranPlanCalculator.PagesPerKhatma}";
-            KhatmaPercentText = LanguageService.Format("Quran_PercentOfKhatma",
-                (int)Math.Round(inKhatma * 100.0 / QuranPlanCalculator.PagesPerKhatma));
+            RecentLogsBadge = LanguageService.Format("Quran_LastLogs", RecentLogs.Count);
+        }
 
-            TodayTarget = QuranPlanCalculator.TodayTarget(target, PagesRead - ReadToday, remaining);
-            TodayText = $"{ReadToday} / {TodayTarget}";
-            int left = Math.Max(0, TodayTarget - ReadToday);
-            TodayHint = left == 0
-                ? LanguageService.Get("Quran_WirdDone")
-                : LanguageService.Format("Quran_PagesLeftToday", LanguageService.Count(left, "Count_Pages"));
-            RemainingDaysText = LanguageService.Count(remaining, "Count_Days");
+        // اليوم 6:10 ص / أمس 9:40 م / 10 رمضان
+        private static string WhenText(QuranReadingLog log)
+        {
+            string time = Helpers.TimeFormat.WithPeriod(log.CreatedAt.TimeOfDay);
+            if (log.CreatedAt.Date == DateTime.Today)
+            {
+                return LanguageService.Format("Quran_TodayAt", time);
+            }
 
-            PlanSummary = LanguageService.Format("Quran_PlanSummary", KhatmasText(target), Plan.StartDay);
+            if (log.CreatedAt.Date == DateTime.Today.AddDays(-1))
+            {
+                return LanguageService.Format("Quran_YesterdayAt", time);
+            }
+
+            return LanguageService.Format("Quran_RamadanDay", log.RamadanDay);
+        }
+
+        // ---------- تسجيل قراءة ----------
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(SaveLogText))]
+        private int? _editingLogId;
+
+        public string SaveLogText => EditingLogId is null
+            ? LanguageService.Get("Quran_SaveReading")
+            : LanguageService.Get("Quran_SaveEdit");
+
+        [ObservableProperty] private string _fromPage = string.Empty;
+        [ObservableProperty] private string _toPage = string.Empty;
+        [ObservableProperty] private string _fromError = string.Empty;
+        [ObservableProperty] private string _toError = string.Empty;
+        [ObservableProperty] private string _formError = string.Empty;
+        [ObservableProperty] private string _previewText = string.Empty;
+        [ObservableProperty] private string _savedMessage = string.Empty;
+
+        [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(SaveLogCommand))]
+        private bool _isRangeValid;
+
+        partial void OnFromPageChanged(string value) => Validate(showErrors: false);
+        partial void OnToPageChanged(string value) => Validate(showErrors: false);
+
+        // الأرقام بين 1 و 604، و«إلى» أكبر من «من» أو يساويها
+        private bool Validate(bool showErrors)
+        {
+            FromError = ToError = FormError = string.Empty;
+            bool fromOk = int.TryParse(FromPage, NumberStyles.Integer, CultureInfo.InvariantCulture, out int from)
+                          && from is >= 1 and <= QuranPlanCalculator.PagesPerKhatma;
+            bool toOk = int.TryParse(ToPage, NumberStyles.Integer, CultureInfo.InvariantCulture, out int to)
+                        && to is >= 1 and <= QuranPlanCalculator.PagesPerKhatma;
+
+            bool bothTyped = !string.IsNullOrWhiteSpace(FromPage) && !string.IsNullOrWhiteSpace(ToPage);
+            bool orderOk = fromOk && toOk && to >= from;
+
+            if (bothTyped && !orderOk)
+            {
+                if (!fromOk)
+                {
+                    FromError = LanguageService.Get("Quran_PageRange");
+                }
+                else if (!toOk)
+                {
+                    ToError = LanguageService.Get("Quran_PageRange");
+                }
+                else
+                {
+                    ToError = LanguageService.Get("Quran_ToAfterFrom");
+                }
+
+                FormError = LanguageService.Get("Quran_PagesInvalid");
+            }
+            else if (showErrors && !bothTyped)
+            {
+                FormError = LanguageService.Get("Quran_PagesInvalid");
+            }
+
+            IsRangeValid = orderOk;
+            UpdatePreview();
+            return orderOk;
+        }
+
+        // «ستُسجَّل 8 صفحات، ويكتمل بها ورد اليوم»
+        private void UpdatePreview()
+        {
+            if (!IsRangeValid || _progress is null
+                || !int.TryParse(FromPage, out int from) || !int.TryParse(ToPage, out int to))
+            {
+                PreviewText = string.Empty;
+                return;
+            }
+
+            int pages = to - from + 1;
+            int oldPages = 0;
+            if (EditingLogId is int id && RecentLogs.FirstOrDefault(l => l.LogId == id) is ReadingLogRow row)
+            {
+                oldPages = row.ToPage - row.FromPage + 1;
+            }
+
+            int left = _progress.TodayTarget - (_progress.ReadToday - oldPages + pages);
+            string count = LanguageService.Count(pages, "Count_Pages");
+            PreviewText = left <= 0
+                ? LanguageService.Format("Quran_PreviewComplete", count)
+                : LanguageService.Format("Quran_PreviewLeft", count, LanguageService.Count(left, "Count_Pages"));
+        }
+
+        private bool CanSaveLog() => IsRangeValid && CanLogToday;
+
+        [RelayCommand(CanExecute = nameof(CanSaveLog))]
+        private async Task SaveLogAsync()
+        {
+            SavedMessage = string.Empty;
+            if (Plan is null || !Validate(showErrors: true))
+            {
+                return;
+            }
+
+            short from = short.Parse(FromPage, CultureInfo.InvariantCulture);
+            short to = short.Parse(ToPage, CultureInfo.InvariantCulture);
+            int pages = to - from + 1;
+
+            try
+            {
+                if (EditingLogId is int id)
+                {
+                    await _logs.UpdateAsync(id, from, to);
+                }
+                else
+                {
+                    await _logs.AddAsync(new QuranReadingLog
+                    {
+                        PlanId = Plan.PlanId,
+                        RamadanDay = (byte)AppState.Instance.DayInfo.Day,
+                        FromPage = from,
+                        ToPage = to
+                    });
+                    await _plans.UpdateLastPageAsync(Plan.PlanId, to);
+                }
+
+                EditingLogId = null;
+                ToPage = string.Empty;
+                FromPage = string.Empty;
+                await LoadAsync();
+
+                SavedMessage = _progress is { WirdDone: true }
+                    ? LanguageService.Get("Quran_SavedComplete")
+                    : LanguageService.Format("Quran_Saved", LanguageService.Count(pages, "Count_Pages"),
+                        LanguageService.Count(_progress?.TodayTarget ?? 0, "Count_Pages"));
+            }
+            catch (Exception)
+            {
+                ErrorMessage = LanguageService.Get("Error_Database");
+            }
+        }
+
+        [RelayCommand]
+        private void EditLog(ReadingLogRow? row)
+        {
+            if (row is null)
+            {
+                return;
+            }
+
+            SavedMessage = string.Empty;
+            EditingLogId = row.LogId;
+            FromPage = row.FromPage.ToString();
+            ToPage = row.ToPage.ToString();
+        }
+
+        [RelayCommand]
+        private void CancelEdit()
+        {
+            EditingLogId = null;
+            ToPage = string.Empty;
+            FromPage = _progress?.NextPage.ToString() ?? string.Empty;
+        }
+
+        [RelayCommand]
+        private async Task DeleteLogAsync(ReadingLogRow? row)
+        {
+            if (row is null)
+            {
+                return;
+            }
+
+            var answer = MessageBox.Show(
+                LanguageService.Format("Quran_DeleteConfirm", row.RangeText),
+                LanguageService.Get("Quran_DeleteTitle"),
+                MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (answer != MessageBoxResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                await _logs.DeleteAsync(row.LogId);
+                if (EditingLogId == row.LogId)
+                {
+                    CancelEdit();
+                }
+
+                SavedMessage = string.Empty;
+                await LoadAsync();
+            }
+            catch (Exception)
+            {
+                ErrorMessage = LanguageService.Get("Error_Database");
+            }
         }
 
         // ---------- نصوص ----------

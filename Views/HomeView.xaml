@@ -189,6 +189,36 @@
                         </Border>
                     </StackPanel>
 
+                    <!-- خلال رمضان: ورد اليوم -->
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,20"
+                            Visibility="{Binding IsBeforeRamadan, Converter={StaticResource ToVisibilityInverted}}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                <Viewbox Width="18" Height="18" Margin="0,0,8,0">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconBook}" />
+                                </Viewbox>
+                                <TextBlock Text="{lex:Loc Home_WirdTitle}" Style="{StaticResource SectionTitleText}" FontSize="16" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding HasQuranPlan, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{Binding WirdText}" FontSize="22" FontWeight="Bold" />
+                                <ProgressBar Style="{StaticResource ProgressBarGold}" Margin="0,12,0,0" Maximum="100"
+                                             Value="{Binding WirdProgress, Mode=OneWay}" />
+                                <TextBlock Text="{Binding WirdHint}" Margin="0,8,0,0" FontSize="12" Foreground="{StaticResource TextMutedBrush}" />
+                                <Button Style="{StaticResource PrimaryButton}" Margin="0,14,0,0" HorizontalAlignment="Stretch"
+                                        Content="{lex:Loc Home_LogReading}"
+                                        Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="Quran" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding HasQuranPlan, Converter={StaticResource ToVisibilityInverted}}">
+                                <TextBlock Text="{lex:Loc Home_NoPlan}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                                <Button Style="{StaticResource SecondaryButton}" Margin="0,14,0,0" HorizontalAlignment="Stretch"
+                                        Content="{lex:Loc Home_CreatePlan}"
+                                        Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="Quran" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
                     <Border Padding="20" CornerRadius="18" BorderThickness="1"
                             Background="{StaticResource GoldSubtleBrush}" BorderBrush="{StaticResource Gold600Brush}"
                             Visibility="{Binding DuaText, Converter={StaticResource ToVisibility}}">

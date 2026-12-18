@@ -609,4 +609,103 @@ Error details:
   <data name="Quran_EditPlan" xml:space="preserve">
     <value>Edit plan</value>
   </data>
+  <data name="Quran_KhatmaProgress" xml:space="preserve">
+    <value>Progress of the {0} khatma</value>
+  </data>
+  <data name="Quran_PagesOf" xml:space="preserve">
+    <value>{0} of {1} pages</value>
+  </data>
+  <data name="Quran_JuzDone" xml:space="preserve">
+    <value>Completed juz</value>
+  </data>
+  <data name="Quran_JuzCurrent" xml:space="preserve">
+    <value>Current juz</value>
+  </data>
+  <data name="Quran_JuzPending" xml:space="preserve">
+    <value>Not read yet</value>
+  </data>
+  <data name="Quran_LogTitle" xml:space="preserve">
+    <value>Log reading</value>
+  </data>
+  <data name="Quran_FromPage" xml:space="preserve">
+    <value>From page</value>
+  </data>
+  <data name="Quran_ToPage" xml:space="preserve">
+    <value>To page</value>
+  </data>
+  <data name="Quran_SaveReading" xml:space="preserve">
+    <value>Save reading</value>
+  </data>
+  <data name="Quran_SaveEdit" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Quran_CancelEdit" xml:space="preserve">
+    <value>Cancel editing</value>
+  </data>
+  <data name="Quran_PageRange" xml:space="preserve">
+    <value>Page must be between 1 and 604</value>
+  </data>
+  <data name="Quran_ToAfterFrom" xml:space="preserve">
+    <value>End page must come after the start</value>
+  </data>
+  <data name="Quran_PagesInvalid" xml:space="preserve">
+    <value>Enter page numbers between 1 and 604, with the end after the start.</value>
+  </data>
+  <data name="Quran_PreviewComplete" xml:space="preserve">
+    <value>{0} will be logged, completing today's wird.</value>
+  </data>
+  <data name="Quran_PreviewLeft" xml:space="preserve">
+    <value>{0} will be logged, {1} left of today's wird.</value>
+  </data>
+  <data name="Quran_SavedComplete" xml:space="preserve">
+    <value>Well done! You completed today's wird.</value>
+  </data>
+  <data name="Quran_Saved" xml:space="preserve">
+    <value>Saved: {0} logged. Today's wird is now {1}.</value>
+  </data>
+  <data name="Quran_LogOnlyInRamadan" xml:space="preserve">
+    <value>Reading can be logged from the first day of Ramadan.</value>
+  </data>
+  <data name="Quran_HistoryTitle" xml:space="preserve">
+    <value>Reading log</value>
+  </data>
+  <data name="Quran_LastLogs" xml:space="preserve">
+    <value>Last {0} entries</value>
+  </data>
+  <data name="Quran_NoLogs" xml:space="preserve">
+    <value>No reading logged yet.</value>
+  </data>
+  <data name="Quran_LogRange" xml:space="preserve">
+    <value>Page {0} ← {1}</value>
+  </data>
+  <data name="Quran_TodayAt" xml:space="preserve">
+    <value>Today {0}</value>
+  </data>
+  <data name="Quran_YesterdayAt" xml:space="preserve">
+    <value>Yesterday {0}</value>
+  </data>
+  <data name="Quran_RamadanDay" xml:space="preserve">
+    <value>{0} Ramadan</value>
+  </data>
+  <data name="Quran_DeleteTitle" xml:space="preserve">
+    <value>Delete entry</value>
+  </data>
+  <data name="Quran_DeleteConfirm" xml:space="preserve">
+    <value>Delete the entry "{0}"? Your progress and wird will be recalculated.</value>
+  </data>
+  <data name="Home_WirdTitle" xml:space="preserve">
+    <value>Today's wird</value>
+  </data>
+  <data name="Home_WirdPages" xml:space="preserve">
+    <value>{0} / {1} pages</value>
+  </data>
+  <data name="Home_LogReading" xml:space="preserve">
+    <value>Log reading</value>
+  </data>
+  <data name="Home_NoPlan" xml:space="preserve">
+    <value>You haven't set a khatma plan yet.</value>
+  </data>
+  <data name="Home_CreatePlan" xml:space="preserve">
+    <value>Create plan</value>
+  </data>
 </root>
