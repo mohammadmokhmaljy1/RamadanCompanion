@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -70,6 +70,37 @@ namespace RamadanCompanion.Services
             catch (PrayerTimesException ex) when (ex.IsConnectionError && cached is not null)
             {
                 return new PrayerTimesResult { Day = cached.Value.Day, IsFromCache = true, UpdatedAt = cached.Value.UpdatedAt };
+            }
+        }
+
+        // مواقيت فترة كاملة (الإمساكية): نجلب كل شهر ميلادي تمرّ به الفترة مرة واحدة ونحفظه.
+        // forceRefresh = زر «تحديث المواقيت»، وبدونه نستعمل المحفوظ إن كان كاملاً وجُلب اليوم.
+        public async Task<PrayerRangeResult> GetRangeAsync(DateTime from, int daysCount, PrayerLocation location, bool forceRefresh = false)
+        {
+            DateTime to = from.Date.AddDays(daysCount - 1);
+            var cached = PrayerTimesCache.FindRange(location, from, to);
+            if (!forceRefresh && cached is not null && cached.Value.Days.Count == daysCount
+                && cached.Value.UpdatedAt.Date == DateTime.Today)
+            {
+                return new PrayerRangeResult { Days = cached.Value.Days, IsFromCache = false, UpdatedAt = cached.Value.UpdatedAt };
+            }
+
+            try
+            {
+                var days = new List<DayPrayerTimes>();
+                for (var month = new DateTime(from.Year, from.Month, 1); month <= to; month = month.AddMonths(1))
+                {
+                    var monthDays = await GetMonthAsync(location.City, location.Country, location.Method,
+                        month.Month, month.Year, location.HijriAdjustment);
+                    PrayerTimesCache.Save(location, monthDays);
+                    days.AddRange(monthDays.Where(d => d.Date.Date >= from.Date && d.Date.Date <= to));
+                }
+
+                return new PrayerRangeResult { Days = days.OrderBy(d => d.Date).ToList(), IsFromCache = false, UpdatedAt = DateTime.Now };
+            }
+            catch (PrayerTimesException ex) when (ex.IsConnectionError && cached is not null && cached.Value.Days.Count > 0)
+            {
+                return new PrayerRangeResult { Days = cached.Value.Days, IsFromCache = true, UpdatedAt = cached.Value.UpdatedAt };
             }
         }
 

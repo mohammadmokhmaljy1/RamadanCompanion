@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text.Json;
 using RamadanCompanion.Models;
 
@@ -77,6 +77,20 @@ namespace RamadanCompanion.Services
 
             DayPrayerTimes? day = file.Days.FirstOrDefault(d => d.Date.Date == date.Date);
             return day is null ? null : (day, file.UpdatedAt);
+        }
+
+        // أيام فترة كاملة (مثل أيام رمضان) من الملف المحفوظ، مع وقت آخر تحديث
+        public static (List<DayPrayerTimes> Days, DateTime UpdatedAt)? FindRange(PrayerLocation location, DateTime from, DateTime to)
+        {
+            CacheFile? file = Load();
+            if (file is null
+                || !location.SameAs(new PrayerLocation(file.City, file.Country, file.Method, file.HijriAdjustment)))
+            {
+                return null;
+            }
+
+            var days = file.Days.Where(d => d.Date.Date >= from.Date && d.Date.Date <= to.Date).OrderBy(d => d.Date).ToList();
+            return (days, file.UpdatedAt);
         }
 
         // عند تغيير المدينة في الإعدادات نمسح المحفوظ القديم

@@ -1,47 +1,8 @@
-<UserControl x:Class="RamadanCompanion.Views.HomeView"
+﻿<UserControl x:Class="RamadanCompanion.Views.HomeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:lex="http://wpflocalizeextension.codeplex.com"
              xmlns:controls="clr-namespace:RamadanCompanion.Views.Controls">
-    <UserControl.Resources>
-        <!-- سطر صلاة في بطاقة المواقيت (القادمة مميّزة بالذهبي) -->
-        <DataTemplate x:Key="PrayerRowTemplate">
-            <Border x:Name="Row" Margin="0,0,0,8" Padding="14,10" CornerRadius="12" BorderThickness="1"
-                    Background="Transparent" BorderBrush="Transparent">
-                <DockPanel>
-                    <Viewbox DockPanel.Dock="Right" Width="16" Height="16" Margin="12,0,0,0">
-                        <Path x:Name="Bell" Style="{StaticResource StrokeIcon}" Data="{StaticResource IconBell}" />
-                    </Viewbox>
-                    <TextBlock x:Name="Time" DockPanel.Dock="Right" Text="{Binding Time}" FontSize="15" VerticalAlignment="Center"
-                               Foreground="{StaticResource TextSecondaryBrush}" />
-                    <StackPanel Orientation="Horizontal">
-                        <Viewbox Width="18" Height="18" Margin="0,0,12,0">
-                            <Path x:Name="Icon" Style="{StaticResource StrokeIcon}" Data="{Binding Icon}" />
-                        </Viewbox>
-                        <TextBlock x:Name="Name" Text="{Binding Name}" FontSize="15" VerticalAlignment="Center"
-                                   Foreground="{StaticResource TextPrimaryBrush}" />
-                        <Border x:Name="NextBadge" Style="{StaticResource BadgeWarningBorder}" Margin="10,0,0,0" Visibility="Collapsed">
-                            <TextBlock Text="{lex:Loc Home_Next}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Gold400Brush}" />
-                        </Border>
-                    </StackPanel>
-                </DockPanel>
-            </Border>
-            <DataTemplate.Triggers>
-                <DataTrigger Binding="{Binding IsPast}" Value="True">
-                    <Setter TargetName="Row" Property="Opacity" Value="0.55" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding IsNext}" Value="True">
-                    <Setter TargetName="Row" Property="Background" Value="{StaticResource PrimarySubtleBrush}" />
-                    <Setter TargetName="Row" Property="BorderBrush" Value="{StaticResource Gold500Brush}" />
-                    <Setter TargetName="NextBadge" Property="Visibility" Value="Visible" />
-                    <Setter TargetName="Name" Property="Foreground" Value="{StaticResource Gold300Brush}" />
-                    <Setter TargetName="Time" Property="Foreground" Value="{StaticResource Gold300Brush}" />
-                    <Setter TargetName="Icon" Property="Stroke" Value="{StaticResource Gold400Brush}" />
-                    <Setter TargetName="Bell" Property="Stroke" Value="{StaticResource Gold400Brush}" />
-                </DataTrigger>
-            </DataTemplate.Triggers>
-        </DataTemplate>
-    </UserControl.Resources>
 
     <StackPanel>
         <!-- خطأ في التحميل بدون نسخة محفوظة -->

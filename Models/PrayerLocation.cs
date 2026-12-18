@@ -1,4 +1,4 @@
-namespace RamadanCompanion.Models
+﻿namespace RamadanCompanion.Models
 {
     // بيانات الموقع اللازمة لجلب المواقيت (من UserSettings)
     public record PrayerLocation(string City, string Country, int Method, int HijriAdjustment = 0)
@@ -17,6 +17,14 @@ namespace RamadanCompanion.Models
     public class PrayerTimesResult
     {
         public required DayPrayerTimes Day { get; init; }
+        public bool IsFromCache { get; init; }
+        public DateTime UpdatedAt { get; init; }
+    }
+
+    // نتيجة جلب مواقيت عدة أيام (الإمساكية)
+    public class PrayerRangeResult
+    {
+        public required List<DayPrayerTimes> Days { get; init; }
         public bool IsFromCache { get; init; }
         public DateTime UpdatedAt { get; init; }
     }

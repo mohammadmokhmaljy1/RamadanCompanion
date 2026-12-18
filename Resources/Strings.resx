@@ -444,4 +444,49 @@ Error details:
   <data name="Sidebar_Eid" xml:space="preserve">
     <value>Eid Mubarak</value>
   </data>
+  <data name="PrayerTimes_Subtitle" xml:space="preserve">
+    <value>Fetched once a month from the Aladhan service and saved on your device</value>
+  </data>
+  <data name="PrayerTimes_Refresh" xml:space="preserve">
+    <value>Refresh times</value>
+  </data>
+  <data name="PrayerTimes_HijriNoAdjust" xml:space="preserve">
+    <value>Hijri date: no adjustment</value>
+  </data>
+  <data name="PrayerTimes_HijriAdjust" xml:space="preserve">
+    <value>Hijri date: {0} day</value>
+  </data>
+  <data name="PrayerTimes_Next" xml:space="preserve">
+    <value>Next prayer</value>
+  </data>
+  <data name="PrayerTimes_AdhanAt" xml:space="preserve">
+    <value>Adhan at {0} · Now {1}</value>
+  </data>
+  <data name="PrayerTimes_Today" xml:space="preserve">
+    <value>Today's times</value>
+  </data>
+  <data name="PrayerTimes_TodayOf" xml:space="preserve">
+    <value>Today's times · {0} {1} {2}</value>
+  </data>
+  <data name="PrayerTimes_Imsakiya" xml:space="preserve">
+    <value>Ramadan {0} timetable</value>
+  </data>
+  <data name="PrayerTimes_MonthTimes" xml:space="preserve">
+    <value>{0} prayer times</value>
+  </data>
+  <data name="PrayerTimes_SavedBadge" xml:space="preserve">
+    <value>Saved on device</value>
+  </data>
+  <data name="PrayerTimes_ColDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="PrayerTimes_ColDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="PrayerTimes_FailedTitle" xml:space="preserve">
+    <value>Couldn't fetch prayer times</value>
+  </data>
+  <data name="PrayerTimes_FailedText" xml:space="preserve">
+    <value>We couldn't reach the prayer times service and there is no saved data for this month yet. Check your connection and try again.</value>
+  </data>
 </root>

@@ -444,4 +444,49 @@
   <data name="Sidebar_Eid" xml:space="preserve">
     <value>عيدكم مبارك</value>
   </data>
+  <data name="PrayerTimes_Subtitle" xml:space="preserve">
+    <value>تُجلب مرة في الشهر من خدمة Aladhan وتُحفظ على جهازك</value>
+  </data>
+  <data name="PrayerTimes_Refresh" xml:space="preserve">
+    <value>تحديث المواقيت</value>
+  </data>
+  <data name="PrayerTimes_HijriNoAdjust" xml:space="preserve">
+    <value>التاريخ الهجري: بدون تعديل</value>
+  </data>
+  <data name="PrayerTimes_HijriAdjust" xml:space="preserve">
+    <value>التاريخ الهجري: {0} يوم</value>
+  </data>
+  <data name="PrayerTimes_Next" xml:space="preserve">
+    <value>الصلاة القادمة</value>
+  </data>
+  <data name="PrayerTimes_AdhanAt" xml:space="preserve">
+    <value>الأذان الساعة {0} · الوقت الآن {1}</value>
+  </data>
+  <data name="PrayerTimes_Today" xml:space="preserve">
+    <value>مواقيت اليوم</value>
+  </data>
+  <data name="PrayerTimes_TodayOf" xml:space="preserve">
+    <value>مواقيت اليوم · {0} {1} {2}</value>
+  </data>
+  <data name="PrayerTimes_Imsakiya" xml:space="preserve">
+    <value>إمساكية رمضان {0}</value>
+  </data>
+  <data name="PrayerTimes_MonthTimes" xml:space="preserve">
+    <value>مواقيت شهر {0}</value>
+  </data>
+  <data name="PrayerTimes_SavedBadge" xml:space="preserve">
+    <value>محفوظة على الجهاز</value>
+  </data>
+  <data name="PrayerTimes_ColDay" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="PrayerTimes_ColDate" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="PrayerTimes_FailedTitle" xml:space="preserve">
+    <value>تعذّر جلب مواقيت الصلاة</value>
+  </data>
+  <data name="PrayerTimes_FailedText" xml:space="preserve">
+    <value>لم نتمكن من الوصول إلى خدمة المواقيت، ولا توجد بيانات محفوظة لهذا الشهر بعد. تحقق من اتصالك ثم أعد المحاولة.</value>
+  </data>
 </root>
