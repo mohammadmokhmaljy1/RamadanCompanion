@@ -177,4 +177,7 @@
   <data name="Home_TempFajr" xml:space="preserve">
     <value>موعد الفجر اليوم في دمشق: {0}</value>
   </data>
+  <data name="Prayer_FromCache" xml:space="preserve">
+    <value>نسخة محفوظة، بدون اتصال</value>
+  </data>
 </root>

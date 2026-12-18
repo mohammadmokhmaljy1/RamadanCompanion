@@ -177,4 +177,7 @@ Error details:
   <data name="Home_TempFajr" xml:space="preserve">
     <value>Fajr today in Damascus: {0}</value>
   </data>
+  <data name="Prayer_FromCache" xml:space="preserve">
+    <value>saved copy, offline</value>
+  </data>
 </root>

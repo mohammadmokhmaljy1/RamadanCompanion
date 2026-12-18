@@ -20,8 +20,9 @@ namespace RamadanCompanion.ViewModels
         {
             try
             {
-                var today = await _prayerTimes.GetTodayAsync("Damascus", "Syria", 4);
-                FajrMessage = LanguageService.Format("Home_TempFajr", today.Fajr.ToString(@"hh\:mm"));
+                var today = await _prayerTimes.GetTodayAsync(new Models.PrayerLocation("Damascus", "Syria", 4));
+                FajrMessage = LanguageService.Format("Home_TempFajr", today.Day.Fajr.ToString(@"hh\:mm"))
+                    + (today.IsFromCache ? " (" + LanguageService.Get("Prayer_FromCache") + ")" : string.Empty);
             }
             catch (PrayerTimesException ex)
             {

@@ -48,6 +48,34 @@ namespace RamadanCompanion.Services
             return days.Select(ToDay).ToList();
         }
 
+        // تحاول من الإنترنت (وتحفظ الشهر كاملاً)، وإذا فشلت تقرأ من الملف المحفوظ مع IsFromCache = true
+        public async Task<PrayerTimesResult> GetTimingsForDateAsync(DateTime date, PrayerLocation location)
+        {
+            // إذا جلبنا هذا الشهر اليوم فلا حاجة لطلب جديد
+            var cached = PrayerTimesCache.Find(location, date);
+            if (cached is not null && cached.Value.UpdatedAt.Date == DateTime.Today)
+            {
+                return new PrayerTimesResult { Day = cached.Value.Day, IsFromCache = false, UpdatedAt = cached.Value.UpdatedAt };
+            }
+
+            try
+            {
+                var month = await GetMonthAsync(location.City, location.Country, location.Method,
+                    date.Month, date.Year, location.HijriAdjustment);
+                PrayerTimesCache.Save(location, month);
+
+                DayPrayerTimes day = month.FirstOrDefault(d => d.Date.Date == date.Date) ?? throw InvalidResponse();
+                return new PrayerTimesResult { Day = day, IsFromCache = false, UpdatedAt = DateTime.Now };
+            }
+            catch (PrayerTimesException ex) when (ex.IsConnectionError && cached is not null)
+            {
+                return new PrayerTimesResult { Day = cached.Value.Day, IsFromCache = true, UpdatedAt = cached.Value.UpdatedAt };
+            }
+        }
+
+        public Task<PrayerTimesResult> GetTodayAsync(PrayerLocation location) =>
+            GetTimingsForDateAsync(DateTime.Today, location);
+
         private static string Query(string city, string country, int method, int hijriAdjustment)
         {
             return $"city={Uri.EscapeDataString(city.Trim())}&country={Uri.EscapeDataString(country.Trim())}" +
