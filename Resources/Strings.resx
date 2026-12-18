@@ -1767,4 +1767,73 @@ Error details:
   <data name="Admin_ReminderNameRequired" xml:space="preserve">
     <value>The Arabic name is required</value>
   </data>
+  <data name="Notify_Open" xml:space="preserve">
+    <value>Open app</value>
+  </data>
+  <data name="Notify_Snooze" xml:space="preserve">
+    <value>Remind me in {0} minutes</value>
+  </data>
+  <data name="Notify_AdhanNow" xml:space="preserve">
+    <value>It's time for {0}</value>
+  </data>
+  <data name="Notify_AdhanNowText" xml:space="preserve">
+    <value>{0} adhan in {1} at {2}.</value>
+  </data>
+  <data name="Notify_AdhanSoon" xml:space="preserve">
+    <value>{0} prayer is near</value>
+  </data>
+  <data name="Notify_AdhanSoonText" xml:space="preserve">
+    <value>{0} adhan in {1} in {2} minutes ({3}).</value>
+  </data>
+  <data name="Notify_Sahur" xml:space="preserve">
+    <value>Time for suhoor</value>
+  </data>
+  <data name="Notify_SahurText" xml:space="preserve">
+    <value>Fajr adhan in {0} is at {1}. There is blessing in suhoor.</value>
+  </data>
+  <data name="Notify_Imsak" xml:space="preserve">
+    <value>Imsak is near</value>
+  </data>
+  <data name="Notify_ImsakText" xml:space="preserve">
+    <value>Fajr adhan in {0} minutes ({1}).</value>
+  </data>
+  <data name="Notify_IftarSoon" xml:space="preserve">
+    <value>Iftar time is near</value>
+  </data>
+  <data name="Notify_IftarSoonText" xml:space="preserve">
+    <value>Maghrib adhan in {0} in {1} minutes ({2}). May Allah accept your fast.</value>
+  </data>
+  <data name="Notify_IftarNow" xml:space="preserve">
+    <value>It's iftar time</value>
+  </data>
+  <data name="Notify_IftarNowText" xml:space="preserve">
+    <value>Maghrib adhan now. May Allah accept your fast.</value>
+  </data>
+  <data name="Notify_Tarawih" xml:space="preserve">
+    <value>Tarawih prayer</value>
+  </data>
+  <data name="Notify_TarawihText" xml:space="preserve">
+    <value>Don't miss tarawih tonight, and log it in your daily worship.</value>
+  </data>
+  <data name="Notify_Qiyam" xml:space="preserve">
+    <value>Night prayer (Qiyam)</value>
+  </data>
+  <data name="Notify_QiyamText" xml:space="preserve">
+    <value>{0} minutes left before Fajr. A blessed time for prayer and dua.</value>
+  </data>
+  <data name="Notify_AdhkarMorning" xml:space="preserve">
+    <value>Morning adhkar</value>
+  </data>
+  <data name="Notify_AdhkarEvening" xml:space="preserve">
+    <value>Evening adhkar</value>
+  </data>
+  <data name="Notify_AdhkarText" xml:space="preserve">
+    <value>Take a few minutes for your adhkar.</value>
+  </data>
+  <data name="Notify_Wird" xml:space="preserve">
+    <value>Quran wird</value>
+  </data>
+  <data name="Notify_WirdText" xml:space="preserve">
+    <value>{0} left of today's wird. Log your reading in the app.</value>
+  </data>
 </root>

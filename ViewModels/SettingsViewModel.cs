@@ -360,6 +360,7 @@ namespace RamadanCompanion.ViewModels
                 }
 
                 await _notificationSettings.SaveAllAsync(user.UserId, Reminders.Select(r => r.ToSetting(user.UserId)));
+                ReminderScheduler.Invalidate();
 
                 SuccessMessage = LanguageService.Get("Settings_Saved");
 

@@ -1767,4 +1767,73 @@
   <data name="Admin_ReminderNameRequired" xml:space="preserve">
     <value>الاسم بالعربية مطلوب</value>
   </data>
+  <data name="Notify_Open" xml:space="preserve">
+    <value>فتح التطبيق</value>
+  </data>
+  <data name="Notify_Snooze" xml:space="preserve">
+    <value>تذكير بعد {0} دقائق</value>
+  </data>
+  <data name="Notify_AdhanNow" xml:space="preserve">
+    <value>حان وقت صلاة {0}</value>
+  </data>
+  <data name="Notify_AdhanNowText" xml:space="preserve">
+    <value>أذان {0} في {1} الساعة {2}.</value>
+  </data>
+  <data name="Notify_AdhanSoon" xml:space="preserve">
+    <value>اقتربت صلاة {0}</value>
+  </data>
+  <data name="Notify_AdhanSoonText" xml:space="preserve">
+    <value>أذان {0} في {1} بعد {2} دقيقة ({3}).</value>
+  </data>
+  <data name="Notify_Sahur" xml:space="preserve">
+    <value>حان وقت السحور</value>
+  </data>
+  <data name="Notify_SahurText" xml:space="preserve">
+    <value>أذان الفجر في {0} الساعة {1}. تسحّروا فإن في السحور بركة.</value>
+  </data>
+  <data name="Notify_Imsak" xml:space="preserve">
+    <value>اقترب الإمساك</value>
+  </data>
+  <data name="Notify_ImsakText" xml:space="preserve">
+    <value>أذان الفجر بعد {0} دقيقة ({1}).</value>
+  </data>
+  <data name="Notify_IftarSoon" xml:space="preserve">
+    <value>اقترب موعد الإفطار</value>
+  </data>
+  <data name="Notify_IftarSoonText" xml:space="preserve">
+    <value>أذان المغرب في {0} بعد {1} دقيقة ({2}). تقبّل الله صيامك.</value>
+  </data>
+  <data name="Notify_IftarNow" xml:space="preserve">
+    <value>حان موعد الإفطار</value>
+  </data>
+  <data name="Notify_IftarNowText" xml:space="preserve">
+    <value>أذان المغرب الآن. تقبّل الله صيامك.</value>
+  </data>
+  <data name="Notify_Tarawih" xml:space="preserve">
+    <value>صلاة التراويح</value>
+  </data>
+  <data name="Notify_TarawihText" xml:space="preserve">
+    <value>لا تفوّت صلاة التراويح الليلة، وسجّلها في عباداتك اليومية.</value>
+  </data>
+  <data name="Notify_Qiyam" xml:space="preserve">
+    <value>قيام الليل</value>
+  </data>
+  <data name="Notify_QiyamText" xml:space="preserve">
+    <value>بقي على أذان الفجر {0} دقيقة. وقت مبارك للقيام والدعاء.</value>
+  </data>
+  <data name="Notify_AdhkarMorning" xml:space="preserve">
+    <value>أذكار الصباح</value>
+  </data>
+  <data name="Notify_AdhkarEvening" xml:space="preserve">
+    <value>أذكار المساء</value>
+  </data>
+  <data name="Notify_AdhkarText" xml:space="preserve">
+    <value>خذ دقائق لأذكارك.</value>
+  </data>
+  <data name="Notify_Wird" xml:space="preserve">
+    <value>ورد القرآن</value>
+  </data>
+  <data name="Notify_WirdText" xml:space="preserve">
+    <value>بقي {0} على ورد اليوم. سجّل قراءتك من التطبيق.</value>
+  </data>
 </root>

@@ -36,13 +36,40 @@ namespace RamadanCompanion.ViewModels
             AppState.Instance.Loaded += (_, _) => System.Windows.Application.Current.Dispatcher.Invoke(UpdateHeader);
             LanguageService.Instance.PropertyChanged += Language_PropertyChanged;
             SessionService.CurrentUserChanged += Session_CurrentUserChanged;
+            NotificationService.OpenRequested += Notification_OpenRequested;
             Navigate("Home");
 
             // نحدّث بطاقة اليوم كل دقيقة (يتغيّر يوم رمضان بعد أذان العشاء)
             var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
             timer.Tick += (_, _) => UpdateSidebarDay();
             timer.Start();
-            _ = AppState.Instance.LoadAsync();
+            _ = StartAsync();
+        }
+
+        // نحمّل المواقيت أولاً ثم نبدأ فحص التذكيرات كل دقيقة
+        private async Task StartAsync()
+        {
+            await AppState.Instance.LoadAsync();
+            ReminderScheduler.Start();
+        }
+
+        // الضغط على إشعار Windows: إظهار النافذة وفتح الصفحة المرتبطة
+        private void Notification_OpenRequested(string? page)
+        {
+            if (System.Windows.Application.Current.MainWindow is System.Windows.Window window)
+            {
+                if (window.WindowState == System.Windows.WindowState.Minimized)
+                {
+                    window.WindowState = System.Windows.WindowState.Normal;
+                }
+
+                window.Activate();
+            }
+
+            if (!string.IsNullOrEmpty(page))
+            {
+                Navigate(page);
+            }
         }
 
         [RelayCommand]
@@ -129,6 +156,8 @@ namespace RamadanCompanion.ViewModels
             CurrentViewModel?.OnDeactivated();
             LanguageService.Instance.PropertyChanged -= Language_PropertyChanged;
             SessionService.CurrentUserChanged -= Session_CurrentUserChanged;
+            NotificationService.OpenRequested -= Notification_OpenRequested;
+            ReminderScheduler.Stop();
             WindowService.Logout();
         }
 
