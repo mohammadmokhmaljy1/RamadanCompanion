@@ -87,7 +87,7 @@ namespace RamadanCompanion.Data
         {
             const string sql = @"
         UPDATE dbo.Users
-        SET LastLoginAt = SYSUTCDATETIME()
+        SET LastLoginAt = SYSDATETIME()
         WHERE UserId = @UserId;";
 
             await using SqlConnection connection = DbHelper.GetConnection();
@@ -103,7 +103,7 @@ namespace RamadanCompanion.Data
         {
             const string sql = @"
         INSERT INTO dbo.Users (FullName, Email, PasswordHash, Role, PreferredLanguage, IsActive, CreatedAt)
-        VALUES (@FullName, @Email, @PasswordHash, @Role, @PreferredLanguage, @IsActive, SYSUTCDATETIME());
+        VALUES (@FullName, @Email, @PasswordHash, @Role, @PreferredLanguage, @IsActive, SYSDATETIME());
         SELECT CAST(SCOPE_IDENTITY() AS int);";
 
             await using SqlConnection connection = DbHelper.GetConnection();
