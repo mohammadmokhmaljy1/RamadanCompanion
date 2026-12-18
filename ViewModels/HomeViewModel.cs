@@ -23,6 +23,8 @@ namespace RamadanCompanion.ViewModels
         [ObservableProperty] private bool _isPast;
     }
 
+    public record PrepareItem(string Title, string Subtitle, bool IsDone);
+
     public partial class HomeViewModel : PageViewModel
     {
         private readonly DailyDuaRepository _duas = new();
@@ -61,6 +63,23 @@ namespace RamadanCompanion.ViewModels
         [ObservableProperty] private string _imsakTomorrowText = string.Empty;
 
         [ObservableProperty] private string _duaText = string.Empty;
+
+        // حالة «قبل رمضان»
+        private RamadanDayInfo? _dayInfo;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsBeforeRamadan))]
+        private RamadanPhase _phase;
+
+        public bool IsBeforeRamadan => Phase == RamadanPhase.BeforeRamadan;
+
+        [ObservableProperty] private int _startDays;
+        [ObservableProperty] private int _startHours;
+        [ObservableProperty] private int _startMinutes;
+        [ObservableProperty] private int _startSeconds;
+        [ObservableProperty] private string _expectedStartText = string.Empty;
+
+        public ObservableCollection<PrepareItem> PrepareItems { get; } = new();
         [ObservableProperty] private string _prayerCardTitle = string.Empty;
 
         public string CountdownText => TimeFormat.Countdown(Countdown);
@@ -95,19 +114,82 @@ namespace RamadanCompanion.ViewModels
             _ = LoadDuaAsync();
         }
 
-        // مؤقتاً: رقم اليوم من تاريخ بداية الموسم (المهمة 26 تحسبه بعد أذان العشاء)
+        // يوم رمضان الحقيقي (بعد أذان العشاء يبدأ اليوم التالي) وحالة «قبل رمضان»
         private void BuildDay()
         {
-            var season = AppState.Instance.Season;
-            if (season is null)
+            var info = AppState.Instance.DayInfo;
+            _dayInfo = info;
+            Phase = info.Phase;
+            SeasonDays = info.DaysCount;
+            RamadanDay = info.Phase == RamadanPhase.BeforeRamadan ? 0 : info.Day;
+
+            int hijriYear = AppState.Instance.Season?.HijriYear ?? 0;
+            switch (info.Phase)
+            {
+                case RamadanPhase.During:
+                    DaysLeftText = LanguageService.Format("Home_DaysLeft", info.DaysLeft);
+                    DayBadge = LanguageService.Format("Home_DayBadge", info.Day, hijriYear);
+                    break;
+                case RamadanPhase.BeforeRamadan:
+                    DaysLeftText = LanguageService.Get("Home_NotStarted");
+                    DayBadge = LanguageService.Format("Home_SeasonBadge", hijriYear);
+                    ExpectedStartText = LanguageService.Format("Home_ExpectedStart", LanguageService.LongDate(info.FirstFastingDay));
+                    _ = BuildPrepareListAsync();
+                    break;
+                case RamadanPhase.After:
+                    DaysLeftText = LanguageService.Get("Home_RamadanEnded");
+                    DayBadge = LanguageService.Format("Home_SeasonBadge", hijriYear);
+                    break;
+                default:
+                    DaysLeftText = string.Empty;
+                    DayBadge = string.Empty;
+                    break;
+            }
+
+            UpdateStartCountdown();
+        }
+
+        private void UpdateStartCountdown()
+        {
+            if (_dayInfo is null || Phase != RamadanPhase.BeforeRamadan)
             {
                 return;
             }
 
-            SeasonDays = season.DaysCount;
-            RamadanDay = Math.Clamp((DateTime.Today - season.StartDate.Date).Days + 1, 0, season.DaysCount);
-            DaysLeftText = LanguageService.Format("Home_DaysLeft", season.DaysCount - RamadanDay);
-            DayBadge = LanguageService.Format("Home_DayBadge", RamadanDay, season.HijriYear);
+            TimeSpan left = _dayInfo.TimeUntilStart(DateTime.Now);
+            StartDays = (int)left.TotalDays;
+            StartHours = left.Hours;
+            StartMinutes = left.Minutes;
+            StartSeconds = left.Seconds;
+
+            if (left == TimeSpan.Zero)
+            {
+                // بدأ رمضان الآن
+                BuildDay();
+            }
+        }
+
+        // «استعد لرمضان»: ما أنجزه المستخدم من التجهيزات
+        private async Task BuildPrepareListAsync()
+        {
+            int reminders = 0;
+            try
+            {
+                if (SessionService.CurrentUser is not null)
+                {
+                    reminders = (await new NotificationSettingsRepository().GetForUserAsync(SessionService.CurrentUser.UserId))
+                        .Count(s => s.IsEnabled);
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            PrepareItems.Clear();
+            PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_City"), LanguageService.Get("Prepare_CityDone"), AppState.Instance.SettingsRecord is not null));
+            PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_Reminders"), LanguageService.Format("Onboarding_RemindersEnabled", reminders), reminders > 0));
+            PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_Khatma"), LanguageService.Get("Prepare_KhatmaHint"), false));
+            PrepareItems.Add(new PrepareItem(LanguageService.Get("Prepare_Goals"), LanguageService.Get("Prepare_GoalsHint"), false));
         }
 
         private void BuildPrayers()
@@ -166,6 +248,8 @@ namespace RamadanCompanion.ViewModels
 
         private void Tick()
         {
+            UpdateStartCountdown();
+
             if (AppState.Instance.Today is null)
             {
                 return;
@@ -180,6 +264,9 @@ namespace RamadanCompanion.ViewModels
                     return;
                 }
 
+                // بعد أذان العشاء يتغيّر يوم رمضان والدعاء
+                BuildDay();
+                _ = LoadDuaAsync();
                 FindNextPrayer();
                 return;
             }

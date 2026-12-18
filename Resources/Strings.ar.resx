@@ -378,4 +378,70 @@
   <data name="Sidebar_DaysToEid" xml:space="preserve">
     <value>بقي {0} يوماً على العيد</value>
   </data>
+  <data name="Home_StartsIn" xml:space="preserve">
+    <value>يبدأ شهر رمضان بعد</value>
+  </data>
+  <data name="Home_Days" xml:space="preserve">
+    <value>يوماً</value>
+  </data>
+  <data name="Home_Hours" xml:space="preserve">
+    <value>ساعة</value>
+  </data>
+  <data name="Home_Minutes" xml:space="preserve">
+    <value>دقيقة</value>
+  </data>
+  <data name="Home_Seconds" xml:space="preserve">
+    <value>ثانية</value>
+  </data>
+  <data name="Home_ExpectedStart" xml:space="preserve">
+    <value>أول أيام الصيام المتوقع: {0} حسب التقويم</value>
+  </data>
+  <data name="Home_SeasonBadge" xml:space="preserve">
+    <value>رمضان {0} هـ</value>
+  </data>
+  <data name="Home_NotStarted" xml:space="preserve">
+    <value>لم يبدأ الشهر بعد</value>
+  </data>
+  <data name="Home_RamadanEnded" xml:space="preserve">
+    <value>انتهى رمضان، عيدكم مبارك</value>
+  </data>
+  <data name="Home_Prepare" xml:space="preserve">
+    <value>استعد لرمضان</value>
+  </data>
+  <data name="Home_Virtue" xml:space="preserve">
+    <value>من فضائل الشهر</value>
+  </data>
+  <data name="Home_VirtueSource" xml:space="preserve">
+    <value>متفق عليه</value>
+  </data>
+  <data name="Prepare_City" xml:space="preserve">
+    <value>اختر مدينتك وطريقة الحساب</value>
+  </data>
+  <data name="Prepare_CityDone" xml:space="preserve">
+    <value>تم الحفظ على الجهاز</value>
+  </data>
+  <data name="Prepare_Reminders" xml:space="preserve">
+    <value>اضبط التذكيرات</value>
+  </data>
+  <data name="Prepare_Khatma" xml:space="preserve">
+    <value>حدّد عدد الختمات</value>
+  </data>
+  <data name="Prepare_KhatmaHint" xml:space="preserve">
+    <value>يتاح في أول يوم من رمضان</value>
+  </data>
+  <data name="Prepare_Goals" xml:space="preserve">
+    <value>أضف أهدافك الشخصية</value>
+  </data>
+  <data name="Prepare_GoalsHint" xml:space="preserve">
+    <value>مثل حفظ سورة أو قراءة كتاب</value>
+  </data>
+  <data name="Sidebar_DaysToRamadan" xml:space="preserve">
+    <value>بقي {0} يوماً على رمضان</value>
+  </data>
+  <data name="Sidebar_AfterRamadan" xml:space="preserve">
+    <value>انتهى شهر رمضان</value>
+  </data>
+  <data name="Sidebar_Eid" xml:space="preserve">
+    <value>عيدكم مبارك</value>
+  </data>
 </root>

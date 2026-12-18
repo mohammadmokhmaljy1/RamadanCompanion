@@ -378,4 +378,70 @@ Error details:
   <data name="Sidebar_DaysToEid" xml:space="preserve">
     <value>{0} days left until Eid</value>
   </data>
+  <data name="Home_StartsIn" xml:space="preserve">
+    <value>Ramadan starts in</value>
+  </data>
+  <data name="Home_Days" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="Home_Hours" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Home_Minutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Home_Seconds" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Home_ExpectedStart" xml:space="preserve">
+    <value>Expected first day of fasting: {0}, according to the calendar</value>
+  </data>
+  <data name="Home_SeasonBadge" xml:space="preserve">
+    <value>Ramadan {0} AH</value>
+  </data>
+  <data name="Home_NotStarted" xml:space="preserve">
+    <value>The month hasn't started yet</value>
+  </data>
+  <data name="Home_RamadanEnded" xml:space="preserve">
+    <value>Ramadan has ended. Eid Mubarak!</value>
+  </data>
+  <data name="Home_Prepare" xml:space="preserve">
+    <value>Get ready for Ramadan</value>
+  </data>
+  <data name="Home_Virtue" xml:space="preserve">
+    <value>From the virtues of the month</value>
+  </data>
+  <data name="Home_VirtueSource" xml:space="preserve">
+    <value>Agreed upon (Bukhari and Muslim)</value>
+  </data>
+  <data name="Prepare_City" xml:space="preserve">
+    <value>Choose your city and calculation method</value>
+  </data>
+  <data name="Prepare_CityDone" xml:space="preserve">
+    <value>Saved on the device</value>
+  </data>
+  <data name="Prepare_Reminders" xml:space="preserve">
+    <value>Set up your reminders</value>
+  </data>
+  <data name="Prepare_Khatma" xml:space="preserve">
+    <value>Set the number of khatmas</value>
+  </data>
+  <data name="Prepare_KhatmaHint" xml:space="preserve">
+    <value>Available on the first day of Ramadan</value>
+  </data>
+  <data name="Prepare_Goals" xml:space="preserve">
+    <value>Add your personal goals</value>
+  </data>
+  <data name="Prepare_GoalsHint" xml:space="preserve">
+    <value>Like memorizing a surah or reading a book</value>
+  </data>
+  <data name="Sidebar_DaysToRamadan" xml:space="preserve">
+    <value>{0} days until Ramadan</value>
+  </data>
+  <data name="Sidebar_AfterRamadan" xml:space="preserve">
+    <value>Ramadan has ended</value>
+  </data>
+  <data name="Sidebar_Eid" xml:space="preserve">
+    <value>Eid Mubarak</value>
+  </data>
 </root>

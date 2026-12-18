@@ -35,6 +35,11 @@ namespace RamadanCompanion.ViewModels
         {
             AppState.Instance.Loaded += (_, _) => System.Windows.Application.Current.Dispatcher.Invoke(UpdateHeader);
             Navigate("Home");
+
+            // نحدّث بطاقة اليوم كل دقيقة (يتغيّر يوم رمضان بعد أذان العشاء)
+            var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
+            timer.Tick += (_, _) => UpdateSidebarDay();
+            timer.Start();
             _ = AppState.Instance.LoadAsync();
         }
 
@@ -71,16 +76,35 @@ namespace RamadanCompanion.ViewModels
                 DateText = LanguageService.Format("Header_Date", weekday, today.HijriDay, hijriMonth, today.HijriYear, gregorian);
             }
 
-            var season = AppState.Instance.Season;
-            if (season is not null)
-            {
-                int day = Math.Clamp((DateTime.Today - season.StartDate.Date).Days + 1, 0, season.DaysCount);
-                SidebarDayTitle = day > 0 ? LanguageService.Format("Sidebar_Day", day) : LanguageService.Get("Sidebar_BeforeRamadan");
-                SidebarDaySubtitle = LanguageService.Format("Sidebar_DaysToEid", season.DaysCount - day);
-                SidebarDayProgress = (double)day / season.DaysCount;
-            }
+            UpdateSidebarDay();
 
             CurrentViewModel?.RefreshTitles();
+        }
+
+        public void UpdateSidebarDay()
+        {
+            var info = AppState.Instance.DayInfo;
+            switch (info.Phase)
+            {
+                case RamadanPhase.During:
+                    SidebarDayTitle = LanguageService.Format("Sidebar_Day", info.Day);
+                    SidebarDaySubtitle = LanguageService.Format("Sidebar_DaysToEid", info.DaysLeft);
+                    SidebarDayProgress = (double)info.Day / info.DaysCount;
+                    break;
+                case RamadanPhase.BeforeRamadan:
+                    SidebarDayTitle = LanguageService.Get("Sidebar_BeforeRamadan");
+                    SidebarDaySubtitle = LanguageService.Format("Sidebar_DaysToRamadan", Math.Ceiling(info.TimeUntilStart(DateTime.Now).TotalDays));
+                    SidebarDayProgress = 0;
+                    break;
+                case RamadanPhase.After:
+                    SidebarDayTitle = LanguageService.Get("Sidebar_AfterRamadan");
+                    SidebarDaySubtitle = LanguageService.Get("Sidebar_Eid");
+                    SidebarDayProgress = 1;
+                    break;
+                default:
+                    SidebarDayTitle = string.Empty;
+                    break;
+            }
         }
 
         public string UserName => SessionService.CurrentUser?.FullName ?? string.Empty;

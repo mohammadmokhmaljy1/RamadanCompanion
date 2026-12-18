@@ -28,6 +28,10 @@ namespace RamadanCompanion.Services
         {
         }
 
+        // يوم رمضان الآن (يتغيّر بعد أذان العشاء)
+        public RamadanDayInfo DayInfo =>
+            RamadanCalendarService.Calculate(DateTime.Now, Today?.Isha, Season, SettingsRecord?.HijriAdjustment ?? 0);
+
         public PrayerLocation? Location => SettingsRecord is null ? null : PrayerLocation.From(SettingsRecord);
 
         public string CityDisplay

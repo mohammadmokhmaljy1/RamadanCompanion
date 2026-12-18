@@ -81,7 +81,54 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel VerticalAlignment="Center">
+                        <!-- قبل رمضان: عدّ تنازلي بالأيام -->
+                        <StackPanel VerticalAlignment="Center"
+                                    Visibility="{Binding IsBeforeRamadan, Converter={StaticResource BoolToVisibility}}">
+                            <Border Style="{StaticResource BadgeWarningBorder}" HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding DayBadge}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Gold300Brush}" />
+                            </Border>
+                            <TextBlock Text="{lex:Loc Home_StartsIn}" Margin="0,12,0,0" FontSize="24" FontWeight="Bold" />
+                            <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                <StackPanel.Resources>
+                                    <Style TargetType="Border" x:Key="CountBox">
+                                        <Setter Property="Width" Value="64" />
+                                        <Setter Property="Padding" Value="0,10" />
+                                        <Setter Property="Margin" Value="0,0,10,0" />
+                                        <Setter Property="CornerRadius" Value="12" />
+                                        <Setter Property="Background" Value="{StaticResource BgOverlayBrush}" />
+                                    </Style>
+                                </StackPanel.Resources>
+                                <Border Style="{StaticResource CountBox}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding StartDays}" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource Gold400Brush}" />
+                                        <TextBlock Text="{lex:Loc Home_Days}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CountBox}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding StartHours}" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource Gold400Brush}" />
+                                        <TextBlock Text="{lex:Loc Home_Hours}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CountBox}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding StartMinutes}" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource Gold400Brush}" />
+                                        <TextBlock Text="{lex:Loc Home_Minutes}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CountBox}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding StartSeconds}" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Foreground="{StaticResource Gold400Brush}" />
+                                        <TextBlock Text="{lex:Loc Home_Seconds}" FontSize="11" HorizontalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="{Binding ExpectedStartText}" Margin="0,12,0,0" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" />
+                        </StackPanel>
+
+                        <!-- خلال رمضان: الصلاة القادمة -->
+                        <StackPanel VerticalAlignment="Center"
+                                    Visibility="{Binding IsBeforeRamadan, Converter={StaticResource ToVisibilityInverted}}">
                             <Border Style="{StaticResource BadgeWarningBorder}" HorizontalAlignment="Left"
                                     Visibility="{Binding DayBadge, Converter={StaticResource ToVisibility}}">
                                 <TextBlock Text="{Binding DayBadge}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Gold300Brush}" />
@@ -141,6 +188,46 @@
 
                 <!-- العمود الأوسط: ورد اليوم ودعاء اليوم -->
                 <StackPanel Grid.Column="2" x:Name="MiddleColumn">
+                    <!-- قبل رمضان: استعد لرمضان + من فضائل الشهر -->
+                    <StackPanel Visibility="{Binding IsBeforeRamadan, Converter={StaticResource BoolToVisibility}}">
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                    <Viewbox Width="18" Height="18" Margin="0,0,8,0">
+                                        <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconStar}" />
+                                    </Viewbox>
+                                    <TextBlock Text="{lex:Loc Home_Prepare}" Style="{StaticResource SectionTitleText}" FontSize="16" />
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding PrepareItems}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="0,0,0,8" Padding="14,10" CornerRadius="12" Background="{StaticResource SurfaceInputBrush}">
+                                                <DockPanel>
+                                                    <CheckBox DockPanel.Dock="Left" Style="{StaticResource CheckBoxStyle}" IsChecked="{Binding IsDone, Mode=OneWay}"
+                                                              IsHitTestVisible="False" Margin="0,0,12,0" />
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold" />
+                                                        <TextBlock Text="{Binding Subtitle}" FontSize="11" Margin="0,3,0,0" Foreground="{StaticResource TextMutedBrush}" />
+                                                    </StackPanel>
+                                                </DockPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                        <Border Margin="0,20,0,0" Padding="20" CornerRadius="18" BorderThickness="1"
+                                Background="{StaticResource GoldSubtleBrush}" BorderBrush="{StaticResource Gold600Brush}">
+                            <StackPanel>
+                                <TextBlock Text="{lex:Loc Home_Virtue}" FontSize="16" FontWeight="Bold" />
+                                <TextBlock Text="مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ" Margin="0,14,0,0"
+                                           TextWrapping="Wrap" FlowDirection="RightToLeft" LineHeight="36"
+                                           FontFamily="{StaticResource QuranFont}" FontSize="22" Foreground="{StaticResource Gold300Brush}" />
+                                <TextBlock Text="{lex:Loc Home_VirtueSource}" Margin="0,8,0,0" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
                     <Border Padding="20" CornerRadius="18" BorderThickness="1"
                             Background="{StaticResource GoldSubtleBrush}" BorderBrush="{StaticResource Gold600Brush}"
                             Visibility="{Binding DuaText, Converter={StaticResource ToVisibility}}">
