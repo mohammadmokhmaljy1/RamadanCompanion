@@ -489,4 +489,22 @@
   <data name="PrayerTimes_FailedText" xml:space="preserve">
     <value>لم نتمكن من الوصول إلى خدمة المواقيت، ولا توجد بيانات محفوظة لهذا الشهر بعد. تحقق من اتصالك ثم أعد المحاولة.</value>
   </data>
+  <data name="Db_Error_NoServer" xml:space="preserve">
+    <value>تعذّر الوصول إلى SQL Server LocalDB. تأكّد أنه مثبّت ويعمل (sqllocaldb start MSSQLLocalDB)، أو عدّل نص الاتصال في appsettings.json.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoDatabase" xml:space="preserve">
+    <value>قاعدة البيانات RamadanCompanionDb غير موجودة بعد. شغّل Database\01_CreateTables.sql ثم Database\02_SeedData.sql.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoTables" xml:space="preserve">
+    <value>قاعدة البيانات موجودة لكن الجداول غير موجودة. شغّل Database\01_CreateTables.sql ثم Database\02_SeedData.sql.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoSeed" xml:space="preserve">
+    <value>قاعدة البيانات لا تحتوي البيانات الأولية بعد. شغّل Database\02_SeedData.sql.</value>
+  </data>
 </root>
