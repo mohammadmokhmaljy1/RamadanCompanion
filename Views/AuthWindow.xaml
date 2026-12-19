@@ -1,0 +1,57 @@
+<Window x:Class="RamadanCompanion.Views.AuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lex="http://wpflocalizeextension.codeplex.com"
+        xmlns:services="clr-namespace:RamadanCompanion.Services"
+        xmlns:vm="clr-namespace:RamadanCompanion.ViewModels"
+        xmlns:views="clr-namespace:RamadanCompanion.Views"
+        xmlns:controls="clr-namespace:RamadanCompanion.Views.Controls"
+        lex:LocalizeDictionary.DesignCulture="ar"
+        lex:ResxLocalizationProvider.DefaultAssembly="RamadanCompanion"
+        lex:ResxLocalizationProvider.DefaultDictionary="Strings"
+        Title="{lex:Loc App_Name}"
+        Width="1376" Height="900"
+        MinWidth="1024" MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="{Binding FlowDirection, Source={x:Static services:LanguageService.Instance}}"
+        UseLayoutRounding="True"
+        Background="{StaticResource BgBaseBrush}"
+        FontFamily="{StaticResource AppFont}"
+        Foreground="{StaticResource TextPrimaryBrush}">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+            <views:LoginView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SignUpViewModel}">
+            <views:SignUpView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- النموذج (يمين في العربية) -->
+        <Border Grid.Column="0" Background="{StaticResource BgBaseBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ContentControl Content="{Binding CurrentViewModel}"
+                                Width="460"
+                                Margin="0,48"
+                                VerticalAlignment="Center" />
+            </ScrollViewer>
+        </Border>
+
+        <!-- اللوحة الزخرفية -->
+        <controls:AuthHeroPanel Grid.Column="1" />
+
+        <!-- زر تبديل اللغة -->
+        <Button Grid.Column="0"
+                HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24"
+                Style="{StaticResource LinkButton}"
+                Foreground="{StaticResource TextSecondaryBrush}"
+                Content="{lex:Loc Lang_Switch}"
+                Click="LanguageButton_Click" />
+    </Grid>
+</Window>
