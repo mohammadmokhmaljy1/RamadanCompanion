@@ -16,17 +16,17 @@ namespace RamadanCompanion.Data
     {
         // عدد المستخدمين، الجدد هذا الأسبوع، النشطون اليوم، وأدعية الموسم
         // «نشط اليوم» = سجّل الدخول اليوم أو سجّل عبادة/قراءة ليوم رمضان الحالي
-        public async Task<DashboardStats> GetStatsAsync(int? seasonId, byte daysCount, int ramadanDay, DateTime todayUtc)
+        public async Task<DashboardStats> GetStatsAsync(int? seasonId, byte daysCount, int ramadanDay, DateTime today)
         {
             const string sql = @"
                 SELECT COUNT(1) FROM dbo.Users WHERE Role = N'User';
 
-                SELECT COUNT(1) FROM dbo.Users WHERE Role = N'User' AND CreatedAt >= DATEADD(DAY, -7, @TodayUtc);
+                SELECT COUNT(1) FROM dbo.Users WHERE Role = N'User' AND CreatedAt >= DATEADD(DAY, -7, @Today);
 
                 SELECT COUNT(DISTINCT u.UserId)
                 FROM dbo.Users u
                 WHERE u.Role = N'User'
-                  AND (u.LastLoginAt >= @TodayUtc
+                  AND (u.LastLoginAt >= @Today
                        OR EXISTS (SELECT 1 FROM dbo.DailyWorshipLogs w
                                   WHERE w.UserId = u.UserId AND w.SeasonId = @SeasonId AND w.RamadanDay = @Day)
                        OR EXISTS (SELECT 1 FROM dbo.QuranReadingLogs r
@@ -41,7 +41,7 @@ namespace RamadanCompanion.Data
             await using SqlCommand cmd = new(sql, connection);
             cmd.Parameters.Add("@SeasonId", SqlDbType.Int).Value = (object?)seasonId ?? DBNull.Value;
             cmd.Parameters.Add("@Day", SqlDbType.TinyInt).Value = (byte)Math.Clamp(ramadanDay, 0, 30);
-            cmd.Parameters.Add("@TodayUtc", SqlDbType.DateTime2).Value = todayUtc;
+            cmd.Parameters.Add("@Today", SqlDbType.DateTime2).Value = today;
 
             await using SqlDataReader reader = await cmd.ExecuteReaderAsync();
             int users = await ReadCountAsync(reader);

@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
@@ -65,8 +65,7 @@ namespace RamadanCompanion.ViewModels
                 RamadanDayInfo info = RamadanCalendarService.Calculate(DateTime.Now, null, season);
                 int day = info.Phase == RamadanPhase.During ? info.Day : 0;
 
-                DashboardStats stats = await _admin.GetStatsAsync(season?.SeasonId, season?.DaysCount ?? 30, day,
-                    DateTime.Today.ToUniversalTime());
+                DashboardStats stats = await _admin.GetStatsAsync(season?.SeasonId, season?.DaysCount ?? 30, day, DateTime.Today);
 
                 UsersText = stats.UsersCount.ToString("N0");
                 UsersHint = LanguageService.Format("Admin_NewThisWeek", stats.NewThisWeek);
@@ -216,10 +215,10 @@ namespace RamadanCompanion.ViewModels
             return Locations.Countries.SelectMany(c => c.Cities).FirstOrDefault(c => c.NameEn == city)?.DisplayName ?? city;
         }
 
-        // «قبل 5 د» / «قبل ساعة» / «أمس» (CreatedAt محفوظ بتوقيت UTC)
-        public static string Ago(DateTime createdUtc)
+        // «قبل 5 د» / «قبل ساعة» / «أمس» (التواريخ محفوظة بالتوقيت المحلي مثل باقي الجداول)
+        public static string Ago(DateTime at)
         {
-            TimeSpan span = DateTime.UtcNow - createdUtc;
+            TimeSpan span = DateTime.Now - at;
             if (span.TotalMinutes < 1)
             {
                 return LanguageService.Get("Ago_Now");
@@ -236,7 +235,7 @@ namespace RamadanCompanion.ViewModels
                 return hours == 1 ? LanguageService.Get("Ago_Hour") : LanguageService.Format("Ago_Hours", hours);
             }
 
-            int days = (DateTime.Today - createdUtc.ToLocalTime().Date).Days;
+            int days = (DateTime.Today - at.Date).Days;
             return days <= 1 ? LanguageService.Get("Ago_Yesterday") : LanguageService.Format("Ago_Days", days);
         }
     }
