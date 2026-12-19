@@ -1,0 +1,1002 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>رفيق رمضان</value>
+  </data>
+  <data name="App_NameLatin" xml:space="preserve">
+    <value>Ramadan Companion</value>
+  </data>
+  <data name="Menu_Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Menu_PrayerTimes" xml:space="preserve">
+    <value>مواقيت الصلاة</value>
+  </data>
+  <data name="Menu_Quran" xml:space="preserve">
+    <value>القرآن والختمة</value>
+  </data>
+  <data name="Menu_Worship" xml:space="preserve">
+    <value>العبادات اليومية</value>
+  </data>
+  <data name="Menu_Goals" xml:space="preserve">
+    <value>الأهداف</value>
+  </data>
+  <data name="Menu_Reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>الإعدادات والتذكيرات</value>
+  </data>
+  <data name="Lang_Switch" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Splash_Loading" xml:space="preserve">
+    <value>جارٍ تحميل بياناتك ومواقيت اليوم...</value>
+  </data>
+  <data name="Db_Checking" xml:space="preserve">
+    <value>جاري فحص الاتصال بقاعدة البيانات...</value>
+  </data>
+  <data name="Db_Connected" xml:space="preserve">
+    <value>تم الاتصال بنجاح (ReminderTypes: {0})</value>
+  </data>
+  <data name="Db_Failed" xml:space="preserve">
+    <value>تعذر الاتصال بقاعدة البيانات: {0}</value>
+  </data>
+  <data name="Db_ErrorTitle" xml:space="preserve">
+    <value>خطأ في الاتصال</value>
+  </data>
+  <data name="Db_ErrorStartup" xml:space="preserve">
+    <value>تعذّر الاتصال بقاعدة البيانات (RamadanCompanionDb).
+
+تفاصيل الخطأ:
+{0}</value>
+  </data>
+  <data name="Hero_Title" xml:space="preserve">
+    <value>رمضان كريم</value>
+  </data>
+  <data name="Hero_Subtitle" xml:space="preserve">
+    <value>رفيقك اليومي لتنظيم عباداتك وورْدك وأهدافك طوال الشهر الفضيل.</value>
+  </data>
+  <data name="SignUp_Title" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="SignUp_Subtitle" xml:space="preserve">
+    <value>حساب واحد يحفظ خطتك وسجلاتك على الخادم.</value>
+  </data>
+  <data name="SignUp_Button" xml:space="preserve">
+    <value>إنشاء الحساب</value>
+  </data>
+  <data name="SignUp_HaveAccount" xml:space="preserve">
+    <value>لديك حساب؟</value>
+  </data>
+  <data name="SignUp_PasswordHint" xml:space="preserve">
+    <value>8 أحرف على الأقل</value>
+  </data>
+  <data name="SignUp_EmailExists" xml:space="preserve">
+    <value>هذا البريد مسجّل من قبل.</value>
+  </data>
+  <data name="SignUp_LoginWithEmailQ" xml:space="preserve">
+    <value>هل تريد</value>
+  </data>
+  <data name="SignUp_LoginWithEmail" xml:space="preserve">
+    <value>تسجيل الدخول بهذا البريد؟</value>
+  </data>
+  <data name="Login_Button" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Placeholder_Name" xml:space="preserve">
+    <value>أحمد الكردي</value>
+  </data>
+  <data name="Val_NameRequired" xml:space="preserve">
+    <value>الاسم مطلوب.</value>
+  </data>
+  <data name="Val_EmailRequired" xml:space="preserve">
+    <value>البريد الإلكتروني مطلوب.</value>
+  </data>
+  <data name="Val_EmailInvalid" xml:space="preserve">
+    <value>أدخل بريداً إلكترونياً صحيحاً.</value>
+  </data>
+  <data name="Val_PasswordMin" xml:space="preserve">
+    <value>كلمة المرور يجب أن تكون {0} أحرف على الأقل.</value>
+  </data>
+  <data name="Val_PasswordMismatch" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين.</value>
+  </data>
+  <data name="Error_Database" xml:space="preserve">
+    <value>تعذّر الوصول إلى قاعدة البيانات. حاول مرة أخرى.</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>أهلاً بعودتك</value>
+  </data>
+  <data name="Login_Subtitle" xml:space="preserve">
+    <value>سجّل دخولك لتتابع ختمتك وعباداتك من حيث توقفت.</value>
+  </data>
+  <data name="Login_Remember" xml:space="preserve">
+    <value>تذكّرني على هذا الجهاز</value>
+  </data>
+  <data name="Login_Forgot" xml:space="preserve">
+    <value>نسيت كلمة المرور؟</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
+  </data>
+  <data name="Login_CreateAccount" xml:space="preserve">
+    <value>إنشاء حساب جديد</value>
+  </data>
+  <data name="Login_Required" xml:space="preserve">
+    <value>أدخل البريد الإلكتروني وكلمة المرور.</value>
+  </data>
+  <data name="Login_Invalid" xml:space="preserve">
+    <value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="Login_Disabled" xml:space="preserve">
+    <value>تم إيقاف هذا الحساب. تواصل مع المشرف.</value>
+  </data>
+  <data name="Login_NoConnection" xml:space="preserve">
+    <value>لا يوجد اتصال بالخادم. تسجيل الدخول يحتاج اتصالاً.</value>
+  </data>
+  <data name="Login_ForgotInfo" xml:space="preserve">
+    <value>لإعادة تعيين كلمة المرور تواصل مع مشرف التطبيق.</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="Common_Logout" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Prayer_NoConnection" xml:space="preserve">
+    <value>لا يوجد اتصال بالإنترنت. تعذّر جلب المواقيت.</value>
+  </data>
+  <data name="Prayer_InvalidCity" xml:space="preserve">
+    <value>لم نجد مواقيت لهذه المدينة. تأكد من اسم المدينة والبلد.</value>
+  </data>
+  <data name="Home_TempFajr" xml:space="preserve">
+    <value>موعد الفجر اليوم في دمشق: {0}</value>
+  </data>
+  <data name="Prayer_FromCache" xml:space="preserve">
+    <value>نسخة محفوظة، بدون اتصال</value>
+  </data>
+  <data name="Onboarding_StepOf" xml:space="preserve">
+    <value>الخطوة {0} من {1}</value>
+  </data>
+  <data name="Onboarding_Step1" xml:space="preserve">
+    <value>الموقع والمواقيت</value>
+  </data>
+  <data name="Onboarding_Step2" xml:space="preserve">
+    <value>التذكيرات</value>
+  </data>
+  <data name="Onboarding_Step3" xml:space="preserve">
+    <value>جاهز</value>
+  </data>
+  <data name="Onboarding_LocationTitle" xml:space="preserve">
+    <value>أين تصوم هذا العام؟</value>
+  </data>
+  <data name="Onboarding_LocationSubtitle" xml:space="preserve">
+    <value>نستخدم مدينتك وطريقة الحساب لجلب مواقيت الشهر كاملاً وحفظها على جهازك.</value>
+  </data>
+  <data name="Onboarding_HijriHint" xml:space="preserve">
+    <value>غيّر التاريخ الهجري يوماً إذا اختلفت بداية رمضان في بلدك عن التقويم.</value>
+  </data>
+  <data name="Onboarding_Fetching" xml:space="preserve">
+    <value>جارٍ جلب مواقيت شهر {0} من Aladhan...</value>
+  </data>
+  <data name="Onboarding_TodayIn" xml:space="preserve">
+    <value>مواقيت اليوم في {0}</value>
+  </data>
+  <data name="Onboarding_SavedOnDevice" xml:space="preserve">
+    <value>محفوظة على الجهاز</value>
+  </data>
+  <data name="Onboarding_FetchFailed" xml:space="preserve">
+    <value>تعذّر الوصول إلى خدمة المواقيت. تحقق من اتصالك ثم أعد المحاولة.</value>
+  </data>
+  <data name="Onboarding_FetchFailedBadge" xml:space="preserve">
+    <value>فشل الجلب</value>
+  </data>
+  <data name="Field_Country" xml:space="preserve">
+    <value>الدولة</value>
+  </data>
+  <data name="Field_City" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="Field_Method" xml:space="preserve">
+    <value>طريقة حساب المواقيت</value>
+  </data>
+  <data name="Field_HijriAdjustment" xml:space="preserve">
+    <value>تعديل التاريخ الهجري</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>تحميل</value>
+  </data>
+  <data name="Prayer_Imsak" xml:space="preserve">
+    <value>الإمساك</value>
+  </data>
+  <data name="Prayer_Fajr" xml:space="preserve">
+    <value>الفجر</value>
+  </data>
+  <data name="Prayer_Sunrise" xml:space="preserve">
+    <value>الشروق</value>
+  </data>
+  <data name="Prayer_Dhuhr" xml:space="preserve">
+    <value>الظهر</value>
+  </data>
+  <data name="Prayer_Asr" xml:space="preserve">
+    <value>العصر</value>
+  </data>
+  <data name="Prayer_Maghrib" xml:space="preserve">
+    <value>المغرب</value>
+  </data>
+  <data name="Prayer_Isha" xml:space="preserve">
+    <value>العشاء</value>
+  </data>
+  <data name="Time_AM" xml:space="preserve">
+    <value>ص</value>
+  </data>
+  <data name="Time_PM" xml:space="preserve">
+    <value>م</value>
+  </data>
+  <data name="Onboarding_RemindersTitle" xml:space="preserve">
+    <value>متى نذكّرك؟</value>
+  </data>
+  <data name="Onboarding_RemindersSubtitle" xml:space="preserve">
+    <value>اختر التذكيرات التي تريدها. تصلك كإشعارات ويندوز حتى لو كان التطبيق مصغّراً.</value>
+  </data>
+  <data name="Onboarding_PlaySound" xml:space="preserve">
+    <value>تشغيل صوت مع إشعار ويندوز</value>
+  </data>
+  <data name="Onboarding_ReadyTitle" xml:space="preserve">
+    <value>كل شيء جاهز يا {0}</value>
+  </data>
+  <data name="Onboarding_ReadySubtitle" xml:space="preserve">
+    <value>حفظنا مواقيت الشهر على جهازك وجدولنا تذكيراتك. سنحسب يوم رمضان تلقائياً، ويتغيّر اليوم بعد أذان العشاء.</value>
+  </data>
+  <data name="Onboarding_MethodLabel" xml:space="preserve">
+    <value>طريقة الحساب</value>
+  </data>
+  <data name="Onboarding_RemindersEnabled" xml:space="preserve">
+    <value>{0} تذكيرات مفعّلة</value>
+  </data>
+  <data name="Onboarding_RamadanStart" xml:space="preserve">
+    <value>بداية رمضان {0}</value>
+  </data>
+  <data name="Onboarding_Start" xml:space="preserve">
+    <value>ابدأ رحلتك</value>
+  </data>
+  <data name="Reminder_AtTime" xml:space="preserve">
+    <value>عند الوقت</value>
+  </data>
+  <data name="Reminder_Before" xml:space="preserve">
+    <value>قبل {0} د</value>
+  </data>
+  <data name="Reminder_After" xml:space="preserve">
+    <value>بعد {0} د</value>
+  </data>
+  <data name="Reminder_ADHAN_Desc" xml:space="preserve">
+    <value>عند دخول الوقت</value>
+  </data>
+  <data name="Reminder_SAHUR_Desc" xml:space="preserve">
+    <value>قبل الفجر</value>
+  </data>
+  <data name="Reminder_IMSAK_Desc" xml:space="preserve">
+    <value>قبل الفجر</value>
+  </data>
+  <data name="Reminder_IFTAR_Desc" xml:space="preserve">
+    <value>عند أذان المغرب</value>
+  </data>
+  <data name="Reminder_TARAWIH_Desc" xml:space="preserve">
+    <value>بعد العشاء</value>
+  </data>
+  <data name="Reminder_QIYAM_Desc" xml:space="preserve">
+    <value>الثلث الأخير</value>
+  </data>
+  <data name="Reminder_ADHKAR_Desc" xml:space="preserve">
+    <value>بعد الفجر والعصر</value>
+  </data>
+  <data name="Reminder_QURAN_WIRD_Desc" xml:space="preserve">
+    <value>يُلغى تلقائياً عند إكماله</value>
+  </data>
+  <data name="Home_Greeting" xml:space="preserve">
+    <value>السلام عليكم يا {0}. تقبّل الله صيامك</value>
+  </data>
+  <data name="Home_TodayTimesIn" xml:space="preserve">
+    <value>مواقيت اليوم · {0}</value>
+  </data>
+  <data name="Home_DaysLeft" xml:space="preserve">
+    <value>بقي {0} يوماً</value>
+  </data>
+  <data name="Home_DayBadge" xml:space="preserve">
+    <value>اليوم {0} من رمضان {1}</value>
+  </data>
+  <data name="Home_OfDays" xml:space="preserve">
+    <value>من {0} يوماً</value>
+  </data>
+  <data name="Home_TimeLeftTo" xml:space="preserve">
+    <value>باقٍ على أذان {0}</value>
+  </data>
+  <data name="Home_Iftar" xml:space="preserve">
+    <value>الإفطار {0}</value>
+  </data>
+  <data name="Home_ImsakTomorrow" xml:space="preserve">
+    <value>إمساك الغد {0}</value>
+  </data>
+  <data name="Home_Next" xml:space="preserve">
+    <value>القادمة</value>
+  </data>
+  <data name="Home_DuaTitle" xml:space="preserve">
+    <value>دعاء اليوم</value>
+  </data>
+  <data name="Home_Loading" xml:space="preserve">
+    <value>جارٍ تحميل بياناتك ومواقيت اليوم...</value>
+  </data>
+  <data name="Header_Date" xml:space="preserve">
+    <value>{0} {1} {2} {3} هـ · {4}</value>
+  </data>
+  <data name="Header_Online" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="Header_Offline" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="Offline_Banner" xml:space="preserve">
+    <value>أنت غير متصل. نعرض المواقيت والدعاء من البيانات المحفوظة، وتسجيل القراءة والعبادات متوقف مؤقتاً.</value>
+  </data>
+  <data name="Sidebar_Day" xml:space="preserve">
+    <value>اليوم {0} من رمضان</value>
+  </data>
+  <data name="Sidebar_BeforeRamadan" xml:space="preserve">
+    <value>لم يبدأ رمضان بعد</value>
+  </data>
+  <data name="Sidebar_DaysToEid" xml:space="preserve">
+    <value>بقي {0} يوماً على العيد</value>
+  </data>
+  <data name="Home_StartsIn" xml:space="preserve">
+    <value>يبدأ شهر رمضان بعد</value>
+  </data>
+  <data name="Home_Days" xml:space="preserve">
+    <value>يوماً</value>
+  </data>
+  <data name="Home_Hours" xml:space="preserve">
+    <value>ساعة</value>
+  </data>
+  <data name="Home_Minutes" xml:space="preserve">
+    <value>دقيقة</value>
+  </data>
+  <data name="Home_Seconds" xml:space="preserve">
+    <value>ثانية</value>
+  </data>
+  <data name="Home_ExpectedStart" xml:space="preserve">
+    <value>أول أيام الصيام المتوقع: {0} حسب التقويم</value>
+  </data>
+  <data name="Home_SeasonBadge" xml:space="preserve">
+    <value>رمضان {0} هـ</value>
+  </data>
+  <data name="Home_NotStarted" xml:space="preserve">
+    <value>لم يبدأ الشهر بعد</value>
+  </data>
+  <data name="Home_RamadanEnded" xml:space="preserve">
+    <value>انتهى رمضان، عيدكم مبارك</value>
+  </data>
+  <data name="Home_Prepare" xml:space="preserve">
+    <value>استعد لرمضان</value>
+  </data>
+  <data name="Home_Virtue" xml:space="preserve">
+    <value>من فضائل الشهر</value>
+  </data>
+  <data name="Home_VirtueSource" xml:space="preserve">
+    <value>متفق عليه</value>
+  </data>
+  <data name="Prepare_City" xml:space="preserve">
+    <value>اختر مدينتك وطريقة الحساب</value>
+  </data>
+  <data name="Prepare_CityDone" xml:space="preserve">
+    <value>تم الحفظ على الجهاز</value>
+  </data>
+  <data name="Prepare_Reminders" xml:space="preserve">
+    <value>اضبط التذكيرات</value>
+  </data>
+  <data name="Prepare_Khatma" xml:space="preserve">
+    <value>حدّد عدد الختمات</value>
+  </data>
+  <data name="Prepare_KhatmaHint" xml:space="preserve">
+    <value>يتاح في أول يوم من رمضان</value>
+  </data>
+  <data name="Prepare_Goals" xml:space="preserve">
+    <value>أضف أهدافك الشخصية</value>
+  </data>
+  <data name="Prepare_GoalsHint" xml:space="preserve">
+    <value>مثل حفظ سورة أو قراءة كتاب</value>
+  </data>
+  <data name="Sidebar_DaysToRamadan" xml:space="preserve">
+    <value>بقي {0} يوماً على رمضان</value>
+  </data>
+  <data name="Sidebar_AfterRamadan" xml:space="preserve">
+    <value>انتهى شهر رمضان</value>
+  </data>
+  <data name="Sidebar_Eid" xml:space="preserve">
+    <value>عيدكم مبارك</value>
+  </data>
+  <data name="PrayerTimes_Subtitle" xml:space="preserve">
+    <value>تُجلب مرة في الشهر من خدمة Aladhan وتُحفظ على جهازك</value>
+  </data>
+  <data name="PrayerTimes_Refresh" xml:space="preserve">
+    <value>تحديث المواقيت</value>
+  </data>
+  <data name="PrayerTimes_HijriNoAdjust" xml:space="preserve">
+    <value>التاريخ الهجري: بدون تعديل</value>
+  </data>
+  <data name="PrayerTimes_HijriAdjust" xml:space="preserve">
+    <value>التاريخ الهجري: {0} يوم</value>
+  </data>
+  <data name="PrayerTimes_Next" xml:space="preserve">
+    <value>الصلاة القادمة</value>
+  </data>
+  <data name="PrayerTimes_AdhanAt" xml:space="preserve">
+    <value>الأذان الساعة {0} · الوقت الآن {1}</value>
+  </data>
+  <data name="PrayerTimes_Today" xml:space="preserve">
+    <value>مواقيت اليوم</value>
+  </data>
+  <data name="PrayerTimes_TodayOf" xml:space="preserve">
+    <value>مواقيت اليوم · {0} {1} {2}</value>
+  </data>
+  <data name="PrayerTimes_Imsakiya" xml:space="preserve">
+    <value>إمساكية رمضان {0}</value>
+  </data>
+  <data name="PrayerTimes_MonthTimes" xml:space="preserve">
+    <value>مواقيت شهر {0}</value>
+  </data>
+  <data name="PrayerTimes_SavedBadge" xml:space="preserve">
+    <value>محفوظة على الجهاز</value>
+  </data>
+  <data name="PrayerTimes_ColDay" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="PrayerTimes_ColDate" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="PrayerTimes_FailedTitle" xml:space="preserve">
+    <value>تعذّر جلب مواقيت الصلاة</value>
+  </data>
+  <data name="PrayerTimes_FailedText" xml:space="preserve">
+    <value>لم نتمكن من الوصول إلى خدمة المواقيت، ولا توجد بيانات محفوظة لهذا الشهر بعد. تحقق من اتصالك ثم أعد المحاولة.</value>
+  </data>
+  <data name="Count_Pages_One" xml:space="preserve">
+    <value>صفحة واحدة</value>
+  </data>
+  <data name="Count_Pages_Two" xml:space="preserve">
+    <value>صفحتان</value>
+  </data>
+  <data name="Count_Pages_Few" xml:space="preserve">
+    <value>{0} صفحات</value>
+  </data>
+  <data name="Count_Pages_Many" xml:space="preserve">
+    <value>{0} صفحة</value>
+  </data>
+  <data name="Count_Days_One" xml:space="preserve">
+    <value>يوم واحد</value>
+  </data>
+  <data name="Count_Days_Two" xml:space="preserve">
+    <value>يومان</value>
+  </data>
+  <data name="Count_Days_Few" xml:space="preserve">
+    <value>{0} أيام</value>
+  </data>
+  <data name="Count_Days_Many" xml:space="preserve">
+    <value>{0} يوماً</value>
+  </data>
+  <data name="Count_Khatmas_One" xml:space="preserve">
+    <value>ختمة واحدة</value>
+  </data>
+  <data name="Count_Khatmas_Two" xml:space="preserve">
+    <value>ختمتان</value>
+  </data>
+  <data name="Count_Khatmas_Few" xml:space="preserve">
+    <value>{0} ختمات</value>
+  </data>
+  <data name="Count_Khatmas_Many" xml:space="preserve">
+    <value>{0} ختمة</value>
+  </data>
+  <data name="Ordinal_1" xml:space="preserve">
+    <value>الأولى</value>
+  </data>
+  <data name="Ordinal_2" xml:space="preserve">
+    <value>الثانية</value>
+  </data>
+  <data name="Ordinal_3" xml:space="preserve">
+    <value>الثالثة</value>
+  </data>
+  <data name="Ordinal_4" xml:space="preserve">
+    <value>الرابعة</value>
+  </data>
+  <data name="Ordinal_5" xml:space="preserve">
+    <value>الخامسة</value>
+  </data>
+  <data name="Quran_SetupSubtitle" xml:space="preserve">
+    <value>حدّد خطتك لهذا الشهر</value>
+  </data>
+  <data name="Quran_PlanSubtitle" xml:space="preserve">
+    <value>{0} · الورد يُعاد حسابه بعد كل تسجيل</value>
+  </data>
+  <data name="Quran_SetupTitle" xml:space="preserve">
+    <value>كم ختمة تنوي في رمضان؟</value>
+  </data>
+  <data name="Quran_SetupText" xml:space="preserve">
+    <value>سنقسم الصفحات على أيام الشهر ونعيد حساب وردك تلقائياً كلما سجّلت قراءة أو تأخرت.</value>
+  </data>
+  <data name="Quran_SetupHint" xml:space="preserve">
+    <value>العدد يجب أن يكون 1 أو أكثر</value>
+  </data>
+  <data name="Quran_Pages" xml:space="preserve">
+    <value>الصفحات</value>
+  </data>
+  <data name="Quran_Days" xml:space="preserve">
+    <value>الأيام</value>
+  </data>
+  <data name="Quran_DailyWird" xml:space="preserve">
+    <value>الورد اليومي</value>
+  </data>
+  <data name="Quran_SavePlan" xml:space="preserve">
+    <value>حفظ الخطة والبدء</value>
+  </data>
+  <data name="Quran_NoSeason" xml:space="preserve">
+    <value>لم يُضف موسم رمضان بعد. اطلب من المشرف إضافة الموسم القادم.</value>
+  </data>
+  <data name="Quran_CompletedKhatmas" xml:space="preserve">
+    <value>الختمات المكتملة</value>
+  </data>
+  <data name="Quran_CurrentKhatma" xml:space="preserve">
+    <value>الختمة الحالية: {0}</value>
+  </data>
+  <data name="Quran_PagesRead" xml:space="preserve">
+    <value>الصفحات المقروءة</value>
+  </data>
+  <data name="Quran_PercentOfKhatma" xml:space="preserve">
+    <value>{0}% من الختمة</value>
+  </data>
+  <data name="Quran_TodayWird" xml:space="preserve">
+    <value>ورد اليوم</value>
+  </data>
+  <data name="Quran_PagesLeftToday" xml:space="preserve">
+    <value>بقي {0}</value>
+  </data>
+  <data name="Quran_WirdDone" xml:space="preserve">
+    <value>اكتمل ورد اليوم</value>
+  </data>
+  <data name="Quran_RemainingDays" xml:space="preserve">
+    <value>الأيام المتبقية</value>
+  </data>
+  <data name="Quran_IncludingToday" xml:space="preserve">
+    <value>مع احتساب اليوم</value>
+  </data>
+  <data name="Quran_PlanTitle" xml:space="preserve">
+    <value>خطة الختمة</value>
+  </data>
+  <data name="Quran_PlanSummary" xml:space="preserve">
+    <value>{0} · بدأت يوم {1} رمضان</value>
+  </data>
+  <data name="Quran_PlanFormula" xml:space="preserve">
+    <value>الورد = الصفحات المتبقية ÷ الأيام المتبقية</value>
+  </data>
+  <data name="Quran_EditPlan" xml:space="preserve">
+    <value>تعديل الخطة</value>
+  </data>
+  <data name="Quran_KhatmaProgress" xml:space="preserve">
+    <value>تقدّم الختمة {0}</value>
+  </data>
+  <data name="Quran_PagesOf" xml:space="preserve">
+    <value>{0} من {1} صفحة</value>
+  </data>
+  <data name="Quran_JuzDone" xml:space="preserve">
+    <value>جزء مكتمل</value>
+  </data>
+  <data name="Quran_JuzCurrent" xml:space="preserve">
+    <value>الجزء الحالي</value>
+  </data>
+  <data name="Quran_JuzPending" xml:space="preserve">
+    <value>لم يُقرأ</value>
+  </data>
+  <data name="Quran_LogTitle" xml:space="preserve">
+    <value>تسجيل قراءة</value>
+  </data>
+  <data name="Quran_FromPage" xml:space="preserve">
+    <value>من صفحة</value>
+  </data>
+  <data name="Quran_ToPage" xml:space="preserve">
+    <value>إلى صفحة</value>
+  </data>
+  <data name="Quran_SaveReading" xml:space="preserve">
+    <value>حفظ القراءة</value>
+  </data>
+  <data name="Quran_SaveEdit" xml:space="preserve">
+    <value>حفظ التعديل</value>
+  </data>
+  <data name="Quran_CancelEdit" xml:space="preserve">
+    <value>إلغاء التعديل</value>
+  </data>
+  <data name="Quran_PageRange" xml:space="preserve">
+    <value>الصفحة بين 1 و604</value>
+  </data>
+  <data name="Quran_ToAfterFrom" xml:space="preserve">
+    <value>صفحة النهاية يجب أن تكون بعد البداية</value>
+  </data>
+  <data name="Quran_PagesInvalid" xml:space="preserve">
+    <value>أدخل أرقام صفحات بين 1 و604، والنهاية بعد البداية.</value>
+  </data>
+  <data name="Quran_PreviewComplete" xml:space="preserve">
+    <value>ستُسجَّل {0}، ويكتمل بها ورد اليوم.</value>
+  </data>
+  <data name="Quran_PreviewLeft" xml:space="preserve">
+    <value>ستُسجَّل {0}، ويبقى {1} من ورد اليوم.</value>
+  </data>
+  <data name="Quran_SavedComplete" xml:space="preserve">
+    <value>أحسنت! أكملت ورد اليوم كاملاً.</value>
+  </data>
+  <data name="Quran_Saved" xml:space="preserve">
+    <value>تم الحفظ: سُجّلت {0}، وورد اليوم الآن {1}.</value>
+  </data>
+  <data name="Quran_LogOnlyInRamadan" xml:space="preserve">
+    <value>يبدأ تسجيل القراءة مع أول يوم من رمضان.</value>
+  </data>
+  <data name="Quran_HistoryTitle" xml:space="preserve">
+    <value>سجل القراءة</value>
+  </data>
+  <data name="Quran_LastLogs" xml:space="preserve">
+    <value>آخر {0} تسجيلات</value>
+  </data>
+  <data name="Quran_NoLogs" xml:space="preserve">
+    <value>لم تسجّل أي قراءة بعد.</value>
+  </data>
+  <data name="Quran_LogRange" xml:space="preserve">
+    <value>صفحة {0} ← {1}</value>
+  </data>
+  <data name="Quran_TodayAt" xml:space="preserve">
+    <value>اليوم {0}</value>
+  </data>
+  <data name="Quran_YesterdayAt" xml:space="preserve">
+    <value>أمس {0}</value>
+  </data>
+  <data name="Quran_RamadanDay" xml:space="preserve">
+    <value>{0} رمضان</value>
+  </data>
+  <data name="Quran_DeleteTitle" xml:space="preserve">
+    <value>حذف التسجيل</value>
+  </data>
+  <data name="Quran_DeleteConfirm" xml:space="preserve">
+    <value>هل تريد حذف التسجيل «{0}»؟ سيُعاد حساب تقدّمك وورد اليوم.</value>
+  </data>
+  <data name="Home_WirdTitle" xml:space="preserve">
+    <value>ورد اليوم</value>
+  </data>
+  <data name="Home_WirdPages" xml:space="preserve">
+    <value>{0} / {1} صفحة</value>
+  </data>
+  <data name="Home_LogReading" xml:space="preserve">
+    <value>سجّل قراءة</value>
+  </data>
+  <data name="Home_NoPlan" xml:space="preserve">
+    <value>لم تحدّد خطة الختمة بعد.</value>
+  </data>
+  <data name="Home_CreatePlan" xml:space="preserve">
+    <value>ضع خطتك</value>
+  </data>
+  <data name="Quran_EditTitle" xml:space="preserve">
+    <value>تعديل خطة الختمة</value>
+  </data>
+  <data name="Quran_EditText" xml:space="preserve">
+    <value>غيّر عدد الختمات وسنعيد توزيع الصفحات المتبقية على أيام الشهر المتبقية.</value>
+  </data>
+  <data name="Quran_KhatmasCount" xml:space="preserve">
+    <value>عدد الختمات</value>
+  </data>
+  <data name="Quran_CurrentWird" xml:space="preserve">
+    <value>الورد الحالي</value>
+  </data>
+  <data name="Quran_NewWirdLabel" xml:space="preserve">
+    <value>الورد الجديد</value>
+  </data>
+  <data name="Quran_EditNote" xml:space="preserve">
+    <value>قراءاتك السابقة محفوظة، وسيُحسب الورد من الصفحات التي قرأتها ({0}).</value>
+  </data>
+  <data name="Quran_SaveChanges" xml:space="preserve">
+    <value>حفظ التعديل</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Quran_PlanUpdated" xml:space="preserve">
+    <value>تم تعديل الخطة: {0}.</value>
+  </data>
+  <data name="Quran_NewWird" xml:space="preserve">
+    <value>ورد اليوم الآن {0}.</value>
+  </data>
+  <data name="Quran_DoneTitle" xml:space="preserve">
+    <value>مبارك! أتممت ختمة القرآن</value>
+  </data>
+  <data name="Quran_DoneTitleMore" xml:space="preserve">
+    <value>مبارك! أتممت ختمة جديدة</value>
+  </data>
+  <data name="Quran_DoneReached" xml:space="preserve">
+    <value>وصلت إلى الصفحة {0} في اليوم {1} من رمضان.</value>
+  </data>
+  <data name="Quran_DoneAll" xml:space="preserve">
+    <value>اكتملت كل الختمات التي خططت لها، تقبّل الله منك.</value>
+  </data>
+  <data name="Quran_DoneLeft" xml:space="preserve">
+    <value>بقي في خطتك {0}، تقبّل الله منك.</value>
+  </data>
+  <data name="Quran_AddKhatma" xml:space="preserve">
+    <value>إضافة ختمة جديدة</value>
+  </data>
+  <data name="Worship_Subtitle" xml:space="preserve">
+    <value>سجّل ما أنجزته اليوم، غالباً بعد التراويح</value>
+  </data>
+  <data name="Worship_OnlyInRamadan" xml:space="preserve">
+    <value>يبدأ تسجيل العبادات مع أول يوم من رمضان.</value>
+  </data>
+  <data name="Worship_DayLabel" xml:space="preserve">
+    <value>رمضان</value>
+  </data>
+  <data name="Worship_TodayDone" xml:space="preserve">
+    <value>إنجاز اليوم</value>
+  </data>
+  <data name="Worship_DoneOf" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
+  <data name="Worship_Fasting" xml:space="preserve">
+    <value>الصيام</value>
+  </data>
+  <data name="Worship_Fasted" xml:space="preserve">
+    <value>صائم اليوم</value>
+  </data>
+  <data name="Worship_NotFasted" xml:space="preserve">
+    <value>لم أصُم اليوم</value>
+  </data>
+  <data name="Worship_Reason" xml:space="preserve">
+    <value>سبب عدم الصيام</value>
+  </data>
+  <data name="Worship_ReasonPlaceholder" xml:space="preserve">
+    <value>اختر السبب</value>
+  </data>
+  <data name="Worship_ReasonRequired" xml:space="preserve">
+    <value>اختر السبب قبل الحفظ</value>
+  </data>
+  <data name="Worship_QadaNote" xml:space="preserve">
+    <value>سيُضاف هذا اليوم إلى قائمة القضاء في التقرير الشهري.</value>
+  </data>
+  <data name="Worship_Congregation" xml:space="preserve">
+    <value>صلاة الجماعة</value>
+  </data>
+  <data name="Worship_CongOf" xml:space="preserve">
+    <value>{0} من 5 صلوات</value>
+  </data>
+  <data name="Worship_Tarawih" xml:space="preserve">
+    <value>التراويح</value>
+  </data>
+  <data name="Worship_Rakats" xml:space="preserve">
+    <value>عدد الركعات</value>
+  </data>
+  <data name="Worship_TarawihNote" xml:space="preserve">
+    <value>تراويح الليلة تُحسب ليوم {0} لأن اليوم يتغيّر بعد أذان العشاء.</value>
+  </data>
+  <data name="Worship_Qiyam" xml:space="preserve">
+    <value>قيام الليل</value>
+  </data>
+  <data name="Worship_Nawafil" xml:space="preserve">
+    <value>النوافل والسنن الرواتب</value>
+  </data>
+  <data name="Worship_Adhkar" xml:space="preserve">
+    <value>الأذكار</value>
+  </data>
+  <data name="Worship_AdhkarSub" xml:space="preserve">
+    <value>الصباح والمساء</value>
+  </data>
+  <data name="Worship_Morning" xml:space="preserve">
+    <value>أذكار الصباح</value>
+  </data>
+  <data name="Worship_Evening" xml:space="preserve">
+    <value>أذكار المساء</value>
+  </data>
+  <data name="Worship_AfterFajr" xml:space="preserve">
+    <value>بعد الفجر</value>
+  </data>
+  <data name="Worship_AfterAsr" xml:space="preserve">
+    <value>بعد العصر</value>
+  </data>
+  <data name="Worship_Sadaqah" xml:space="preserve">
+    <value>الصدقة</value>
+  </data>
+  <data name="Worship_SadaqahNone" xml:space="preserve">
+    <value>لم تُسجَّل بعد</value>
+  </data>
+  <data name="Worship_SadaqahDone" xml:space="preserve">
+    <value>تصدّقت اليوم</value>
+  </data>
+  <data name="Worship_Save" xml:space="preserve">
+    <value>حفظ سجل اليوم</value>
+  </data>
+  <data name="Worship_Revert" xml:space="preserve">
+    <value>تراجع عن التغييرات</value>
+  </data>
+  <data name="Worship_LastSaved" xml:space="preserve">
+    <value>آخر حفظ: {0}</value>
+  </data>
+  <data name="Worship_NotSavedYet" xml:space="preserve">
+    <value>لم يُحفظ هذا اليوم بعد</value>
+  </data>
+  <data name="Worship_Saved" xml:space="preserve">
+    <value>تم حفظ سجل يوم {0}. أنجزت {1} من {2} عبادات.</value>
+  </data>
+  <data name="Home_WorshipTitle" xml:space="preserve">
+    <value>عبادات اليوم</value>
+  </data>
+  <data name="Home_LogWorship" xml:space="preserve">
+    <value>سجّل عباداتك</value>
+  </data>
+  <data name="Worship_Rakats8" xml:space="preserve">
+    <value>8 ركعات</value>
+  </data>
+  <data name="Worship_Rakats11" xml:space="preserve">
+    <value>11 ركعة</value>
+  </data>
+  <data name="Worship_Rakats20" xml:space="preserve">
+    <value>20 ركعة</value>
+  </data>
+  <data name="Goals_Subtitle" xml:space="preserve">
+    <value>أهداف شخصية تضيفها بنفسك وتتابعها طوال الشهر</value>
+  </data>
+  <data name="Goals_TabActive" xml:space="preserve">
+    <value>النشطة ({0})</value>
+  </data>
+  <data name="Goals_TabArchived" xml:space="preserve">
+    <value>المؤرشفة ({0})</value>
+  </data>
+  <data name="Goals_Search" xml:space="preserve">
+    <value>ابحث في أهدافك</value>
+  </data>
+  <data name="Goals_Add" xml:space="preserve">
+    <value>إضافة هدف</value>
+  </data>
+  <data name="Goals_TypeDaily" xml:space="preserve">
+    <value>يومي متكرر</value>
+  </data>
+  <data name="Goals_TypeCumulative" xml:space="preserve">
+    <value>تراكمي على الشهر</value>
+  </data>
+  <data name="Goals_TypeDailyHint" xml:space="preserve">
+    <value>يتجدد كل يوم</value>
+  </data>
+  <data name="Goals_TypeCumulativeHint" xml:space="preserve">
+    <value>يتجمع حتى نهاية الشهر</value>
+  </data>
+  <data name="Goals_Value" xml:space="preserve">
+    <value>{0} / {1} {2}</value>
+  </data>
+  <data name="Goals_ValueToday" xml:space="preserve">
+    <value>{0} / {1} {2} اليوم</value>
+  </data>
+  <data name="Goals_Done" xml:space="preserve">
+    <value>اكتمل الهدف</value>
+  </data>
+  <data name="Goals_DoneToday" xml:space="preserve">
+    <value>اكتمل اليوم</value>
+  </data>
+  <data name="Goals_Streak" xml:space="preserve">
+    <value>سلسلة {0} متتالية</value>
+  </data>
+  <data name="Goals_LeftPerDay" xml:space="preserve">
+    <value>بقي {0} {1} · {2} يومياً</value>
+  </data>
+  <data name="Goals_NoProgress" xml:space="preserve">
+    <value>لم يُسجَّل تقدّم بعد</value>
+  </data>
+  <data name="Goals_LastLog" xml:space="preserve">
+    <value>آخر تسجيل: {0}</value>
+  </data>
+  <data name="Goals_Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Goals_Yesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="Goals_EmptyTitle" xml:space="preserve">
+    <value>لا توجد أهداف بعد</value>
+  </data>
+  <data name="Goals_EmptyText" xml:space="preserve">
+    <value>أضف هدفك الأول، مثل قراءة كتاب أو حفظ سورة أو الاستغفار يومياً، وتابع تقدّمك كل يوم.</value>
+  </data>
+  <data name="Goals_NoResults" xml:space="preserve">
+    <value>لا توجد أهداف تطابق بحثك.</value>
+  </data>
+  <data name="Goals_AddTitle" xml:space="preserve">
+    <value>إضافة هدف جديد</value>
+  </data>
+  <data name="Goals_FieldTitle" xml:space="preserve">
+    <value>عنوان الهدف</value>
+  </data>
+  <data name="Goals_FieldTitlePh" xml:space="preserve">
+    <value>قراءة كتاب الرحيق المختوم</value>
+  </data>
+  <data name="Goals_FieldDescription" xml:space="preserve">
+    <value>الوصف (اختياري)</value>
+  </data>
+  <data name="Goals_FieldType" xml:space="preserve">
+    <value>نوع الهدف</value>
+  </data>
+  <data name="Goals_FieldUnit" xml:space="preserve">
+    <value>الوحدة</value>
+  </data>
+  <data name="Goals_FieldUnitPh" xml:space="preserve">
+    <value>صفحة</value>
+  </data>
+  <data name="Goals_FieldTarget" xml:space="preserve">
+    <value>القيمة المستهدفة</value>
+  </data>
+  <data name="Goals_PerDayHint" xml:space="preserve">
+    <value>تقريباً {0} {1} يومياً</value>
+  </data>
+  <data name="Goals_Save" xml:space="preserve">
+    <value>حفظ الهدف</value>
+  </data>
+  <data name="Goals_TitleRequired" xml:space="preserve">
+    <value>أدخل عنوان الهدف</value>
+  </data>
+  <data name="Goals_UnitRequired" xml:space="preserve">
+    <value>أدخل الوحدة (صفحة، آية، مرة...)</value>
+  </data>
+  <data name="Goals_TargetInvalid" xml:space="preserve">
+    <value>أدخل رقماً أكبر من صفر</value>
+  </data>
+  <data name="Goals_LogProgress" xml:space="preserve">
+    <value>تسجيل تقدّم</value>
+  </data>
+  <data name="Db_Error_NoServer" xml:space="preserve">
+    <value>تعذّر الوصول إلى SQL Server LocalDB. تأكّد أنه مثبّت ويعمل (sqllocaldb start MSSQLLocalDB)، أو عدّل نص الاتصال في appsettings.json.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoDatabase" xml:space="preserve">
+    <value>قاعدة البيانات RamadanCompanionDb غير موجودة بعد. شغّل Database\01_CreateTables.sql ثم Database\02_SeedData.sql.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoTables" xml:space="preserve">
+    <value>قاعدة البيانات موجودة لكن الجداول غير موجودة. شغّل Database\01_CreateTables.sql ثم Database\02_SeedData.sql.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoSeed" xml:space="preserve">
+    <value>قاعدة البيانات لا تحتوي البيانات الأولية بعد. شغّل Database\02_SeedData.sql.</value>
+  </data>
+</root>
