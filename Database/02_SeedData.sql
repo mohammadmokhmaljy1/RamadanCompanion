@@ -5,19 +5,31 @@ SET NOCOUNT ON;
 GO
 
 /* =========================================================
-   1. أنواع التذكيرات (ReminderTypes) - بالعربية فقط
+   1. أنواع التذكيرات (ReminderTypes) - حسب شاشة «التذكيرات» في Figma
+   OffsetMinutes بإشارة: سالب = قبل الموعد، موجب = بعده، 0 = عند الوقت
+   الموعد المرجعي لكل نوع: ADHAN كل صلاة، SAHUR / IMSAK / QIYAM الفجر،
+   IFTAR المغرب، TARAWIH العشاء، ADHKAR الفجر والعصر، QURAN_WIRD وقت ثابت
    ========================================================= */
+-- حذف إعدادات الأنواع القديمة التي لم تعد موجودة (من نسخة الـ Seed السابقة)
+DELETE ns
+FROM dbo.NotificationSettings ns
+JOIN dbo.ReminderTypes rt ON rt.ReminderTypeId = ns.ReminderTypeId
+WHERE rt.Code NOT IN ('ADHAN', 'SAHUR', 'IMSAK', 'IFTAR', 'TARAWIH', 'QIYAM', 'ADHKAR', 'QURAN_WIRD');
+
+-- الرموز فريدة (UQ_ReminderTypes_Code)، لذلك نحرّر الرموز القديمة قبل إعادة الترقيم
+UPDATE dbo.ReminderTypes SET Code = CONCAT('OLD_', ReminderTypeId)
+WHERE Code NOT IN ('ADHAN', 'SAHUR', 'IMSAK', 'IFTAR', 'TARAWIH', 'QIYAM', 'ADHKAR', 'QURAN_WIRD');
+
 MERGE dbo.ReminderTypes AS target
 USING (VALUES
-    (CAST(1 AS TINYINT), CAST('SAHUR'      AS VARCHAR(20)), N'السحور',        NULL, CAST(1 AS BIT), CAST(30 AS SMALLINT), NULL,                  CAST(1 AS BIT)),
-    (CAST(2 AS TINYINT), CAST('IFTAR'      AS VARCHAR(20)), N'الإفطار',       NULL, CAST(1 AS BIT), CAST(0  AS SMALLINT), NULL,                  CAST(1 AS BIT)),
-    (CAST(3 AS TINYINT), CAST('FAJR'       AS VARCHAR(20)), N'صلاة الفجر',    NULL, CAST(1 AS BIT), CAST(0  AS SMALLINT), NULL,                  CAST(1 AS BIT)),
-    (CAST(4 AS TINYINT), CAST('DHUHR'      AS VARCHAR(20)), N'صلاة الظهر',    NULL, CAST(1 AS BIT), CAST(0  AS SMALLINT), NULL,                  CAST(1 AS BIT)),
-    (CAST(5 AS TINYINT), CAST('ASR'        AS VARCHAR(20)), N'صلاة العصر',    NULL, CAST(1 AS BIT), CAST(0  AS SMALLINT), NULL,                  CAST(1 AS BIT)),
-    (CAST(6 AS TINYINT), CAST('MAGHRIB'    AS VARCHAR(20)), N'صلاة المغرب',   NULL, CAST(1 AS BIT), CAST(0  AS SMALLINT), NULL,                  CAST(1 AS BIT)),
-    (CAST(7 AS TINYINT), CAST('ISHA'       AS VARCHAR(20)), N'صلاة العشاء',   NULL, CAST(1 AS BIT), CAST(0  AS SMALLINT), NULL,                  CAST(1 AS BIT)),
-    (CAST(8 AS TINYINT), CAST('TARAWIH'    AS VARCHAR(20)), N'صلاة التراويح', NULL, CAST(1 AS BIT), NULL,               CAST('21:00:00' AS TIME), CAST(1 AS BIT)),
-    (CAST(9 AS TINYINT), CAST('QURAN_WIRD' AS VARCHAR(20)), N'الورد اليومي',  NULL, CAST(1 AS BIT), NULL,               CAST('06:30:00' AS TIME), CAST(1 AS BIT))
+    (CAST(1 AS TINYINT), CAST('ADHAN'      AS VARCHAR(20)), N'الأذان لكل صلاة',       N'Adhan for every prayer',     CAST(1 AS BIT), CAST(0   AS SMALLINT), NULL,                     CAST(1 AS BIT)),
+    (CAST(2 AS TINYINT), CAST('SAHUR'      AS VARCHAR(20)), N'السحور',                N'Suhoor',                     CAST(1 AS BIT), CAST(-45 AS SMALLINT), NULL,                     CAST(1 AS BIT)),
+    (CAST(3 AS TINYINT), CAST('IMSAK'      AS VARCHAR(20)), N'الإمساك',               N'Imsak',                      CAST(1 AS BIT), CAST(-10 AS SMALLINT), NULL,                     CAST(1 AS BIT)),
+    (CAST(4 AS TINYINT), CAST('IFTAR'      AS VARCHAR(20)), N'الإفطار',               N'Iftar',                      CAST(1 AS BIT), CAST(-5  AS SMALLINT), NULL,                     CAST(1 AS BIT)),
+    (CAST(5 AS TINYINT), CAST('TARAWIH'    AS VARCHAR(20)), N'صلاة التراويح',         N'Tarawih prayer',             CAST(1 AS BIT), CAST(20  AS SMALLINT), NULL,                     CAST(1 AS BIT)),
+    (CAST(6 AS TINYINT), CAST('QIYAM'      AS VARCHAR(20)), N'قيام الليل',            N'Night prayer (Qiyam)',       CAST(0 AS BIT), CAST(-60 AS SMALLINT), NULL,                     CAST(1 AS BIT)),
+    (CAST(7 AS TINYINT), CAST('ADHKAR'     AS VARCHAR(20)), N'أذكار الصباح والمساء',  N'Morning & evening adhkar',   CAST(1 AS BIT), CAST(15  AS SMALLINT), NULL,                     CAST(1 AS BIT)),
+    (CAST(8 AS TINYINT), CAST('QURAN_WIRD' AS VARCHAR(20)), N'ورد القرآن',            N'Daily Quran wird',           CAST(1 AS BIT), NULL,                  CAST('21:00:00' AS TIME), CAST(1 AS BIT))
 ) AS source (ReminderTypeId, Code, NameAr, NameEn, DefaultEnabled, DefaultOffsetMinutes, DefaultFixedTime, DefaultPlaySound)
 ON target.ReminderTypeId = source.ReminderTypeId
 WHEN MATCHED THEN
@@ -32,6 +44,9 @@ WHEN MATCHED THEN
 WHEN NOT MATCHED BY TARGET THEN
     INSERT (ReminderTypeId, Code, NameAr, NameEn, DefaultEnabled, DefaultOffsetMinutes, DefaultFixedTime, DefaultPlaySound)
     VALUES (source.ReminderTypeId, source.Code, source.NameAr, source.NameEn, source.DefaultEnabled, source.DefaultOffsetMinutes, source.DefaultFixedTime, source.DefaultPlaySound);
+
+-- الأنواع الزائدة من النسخة السابقة (9) لم يعد لها إعدادات بعد الحذف أعلاه
+DELETE FROM dbo.ReminderTypes WHERE ReminderTypeId > 8;
 GO
 
 /* =========================================================
@@ -127,10 +142,16 @@ GO
 /* =========================================================
    5. حساب المشرف (Users - Role = 'Admin')
    ========================================================= */
--- TODO: توليد تشفير كلمة المرور (Hash) حقيقياً في مهمة إنشاء الحساب
+-- كلمة المرور الافتراضية للمشرف: Admin@12345 (مشفّرة بـ BCrypt). غيّرها بعد أول دخول.
 IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Role = N'Admin')
 BEGIN
     INSERT INTO dbo.Users (FullName, Email, PasswordHash, Role, PreferredLanguage, IsActive)
-    VALUES (N'مشرف النظام', N'admin@ramadancompanion.local', N'TODO_PLACEHOLDER_HASH', N'Admin', 'ar', 1);
+    VALUES (N'مشرف النظام', N'admin@ramadancompanion.local', N'$2a$11$f2GxB90relHdl52pvYfuIuFLeLss.FnXGFmL.EBDuTCY9gl/FLx9q', N'Admin', 'ar', 1);
 END
+GO
+
+-- تحديث القواعد القديمة التي ما زال فيها الـ Hash المؤقت
+UPDATE dbo.Users
+SET PasswordHash = N'$2a$11$f2GxB90relHdl52pvYfuIuFLeLss.FnXGFmL.EBDuTCY9gl/FLx9q'
+WHERE Role = N'Admin' AND PasswordHash = N'TODO_PLACEHOLDER_HASH';
 GO
