@@ -1,0 +1,1737 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>Ramadan Companion</value>
+  </data>
+  <data name="App_NameLatin" xml:space="preserve">
+    <value>Ramadan Companion</value>
+  </data>
+  <data name="Menu_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Menu_PrayerTimes" xml:space="preserve">
+    <value>Prayer Times</value>
+  </data>
+  <data name="Menu_Quran" xml:space="preserve">
+    <value>Quran &amp; Khatma</value>
+  </data>
+  <data name="Menu_Worship" xml:space="preserve">
+    <value>Daily Worship</value>
+  </data>
+  <data name="Menu_Goals" xml:space="preserve">
+    <value>Goals</value>
+  </data>
+  <data name="Menu_Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Settings &amp; Reminders</value>
+  </data>
+  <data name="Lang_Switch" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="Splash_Loading" xml:space="preserve">
+    <value>Loading your data and today's prayer times...</value>
+  </data>
+  <data name="Db_Checking" xml:space="preserve">
+    <value>Checking the database connection...</value>
+  </data>
+  <data name="Db_Connected" xml:space="preserve">
+    <value>Connected successfully (ReminderTypes: {0})</value>
+  </data>
+  <data name="Db_Failed" xml:space="preserve">
+    <value>Could not connect to the database: {0}</value>
+  </data>
+  <data name="Db_ErrorTitle" xml:space="preserve">
+    <value>Connection error</value>
+  </data>
+  <data name="Db_ErrorStartup" xml:space="preserve">
+    <value>Could not connect to the database (RamadanCompanionDb).
+
+Error details:
+{0}</value>
+  </data>
+  <data name="Hero_Title" xml:space="preserve">
+    <value>Ramadan Kareem</value>
+  </data>
+  <data name="Hero_Subtitle" xml:space="preserve">
+    <value>Your daily companion to organize your worship, Quran and goals throughout the blessed month.</value>
+  </data>
+  <data name="SignUp_Title" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="SignUp_Subtitle" xml:space="preserve">
+    <value>One account keeps your plan and records on the server.</value>
+  </data>
+  <data name="SignUp_Button" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="SignUp_HaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="SignUp_PasswordHint" xml:space="preserve">
+    <value>At least 8 characters</value>
+  </data>
+  <data name="SignUp_EmailExists" xml:space="preserve">
+    <value>This email is already registered.</value>
+  </data>
+  <data name="SignUp_LoginWithEmailQ" xml:space="preserve">
+    <value>Do you want to</value>
+  </data>
+  <data name="SignUp_LoginWithEmail" xml:space="preserve">
+    <value>sign in with this email?</value>
+  </data>
+  <data name="Login_Button" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Placeholder_Name" xml:space="preserve">
+    <value>Ahmad Al-Kurdi</value>
+  </data>
+  <data name="Val_NameRequired" xml:space="preserve">
+    <value>Name is required.</value>
+  </data>
+  <data name="Val_EmailRequired" xml:space="preserve">
+    <value>Email is required.</value>
+  </data>
+  <data name="Val_EmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="Val_PasswordMin" xml:space="preserve">
+    <value>Password must be at least {0} characters.</value>
+  </data>
+  <data name="Val_PasswordMismatch" xml:space="preserve">
+    <value>Passwords do not match.</value>
+  </data>
+  <data name="Error_Database" xml:space="preserve">
+    <value>Could not reach the database. Please try again.</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+  <data name="Login_Subtitle" xml:space="preserve">
+    <value>Sign in to follow your khatma and worship where you left off.</value>
+  </data>
+  <data name="Login_Remember" xml:space="preserve">
+    <value>Remember me on this device</value>
+  </data>
+  <data name="Login_Forgot" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="Login_CreateAccount" xml:space="preserve">
+    <value>Create a new account</value>
+  </data>
+  <data name="Login_Required" xml:space="preserve">
+    <value>Enter your email and password.</value>
+  </data>
+  <data name="Login_Invalid" xml:space="preserve">
+    <value>The email or password is incorrect.</value>
+  </data>
+  <data name="Login_Disabled" xml:space="preserve">
+    <value>This account has been disabled. Please contact the administrator.</value>
+  </data>
+  <data name="Login_NoConnection" xml:space="preserve">
+    <value>No connection to the server. Signing in needs a connection.</value>
+  </data>
+  <data name="Login_ForgotInfo" xml:space="preserve">
+    <value>To reset your password, please contact the app administrator.</value>
+  </data>
+  <data name="Common_Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Common_Logout" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Prayer_NoConnection" xml:space="preserve">
+    <value>No internet connection. Could not fetch prayer times.</value>
+  </data>
+  <data name="Prayer_InvalidCity" xml:space="preserve">
+    <value>Could not find prayer times for this city. Check the city and country names.</value>
+  </data>
+  <data name="Home_TempFajr" xml:space="preserve">
+    <value>Fajr today in Damascus: {0}</value>
+  </data>
+  <data name="Prayer_FromCache" xml:space="preserve">
+    <value>saved copy, offline</value>
+  </data>
+  <data name="Onboarding_StepOf" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="Onboarding_Step1" xml:space="preserve">
+    <value>Location &amp; times</value>
+  </data>
+  <data name="Onboarding_Step2" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="Onboarding_Step3" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Onboarding_LocationTitle" xml:space="preserve">
+    <value>Where are you fasting this year?</value>
+  </data>
+  <data name="Onboarding_LocationSubtitle" xml:space="preserve">
+    <value>We use your city and calculation method to fetch the whole month's prayer times and save them on your device.</value>
+  </data>
+  <data name="Onboarding_HijriHint" xml:space="preserve">
+    <value>Change the Hijri date by one day if Ramadan starts differently in your country.</value>
+  </data>
+  <data name="Onboarding_Fetching" xml:space="preserve">
+    <value>Fetching {0} prayer times from Aladhan...</value>
+  </data>
+  <data name="Onboarding_TodayIn" xml:space="preserve">
+    <value>Today's prayer times in {0}</value>
+  </data>
+  <data name="Onboarding_SavedOnDevice" xml:space="preserve">
+    <value>Saved on device</value>
+  </data>
+  <data name="Onboarding_FetchFailed" xml:space="preserve">
+    <value>Could not reach the prayer times service. Check your connection and try again.</value>
+  </data>
+  <data name="Onboarding_FetchFailedBadge" xml:space="preserve">
+    <value>Fetch failed</value>
+  </data>
+  <data name="Field_Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="Field_City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Field_Method" xml:space="preserve">
+    <value>Calculation method</value>
+  </data>
+  <data name="Field_HijriAdjustment" xml:space="preserve">
+    <value>Hijri date adjustment</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="Prayer_Imsak" xml:space="preserve">
+    <value>Imsak</value>
+  </data>
+  <data name="Prayer_Fajr" xml:space="preserve">
+    <value>Fajr</value>
+  </data>
+  <data name="Prayer_Sunrise" xml:space="preserve">
+    <value>Sunrise</value>
+  </data>
+  <data name="Prayer_Dhuhr" xml:space="preserve">
+    <value>Dhuhr</value>
+  </data>
+  <data name="Prayer_Asr" xml:space="preserve">
+    <value>Asr</value>
+  </data>
+  <data name="Prayer_Maghrib" xml:space="preserve">
+    <value>Maghrib</value>
+  </data>
+  <data name="Prayer_Isha" xml:space="preserve">
+    <value>Isha</value>
+  </data>
+  <data name="Time_AM" xml:space="preserve">
+    <value>AM</value>
+  </data>
+  <data name="Time_PM" xml:space="preserve">
+    <value>PM</value>
+  </data>
+  <data name="Onboarding_RemindersTitle" xml:space="preserve">
+    <value>When should we remind you?</value>
+  </data>
+  <data name="Onboarding_RemindersSubtitle" xml:space="preserve">
+    <value>Choose the reminders you want. They arrive as Windows notifications even when the app is minimized.</value>
+  </data>
+  <data name="Onboarding_PlaySound" xml:space="preserve">
+    <value>Play a sound with the Windows notification</value>
+  </data>
+  <data name="Onboarding_ReadyTitle" xml:space="preserve">
+    <value>All set, {0}</value>
+  </data>
+  <data name="Onboarding_ReadySubtitle" xml:space="preserve">
+    <value>We saved the month's prayer times on your device and scheduled your reminders. We'll calculate the Ramadan day automatically, and it changes after the Isha adhan.</value>
+  </data>
+  <data name="Onboarding_MethodLabel" xml:space="preserve">
+    <value>Calculation method</value>
+  </data>
+  <data name="Onboarding_RemindersEnabled" xml:space="preserve">
+    <value>{0} reminders enabled</value>
+  </data>
+  <data name="Onboarding_RamadanStart" xml:space="preserve">
+    <value>Ramadan {0} starts</value>
+  </data>
+  <data name="Onboarding_Start" xml:space="preserve">
+    <value>Start your journey</value>
+  </data>
+  <data name="Reminder_AtTime" xml:space="preserve">
+    <value>On time</value>
+  </data>
+  <data name="Reminder_Before" xml:space="preserve">
+    <value>{0} min before</value>
+  </data>
+  <data name="Reminder_After" xml:space="preserve">
+    <value>{0} min after</value>
+  </data>
+  <data name="Reminder_ADHAN_Desc" xml:space="preserve">
+    <value>When the prayer time starts</value>
+  </data>
+  <data name="Reminder_SAHUR_Desc" xml:space="preserve">
+    <value>Before Fajr</value>
+  </data>
+  <data name="Reminder_IMSAK_Desc" xml:space="preserve">
+    <value>Before Fajr</value>
+  </data>
+  <data name="Reminder_IFTAR_Desc" xml:space="preserve">
+    <value>At the Maghrib adhan</value>
+  </data>
+  <data name="Reminder_TARAWIH_Desc" xml:space="preserve">
+    <value>After Isha</value>
+  </data>
+  <data name="Reminder_QIYAM_Desc" xml:space="preserve">
+    <value>The last third of the night</value>
+  </data>
+  <data name="Reminder_ADHKAR_Desc" xml:space="preserve">
+    <value>After Fajr and Asr</value>
+  </data>
+  <data name="Reminder_QURAN_WIRD_Desc" xml:space="preserve">
+    <value>Cancelled automatically once completed</value>
+  </data>
+  <data name="Home_Greeting" xml:space="preserve">
+    <value>Peace be upon you, {0}. May Allah accept your fasting.</value>
+  </data>
+  <data name="Home_TodayTimesIn" xml:space="preserve">
+    <value>Today's times · {0}</value>
+  </data>
+  <data name="Home_DaysLeft" xml:space="preserve">
+    <value>{0} days left</value>
+  </data>
+  <data name="Home_DayBadge" xml:space="preserve">
+    <value>Day {0} of Ramadan {1}</value>
+  </data>
+  <data name="Home_OfDays" xml:space="preserve">
+    <value>of {0} days</value>
+  </data>
+  <data name="Home_TimeLeftTo" xml:space="preserve">
+    <value>Time left until {0}</value>
+  </data>
+  <data name="Home_Iftar" xml:space="preserve">
+    <value>Iftar {0}</value>
+  </data>
+  <data name="Home_ImsakTomorrow" xml:space="preserve">
+    <value>Tomorrow's imsak {0}</value>
+  </data>
+  <data name="Home_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Home_DuaTitle" xml:space="preserve">
+    <value>Today's dua</value>
+  </data>
+  <data name="Home_Loading" xml:space="preserve">
+    <value>Loading your data and today's prayer times...</value>
+  </data>
+  <data name="Header_Date" xml:space="preserve">
+    <value>{0} {1} {2} {3} AH · {4}</value>
+  </data>
+  <data name="Header_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Header_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Offline_Banner" xml:space="preserve">
+    <value>You are offline. We show prayer times and dua from saved data, and recording Quran and worship is paused.</value>
+  </data>
+  <data name="Sidebar_Day" xml:space="preserve">
+    <value>Day {0} of Ramadan</value>
+  </data>
+  <data name="Sidebar_BeforeRamadan" xml:space="preserve">
+    <value>Ramadan hasn't started yet</value>
+  </data>
+  <data name="Sidebar_DaysToEid" xml:space="preserve">
+    <value>{0} days left until Eid</value>
+  </data>
+  <data name="Home_StartsIn" xml:space="preserve">
+    <value>Ramadan starts in</value>
+  </data>
+  <data name="Home_Days" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="Home_Hours" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="Home_Minutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Home_Seconds" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Home_ExpectedStart" xml:space="preserve">
+    <value>Expected first day of fasting: {0}, according to the calendar</value>
+  </data>
+  <data name="Home_SeasonBadge" xml:space="preserve">
+    <value>Ramadan {0} AH</value>
+  </data>
+  <data name="Home_NotStarted" xml:space="preserve">
+    <value>The month hasn't started yet</value>
+  </data>
+  <data name="Home_RamadanEnded" xml:space="preserve">
+    <value>Ramadan has ended. Eid Mubarak!</value>
+  </data>
+  <data name="Home_Prepare" xml:space="preserve">
+    <value>Get ready for Ramadan</value>
+  </data>
+  <data name="Home_Virtue" xml:space="preserve">
+    <value>From the virtues of the month</value>
+  </data>
+  <data name="Home_VirtueSource" xml:space="preserve">
+    <value>Agreed upon (Bukhari and Muslim)</value>
+  </data>
+  <data name="Prepare_City" xml:space="preserve">
+    <value>Choose your city and calculation method</value>
+  </data>
+  <data name="Prepare_CityDone" xml:space="preserve">
+    <value>Saved on the device</value>
+  </data>
+  <data name="Prepare_Reminders" xml:space="preserve">
+    <value>Set up your reminders</value>
+  </data>
+  <data name="Prepare_Khatma" xml:space="preserve">
+    <value>Set the number of khatmas</value>
+  </data>
+  <data name="Prepare_KhatmaHint" xml:space="preserve">
+    <value>Available on the first day of Ramadan</value>
+  </data>
+  <data name="Prepare_Goals" xml:space="preserve">
+    <value>Add your personal goals</value>
+  </data>
+  <data name="Prepare_GoalsHint" xml:space="preserve">
+    <value>Like memorizing a surah or reading a book</value>
+  </data>
+  <data name="Sidebar_DaysToRamadan" xml:space="preserve">
+    <value>{0} days until Ramadan</value>
+  </data>
+  <data name="Sidebar_AfterRamadan" xml:space="preserve">
+    <value>Ramadan has ended</value>
+  </data>
+  <data name="Sidebar_Eid" xml:space="preserve">
+    <value>Eid Mubarak</value>
+  </data>
+  <data name="PrayerTimes_Subtitle" xml:space="preserve">
+    <value>Fetched once a month from the Aladhan service and saved on your device</value>
+  </data>
+  <data name="PrayerTimes_Refresh" xml:space="preserve">
+    <value>Refresh times</value>
+  </data>
+  <data name="PrayerTimes_HijriNoAdjust" xml:space="preserve">
+    <value>Hijri date: no adjustment</value>
+  </data>
+  <data name="PrayerTimes_HijriAdjust" xml:space="preserve">
+    <value>Hijri date: {0} day</value>
+  </data>
+  <data name="PrayerTimes_Next" xml:space="preserve">
+    <value>Next prayer</value>
+  </data>
+  <data name="PrayerTimes_AdhanAt" xml:space="preserve">
+    <value>Adhan at {0} · Now {1}</value>
+  </data>
+  <data name="PrayerTimes_Today" xml:space="preserve">
+    <value>Today's times</value>
+  </data>
+  <data name="PrayerTimes_TodayOf" xml:space="preserve">
+    <value>Today's times · {0} {1} {2}</value>
+  </data>
+  <data name="PrayerTimes_Imsakiya" xml:space="preserve">
+    <value>Ramadan {0} timetable</value>
+  </data>
+  <data name="PrayerTimes_MonthTimes" xml:space="preserve">
+    <value>{0} prayer times</value>
+  </data>
+  <data name="PrayerTimes_SavedBadge" xml:space="preserve">
+    <value>Saved on device</value>
+  </data>
+  <data name="PrayerTimes_ColDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="PrayerTimes_ColDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="PrayerTimes_FailedTitle" xml:space="preserve">
+    <value>Couldn't fetch prayer times</value>
+  </data>
+  <data name="PrayerTimes_FailedText" xml:space="preserve">
+    <value>We couldn't reach the prayer times service and there is no saved data for this month yet. Check your connection and try again.</value>
+  </data>
+  <data name="Count_Pages_One" xml:space="preserve">
+    <value>1 page</value>
+  </data>
+  <data name="Count_Pages_Two" xml:space="preserve">
+    <value>2 pages</value>
+  </data>
+  <data name="Count_Pages_Few" xml:space="preserve">
+    <value>{0} pages</value>
+  </data>
+  <data name="Count_Pages_Many" xml:space="preserve">
+    <value>{0} pages</value>
+  </data>
+  <data name="Count_Days_One" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="Count_Days_Two" xml:space="preserve">
+    <value>2 days</value>
+  </data>
+  <data name="Count_Days_Few" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Count_Days_Many" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Count_Khatmas_One" xml:space="preserve">
+    <value>One khatma</value>
+  </data>
+  <data name="Count_Khatmas_Two" xml:space="preserve">
+    <value>Two khatmas</value>
+  </data>
+  <data name="Count_Khatmas_Few" xml:space="preserve">
+    <value>{0} khatmas</value>
+  </data>
+  <data name="Count_Khatmas_Many" xml:space="preserve">
+    <value>{0} khatmas</value>
+  </data>
+  <data name="Ordinal_1" xml:space="preserve">
+    <value>first</value>
+  </data>
+  <data name="Ordinal_2" xml:space="preserve">
+    <value>second</value>
+  </data>
+  <data name="Ordinal_3" xml:space="preserve">
+    <value>third</value>
+  </data>
+  <data name="Ordinal_4" xml:space="preserve">
+    <value>fourth</value>
+  </data>
+  <data name="Ordinal_5" xml:space="preserve">
+    <value>fifth</value>
+  </data>
+  <data name="Quran_SetupSubtitle" xml:space="preserve">
+    <value>Set your plan for this month</value>
+  </data>
+  <data name="Quran_PlanSubtitle" xml:space="preserve">
+    <value>{0} · your wird is recalculated after every log</value>
+  </data>
+  <data name="Quran_SetupTitle" xml:space="preserve">
+    <value>How many khatmas do you intend this Ramadan?</value>
+  </data>
+  <data name="Quran_SetupText" xml:space="preserve">
+    <value>We'll split the pages over the days of the month and recalculate your wird automatically whenever you log reading or fall behind.</value>
+  </data>
+  <data name="Quran_SetupHint" xml:space="preserve">
+    <value>The number must be 1 or more</value>
+  </data>
+  <data name="Quran_Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Quran_Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="Quran_DailyWird" xml:space="preserve">
+    <value>Daily wird</value>
+  </data>
+  <data name="Quran_SavePlan" xml:space="preserve">
+    <value>Save plan and start</value>
+  </data>
+  <data name="Quran_NoSeason" xml:space="preserve">
+    <value>No Ramadan season has been added yet. Ask the admin to add the coming season.</value>
+  </data>
+  <data name="Quran_CompletedKhatmas" xml:space="preserve">
+    <value>Completed khatmas</value>
+  </data>
+  <data name="Quran_CurrentKhatma" xml:space="preserve">
+    <value>Current khatma: {0}</value>
+  </data>
+  <data name="Quran_PagesRead" xml:space="preserve">
+    <value>Pages read</value>
+  </data>
+  <data name="Quran_PercentOfKhatma" xml:space="preserve">
+    <value>{0}% of the khatma</value>
+  </data>
+  <data name="Quran_TodayWird" xml:space="preserve">
+    <value>Today's wird</value>
+  </data>
+  <data name="Quran_PagesLeftToday" xml:space="preserve">
+    <value>{0} left</value>
+  </data>
+  <data name="Quran_WirdDone" xml:space="preserve">
+    <value>Today's wird is complete</value>
+  </data>
+  <data name="Quran_RemainingDays" xml:space="preserve">
+    <value>Days left</value>
+  </data>
+  <data name="Quran_IncludingToday" xml:space="preserve">
+    <value>Including today</value>
+  </data>
+  <data name="Quran_PlanTitle" xml:space="preserve">
+    <value>Khatma plan</value>
+  </data>
+  <data name="Quran_PlanSummary" xml:space="preserve">
+    <value>{0} · started on Ramadan day {1}</value>
+  </data>
+  <data name="Quran_PlanFormula" xml:space="preserve">
+    <value>Wird = remaining pages ÷ remaining days</value>
+  </data>
+  <data name="Quran_EditPlan" xml:space="preserve">
+    <value>Edit plan</value>
+  </data>
+  <data name="Quran_KhatmaProgress" xml:space="preserve">
+    <value>Progress of the {0} khatma</value>
+  </data>
+  <data name="Quran_PagesOf" xml:space="preserve">
+    <value>{0} of {1} pages</value>
+  </data>
+  <data name="Quran_JuzDone" xml:space="preserve">
+    <value>Completed juz</value>
+  </data>
+  <data name="Quran_JuzCurrent" xml:space="preserve">
+    <value>Current juz</value>
+  </data>
+  <data name="Quran_JuzPending" xml:space="preserve">
+    <value>Not read yet</value>
+  </data>
+  <data name="Quran_LogTitle" xml:space="preserve">
+    <value>Log reading</value>
+  </data>
+  <data name="Quran_FromPage" xml:space="preserve">
+    <value>From page</value>
+  </data>
+  <data name="Quran_ToPage" xml:space="preserve">
+    <value>To page</value>
+  </data>
+  <data name="Quran_SaveReading" xml:space="preserve">
+    <value>Save reading</value>
+  </data>
+  <data name="Quran_SaveEdit" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Quran_CancelEdit" xml:space="preserve">
+    <value>Cancel editing</value>
+  </data>
+  <data name="Quran_PageRange" xml:space="preserve">
+    <value>Page must be between 1 and 604</value>
+  </data>
+  <data name="Quran_ToAfterFrom" xml:space="preserve">
+    <value>End page must come after the start</value>
+  </data>
+  <data name="Quran_PagesInvalid" xml:space="preserve">
+    <value>Enter page numbers between 1 and 604, with the end after the start.</value>
+  </data>
+  <data name="Quran_PreviewComplete" xml:space="preserve">
+    <value>{0} will be logged, completing today's wird.</value>
+  </data>
+  <data name="Quran_PreviewLeft" xml:space="preserve">
+    <value>{0} will be logged, {1} left of today's wird.</value>
+  </data>
+  <data name="Quran_SavedComplete" xml:space="preserve">
+    <value>Well done! You completed today's wird.</value>
+  </data>
+  <data name="Quran_Saved" xml:space="preserve">
+    <value>Saved: {0} logged. Today's wird is now {1}.</value>
+  </data>
+  <data name="Quran_LogOnlyInRamadan" xml:space="preserve">
+    <value>Reading can be logged from the first day of Ramadan.</value>
+  </data>
+  <data name="Quran_HistoryTitle" xml:space="preserve">
+    <value>Reading log</value>
+  </data>
+  <data name="Quran_LastLogs" xml:space="preserve">
+    <value>Last {0} entries</value>
+  </data>
+  <data name="Quran_NoLogs" xml:space="preserve">
+    <value>No reading logged yet.</value>
+  </data>
+  <data name="Quran_LogRange" xml:space="preserve">
+    <value>Page {0} ← {1}</value>
+  </data>
+  <data name="Quran_TodayAt" xml:space="preserve">
+    <value>Today {0}</value>
+  </data>
+  <data name="Quran_YesterdayAt" xml:space="preserve">
+    <value>Yesterday {0}</value>
+  </data>
+  <data name="Quran_RamadanDay" xml:space="preserve">
+    <value>{0} Ramadan</value>
+  </data>
+  <data name="Quran_DeleteTitle" xml:space="preserve">
+    <value>Delete entry</value>
+  </data>
+  <data name="Quran_DeleteConfirm" xml:space="preserve">
+    <value>Delete the entry "{0}"? Your progress and wird will be recalculated.</value>
+  </data>
+  <data name="Home_WirdTitle" xml:space="preserve">
+    <value>Today's wird</value>
+  </data>
+  <data name="Home_WirdPages" xml:space="preserve">
+    <value>{0} / {1} pages</value>
+  </data>
+  <data name="Home_LogReading" xml:space="preserve">
+    <value>Log reading</value>
+  </data>
+  <data name="Home_NoPlan" xml:space="preserve">
+    <value>You haven't set a khatma plan yet.</value>
+  </data>
+  <data name="Home_CreatePlan" xml:space="preserve">
+    <value>Create plan</value>
+  </data>
+  <data name="Quran_EditTitle" xml:space="preserve">
+    <value>Edit khatma plan</value>
+  </data>
+  <data name="Quran_EditText" xml:space="preserve">
+    <value>Change the number of khatmas and we'll spread the remaining pages over the days left.</value>
+  </data>
+  <data name="Quran_KhatmasCount" xml:space="preserve">
+    <value>Number of khatmas</value>
+  </data>
+  <data name="Quran_CurrentWird" xml:space="preserve">
+    <value>Current wird</value>
+  </data>
+  <data name="Quran_NewWirdLabel" xml:space="preserve">
+    <value>New wird</value>
+  </data>
+  <data name="Quran_EditNote" xml:space="preserve">
+    <value>Your previous reading is kept, and the wird is calculated from the pages you've read ({0}).</value>
+  </data>
+  <data name="Quran_SaveChanges" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Quran_PlanUpdated" xml:space="preserve">
+    <value>Plan updated: {0}.</value>
+  </data>
+  <data name="Quran_NewWird" xml:space="preserve">
+    <value>Today's wird is now {0}.</value>
+  </data>
+  <data name="Quran_DoneTitle" xml:space="preserve">
+    <value>Congratulations! You completed the Quran</value>
+  </data>
+  <data name="Quran_DoneTitleMore" xml:space="preserve">
+    <value>Congratulations! You completed another khatma</value>
+  </data>
+  <data name="Quran_DoneReached" xml:space="preserve">
+    <value>You reached page {0} on Ramadan day {1}.</value>
+  </data>
+  <data name="Quran_DoneAll" xml:space="preserve">
+    <value>You've completed every khatma you planned. May Allah accept it from you.</value>
+  </data>
+  <data name="Quran_DoneLeft" xml:space="preserve">
+    <value>{0} left in your plan. May Allah accept it from you.</value>
+  </data>
+  <data name="Quran_AddKhatma" xml:space="preserve">
+    <value>Add a new khatma</value>
+  </data>
+  <data name="Worship_Subtitle" xml:space="preserve">
+    <value>Log what you did today, usually after tarawih</value>
+  </data>
+  <data name="Worship_OnlyInRamadan" xml:space="preserve">
+    <value>Worship logging starts on the first day of Ramadan.</value>
+  </data>
+  <data name="Worship_DayLabel" xml:space="preserve">
+    <value>Ramadan</value>
+  </data>
+  <data name="Worship_TodayDone" xml:space="preserve">
+    <value>Today's progress</value>
+  </data>
+  <data name="Worship_DoneOf" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Worship_Fasting" xml:space="preserve">
+    <value>Fasting</value>
+  </data>
+  <data name="Worship_Fasted" xml:space="preserve">
+    <value>Fasting today</value>
+  </data>
+  <data name="Worship_NotFasted" xml:space="preserve">
+    <value>I didn't fast today</value>
+  </data>
+  <data name="Worship_Reason" xml:space="preserve">
+    <value>Reason for not fasting</value>
+  </data>
+  <data name="Worship_ReasonPlaceholder" xml:space="preserve">
+    <value>Choose a reason</value>
+  </data>
+  <data name="Worship_ReasonRequired" xml:space="preserve">
+    <value>Choose the reason before saving</value>
+  </data>
+  <data name="Worship_QadaNote" xml:space="preserve">
+    <value>This day will be added to the make-up list in the monthly report.</value>
+  </data>
+  <data name="Worship_Congregation" xml:space="preserve">
+    <value>Congregational prayer</value>
+  </data>
+  <data name="Worship_CongOf" xml:space="preserve">
+    <value>{0} of 5 prayers</value>
+  </data>
+  <data name="Worship_Tarawih" xml:space="preserve">
+    <value>Tarawih</value>
+  </data>
+  <data name="Worship_Rakats" xml:space="preserve">
+    <value>Number of rakats</value>
+  </data>
+  <data name="Worship_TarawihNote" xml:space="preserve">
+    <value>Tonight's tarawih counts for day {0}, because the day changes after the Isha adhan.</value>
+  </data>
+  <data name="Worship_Qiyam" xml:space="preserve">
+    <value>Night prayer (Qiyam)</value>
+  </data>
+  <data name="Worship_Nawafil" xml:space="preserve">
+    <value>Voluntary prayers and Sunnah</value>
+  </data>
+  <data name="Worship_Adhkar" xml:space="preserve">
+    <value>Adhkar</value>
+  </data>
+  <data name="Worship_AdhkarSub" xml:space="preserve">
+    <value>Morning and evening</value>
+  </data>
+  <data name="Worship_Morning" xml:space="preserve">
+    <value>Morning adhkar</value>
+  </data>
+  <data name="Worship_Evening" xml:space="preserve">
+    <value>Evening adhkar</value>
+  </data>
+  <data name="Worship_AfterFajr" xml:space="preserve">
+    <value>After Fajr</value>
+  </data>
+  <data name="Worship_AfterAsr" xml:space="preserve">
+    <value>After Asr</value>
+  </data>
+  <data name="Worship_Sadaqah" xml:space="preserve">
+    <value>Charity (Sadaqah)</value>
+  </data>
+  <data name="Worship_SadaqahNone" xml:space="preserve">
+    <value>Not logged yet</value>
+  </data>
+  <data name="Worship_SadaqahDone" xml:space="preserve">
+    <value>You gave charity today</value>
+  </data>
+  <data name="Worship_Save" xml:space="preserve">
+    <value>Save today's log</value>
+  </data>
+  <data name="Worship_Revert" xml:space="preserve">
+    <value>Undo changes</value>
+  </data>
+  <data name="Worship_LastSaved" xml:space="preserve">
+    <value>Last saved: {0}</value>
+  </data>
+  <data name="Worship_NotSavedYet" xml:space="preserve">
+    <value>This day hasn't been saved yet</value>
+  </data>
+  <data name="Worship_Saved" xml:space="preserve">
+    <value>Day {0} saved. You completed {1} of {2} acts of worship.</value>
+  </data>
+  <data name="Home_WorshipTitle" xml:space="preserve">
+    <value>Today's worship</value>
+  </data>
+  <data name="Home_LogWorship" xml:space="preserve">
+    <value>Log your worship</value>
+  </data>
+  <data name="Worship_Rakats8" xml:space="preserve">
+    <value>8 rakats</value>
+  </data>
+  <data name="Worship_Rakats11" xml:space="preserve">
+    <value>11 rakats</value>
+  </data>
+  <data name="Worship_Rakats20" xml:space="preserve">
+    <value>20 rakats</value>
+  </data>
+  <data name="Goals_Subtitle" xml:space="preserve">
+    <value>Personal goals you set and follow all month</value>
+  </data>
+  <data name="Goals_TabActive" xml:space="preserve">
+    <value>Active ({0})</value>
+  </data>
+  <data name="Goals_TabArchived" xml:space="preserve">
+    <value>Archived ({0})</value>
+  </data>
+  <data name="Goals_Search" xml:space="preserve">
+    <value>Search your goals</value>
+  </data>
+  <data name="Goals_Add" xml:space="preserve">
+    <value>Add goal</value>
+  </data>
+  <data name="Goals_TypeDaily" xml:space="preserve">
+    <value>Daily, repeating</value>
+  </data>
+  <data name="Goals_TypeCumulative" xml:space="preserve">
+    <value>Cumulative over the month</value>
+  </data>
+  <data name="Goals_TypeDailyHint" xml:space="preserve">
+    <value>Resets every day</value>
+  </data>
+  <data name="Goals_TypeCumulativeHint" xml:space="preserve">
+    <value>Adds up until the end of the month</value>
+  </data>
+  <data name="Goals_Value" xml:space="preserve">
+    <value>{0} / {1} {2}</value>
+  </data>
+  <data name="Goals_ValueToday" xml:space="preserve">
+    <value>{0} / {1} {2} today</value>
+  </data>
+  <data name="Goals_Done" xml:space="preserve">
+    <value>Goal completed</value>
+  </data>
+  <data name="Goals_DoneToday" xml:space="preserve">
+    <value>Completed today</value>
+  </data>
+  <data name="Goals_Streak" xml:space="preserve">
+    <value>{0} in a row</value>
+  </data>
+  <data name="Goals_LeftPerDay" xml:space="preserve">
+    <value>{0} {1} left · {2} a day</value>
+  </data>
+  <data name="Goals_NoProgress" xml:space="preserve">
+    <value>No progress logged yet</value>
+  </data>
+  <data name="Goals_LastLog" xml:space="preserve">
+    <value>Last logged: {0}</value>
+  </data>
+  <data name="Goals_Today" xml:space="preserve">
+    <value>today</value>
+  </data>
+  <data name="Goals_Yesterday" xml:space="preserve">
+    <value>yesterday</value>
+  </data>
+  <data name="Goals_EmptyTitle" xml:space="preserve">
+    <value>No goals yet</value>
+  </data>
+  <data name="Goals_EmptyText" xml:space="preserve">
+    <value>Add your first goal, like reading a book, memorizing a surah or daily istighfar, and follow your progress every day.</value>
+  </data>
+  <data name="Goals_NoResults" xml:space="preserve">
+    <value>No goals match your search.</value>
+  </data>
+  <data name="Goals_AddTitle" xml:space="preserve">
+    <value>Add a new goal</value>
+  </data>
+  <data name="Goals_FieldTitle" xml:space="preserve">
+    <value>Goal title</value>
+  </data>
+  <data name="Goals_FieldTitlePh" xml:space="preserve">
+    <value>Read "The Sealed Nectar"</value>
+  </data>
+  <data name="Goals_FieldDescription" xml:space="preserve">
+    <value>Description (optional)</value>
+  </data>
+  <data name="Goals_FieldType" xml:space="preserve">
+    <value>Goal type</value>
+  </data>
+  <data name="Goals_FieldUnit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="Goals_FieldUnitPh" xml:space="preserve">
+    <value>page</value>
+  </data>
+  <data name="Goals_FieldTarget" xml:space="preserve">
+    <value>Target value</value>
+  </data>
+  <data name="Goals_PerDayHint" xml:space="preserve">
+    <value>About {0} {1} a day</value>
+  </data>
+  <data name="Goals_Save" xml:space="preserve">
+    <value>Save goal</value>
+  </data>
+  <data name="Goals_TitleRequired" xml:space="preserve">
+    <value>Enter the goal title</value>
+  </data>
+  <data name="Goals_UnitRequired" xml:space="preserve">
+    <value>Enter the unit (page, verse, time...)</value>
+  </data>
+  <data name="Goals_TargetInvalid" xml:space="preserve">
+    <value>Enter a number greater than zero</value>
+  </data>
+  <data name="Goals_LogProgress" xml:space="preserve">
+    <value>Log progress</value>
+  </data>
+  <data name="Goals_EditTitle" xml:space="preserve">
+    <value>Edit goal</value>
+  </data>
+  <data name="Goals_Updated" xml:space="preserve">
+    <value>"{0}" updated.</value>
+  </data>
+  <data name="Goals_MenuLog" xml:space="preserve">
+    <value>Log progress</value>
+  </data>
+  <data name="Goals_MenuEdit" xml:space="preserve">
+    <value>Edit goal</value>
+  </data>
+  <data name="Goals_MenuArchive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Goals_MenuRestore" xml:space="preserve">
+    <value>Restore from archive</value>
+  </data>
+  <data name="Goals_MenuDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Goals_ProgressTitle" xml:space="preserve">
+    <value>Log progress</value>
+  </data>
+  <data name="Goals_AddToday" xml:space="preserve">
+    <value>Add to today's progress</value>
+  </data>
+  <data name="Goals_AddTotal" xml:space="preserve">
+    <value>Add to your progress</value>
+  </data>
+  <data name="Goals_TargetIs" xml:space="preserve">
+    <value>target {0} {1}</value>
+  </data>
+  <data name="Goals_AfterSave" xml:space="preserve">
+    <value>After saving</value>
+  </data>
+  <data name="Goals_WillCompleteToday" xml:space="preserve">
+    <value>completes today's goal</value>
+  </data>
+  <data name="Goals_WillComplete" xml:space="preserve">
+    <value>completes the goal</value>
+  </data>
+  <data name="Goals_SaveProgress" xml:space="preserve">
+    <value>Save progress</value>
+  </data>
+  <data name="Goals_ProgressSaved" xml:space="preserve">
+    <value>Progress saved for "{0}".</value>
+  </data>
+  <data name="Goals_ProgressSavedDone" xml:space="preserve">
+    <value>Well done! You reached your target for "{0}".</value>
+  </data>
+  <data name="Goals_OnlyInRamadan" xml:space="preserve">
+    <value>Progress can be logged from the first day of Ramadan.</value>
+  </data>
+  <data name="Goals_Archived" xml:space="preserve">
+    <value>"{0}" moved to the archive.</value>
+  </data>
+  <data name="Goals_Restored" xml:space="preserve">
+    <value>"{0}" is active again.</value>
+  </data>
+  <data name="Goals_DeleteTitle" xml:space="preserve">
+    <value>Delete the goal?</value>
+  </data>
+  <data name="Goals_DeleteText" xml:space="preserve">
+    <value>The goal "{0}" and all its progress records will be deleted. To keep it without following it, archive it instead.</value>
+  </data>
+  <data name="Goals_Deleted" xml:space="preserve">
+    <value>"{0}" deleted.</value>
+  </data>
+  <data name="Reports_Subtitle" xml:space="preserve">
+    <value>Stats on your worship, reading and goals</value>
+  </data>
+  <data name="Reports_Daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="Reports_Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Reports_Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="Reports_WeekRange" xml:space="preserve">
+    <value>Week · {0} - {1} Ramadan</value>
+  </data>
+  <data name="Reports_MonthFull" xml:space="preserve">
+    <value>Ramadan {0}, complete</value>
+  </data>
+  <data name="Reports_MonthSoFar" xml:space="preserve">
+    <value>Ramadan {0} so far</value>
+  </data>
+  <data name="Reports_BeforeRamadan" xml:space="preserve">
+    <value>Reports appear once Ramadan starts and you log your first day.</value>
+  </data>
+  <data name="Reports_FastingDays" xml:space="preserve">
+    <value>Fasting days</value>
+  </data>
+  <data name="Reports_QuranPages" xml:space="preserve">
+    <value>Quran pages</value>
+  </data>
+  <data name="Reports_Congregation" xml:space="preserve">
+    <value>Congregational prayer</value>
+  </data>
+  <data name="Reports_Tarawih" xml:space="preserve">
+    <value>Tarawih</value>
+  </data>
+  <data name="Reports_FullCommitment" xml:space="preserve">
+    <value>Full commitment</value>
+  </data>
+  <data name="Reports_SomeNotLogged" xml:space="preserve">
+    <value>Some days aren't logged</value>
+  </data>
+  <data name="Reports_QadaDays" xml:space="preserve">
+    <value>{0} to make up</value>
+  </data>
+  <data name="Reports_AvgPages" xml:space="preserve">
+    <value>Average {0} pages a day</value>
+  </data>
+  <data name="Reports_Khatmas" xml:space="preserve">
+    <value>{0} completed</value>
+  </data>
+  <data name="Reports_PercentPrayers" xml:space="preserve">
+    <value>{0}% of prayers</value>
+  </data>
+  <data name="Reports_NightsOf" xml:space="preserve">
+    <value>{0} of {1} nights</value>
+  </data>
+  <data name="Count_Nights_One" xml:space="preserve">
+    <value>1 night</value>
+  </data>
+  <data name="Count_Nights_Two" xml:space="preserve">
+    <value>2 nights</value>
+  </data>
+  <data name="Count_Nights_Few" xml:space="preserve">
+    <value>{0} nights</value>
+  </data>
+  <data name="Count_Nights_Many" xml:space="preserve">
+    <value>{0} nights</value>
+  </data>
+  <data name="Reports_MissedNights" xml:space="preserve">
+    <value>Missed: night {0}</value>
+  </data>
+  <data name="Reports_UsualRakats" xml:space="preserve">
+    <value>Usually {0} rakats</value>
+  </data>
+  <data name="Reports_Heatmap" xml:space="preserve">
+    <value>Commitment map</value>
+  </data>
+  <data name="Reports_Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Reports_Partial" xml:space="preserve">
+    <value>Partial</value>
+  </data>
+  <data name="Reports_NotLogged" xml:space="preserve">
+    <value>Not logged</value>
+  </data>
+  <data name="Reports_PagesChart" xml:space="preserve">
+    <value>Daily Quran pages</value>
+  </data>
+  <data name="Reports_Read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Reports_Target" xml:space="preserve">
+    <value>Target wird</value>
+  </data>
+  <data name="Reports_NotesDay" xml:space="preserve">
+    <value>Notes for the day</value>
+  </data>
+  <data name="Reports_NotesWeek" xml:space="preserve">
+    <value>Notes for the week</value>
+  </data>
+  <data name="Reports_NotesMonth" xml:space="preserve">
+    <value>Notes for the month</value>
+  </data>
+  <data name="Reports_BestDayAll" xml:space="preserve">
+    <value>Best day: Ramadan {0}, you did every act of worship</value>
+  </data>
+  <data name="Reports_BestDay" xml:space="preserve">
+    <value>Best day: Ramadan {0}, {1} of {2} acts of worship</value>
+  </data>
+  <data name="Reports_FirstKhatma" xml:space="preserve">
+    <value>You completed the first khatma on Ramadan {0}</value>
+  </data>
+  <data name="Reports_BehindWird" xml:space="preserve">
+    <value>You fell behind on day {0} by {1}</value>
+  </data>
+  <data name="Reports_FastNote" xml:space="preserve">
+    <value>You fasted {0} days, with {1} to make up</value>
+  </data>
+  <data name="Reports_Weakest" xml:space="preserve">
+    <value>{0} was the least consistent: {1} of {2}</value>
+  </data>
+  <data name="Reports_KeepGoing" xml:space="preserve">
+    <value>Keep going, every logged day adds to your report.</value>
+  </data>
+  <data name="Reports_Goals" xml:space="preserve">
+    <value>Goals progress</value>
+  </data>
+  <data name="Reports_GoalsMonth" xml:space="preserve">
+    <value>Goals progress to the end of the month</value>
+  </data>
+  <data name="Reports_DaysOf" xml:space="preserve">
+    <value>{0} of {1} days</value>
+  </data>
+  <data name="Reports_NoGoals" xml:space="preserve">
+    <value>No active goals.</value>
+  </data>
+  <data name="Reports_EmptyTitle" xml:space="preserve">
+    <value>No data yet</value>
+  </data>
+  <data name="Reports_EmptyText" xml:space="preserve">
+    <value>Log your worship or Quran reading and your report will appear here.</value>
+  </data>
+  <data name="Reports_GoToWorship" xml:space="preserve">
+    <value>Log today's worship</value>
+  </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>Saved to your account and applied on this device</value>
+  </data>
+  <data name="Settings_TabLocation" xml:space="preserve">
+    <value>Location &amp; reminders</value>
+  </data>
+  <data name="Settings_TabAccount" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Settings_LocationTitle" xml:space="preserve">
+    <value>Location &amp; calculation method</value>
+  </data>
+  <data name="Settings_RemindersTitle" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="Settings_RemindersBadge" xml:space="preserve">
+    <value>{0} of {1} enabled</value>
+  </data>
+  <data name="Settings_FirstDay" xml:space="preserve">
+    <value>First day of Ramadan: {0}</value>
+  </data>
+  <data name="Settings_CacheOne" xml:space="preserve">
+    <value>{0} times saved · last fetched {1}</value>
+  </data>
+  <data name="Settings_CacheTwo" xml:space="preserve">
+    <value>{0} and {1} times saved · last fetched {2}</value>
+  </data>
+  <data name="Settings_CacheEmpty" xml:space="preserve">
+    <value>No prayer times saved on this device yet</value>
+  </data>
+  <data name="Settings_Refetch" xml:space="preserve">
+    <value>Fetch again</value>
+  </data>
+  <data name="Settings_Refetching" xml:space="preserve">
+    <value>Fetching prayer times…</value>
+  </data>
+  <data name="Settings_Refetched" xml:space="preserve">
+    <value>Prayer times fetched and saved on this device.</value>
+  </data>
+  <data name="Settings_RefetchOffline" xml:space="preserve">
+    <value>No internet connection. The saved times are still in use.</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Save settings</value>
+  </data>
+  <data name="Settings_RestoreDefaults" xml:space="preserve">
+    <value>Restore defaults</value>
+  </data>
+  <data name="Settings_DefaultsRestored" xml:space="preserve">
+    <value>Default values restored. Press «Save settings» to keep them.</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="Settings_SavedNoTimes" xml:space="preserve">
+    <value>Settings saved, but the new prayer times could not be fetched. Check your connection and press «Fetch again».</value>
+  </data>
+  <data name="Settings_ProfileTitle" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Settings_MemberSince" xml:space="preserve">
+    <value>Member since {0}</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Interface language</value>
+  </data>
+  <data name="Settings_SaveProfile" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Settings_ProfileSaved" xml:space="preserve">
+    <value>Your profile has been updated.</value>
+  </data>
+  <data name="Settings_PasswordTitle" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Settings_CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Settings_NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Settings_PasswordHint" xml:space="preserve">
+    <value>At least {0} characters</value>
+  </data>
+  <data name="Settings_UpdatePassword" xml:space="preserve">
+    <value>Update password</value>
+  </data>
+  <data name="Settings_CurrentPasswordRequired" xml:space="preserve">
+    <value>Enter your current password</value>
+  </data>
+  <data name="Settings_CurrentPasswordWrong" xml:space="preserve">
+    <value>The current password is incorrect</value>
+  </data>
+  <data name="Settings_PasswordSame" xml:space="preserve">
+    <value>The new password must be different from the current one</value>
+  </data>
+  <data name="Settings_PasswordChanged" xml:space="preserve">
+    <value>Password updated.</value>
+  </data>
+  <data name="Settings_SessionTitle" xml:space="preserve">
+    <value>Session &amp; app</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Settings_TimesSource" xml:space="preserve">
+    <value>Prayer times source</value>
+  </data>
+  <data name="Settings_Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Settings_DataValue" xml:space="preserve">
+    <value>Saved in the Ramadan Companion database</value>
+  </data>
+  <data name="Settings_LogoutTitle" xml:space="preserve">
+    <value>Log out?</value>
+  </data>
+  <data name="Settings_LogoutText" xml:space="preserve">
+    <value>Reminders on this device will stop until you log in again. Your data stays saved in your account.</value>
+  </data>
+  <data name="Admin_Badge" xml:space="preserve">
+    <value>Admin panel</value>
+  </data>
+  <data name="Admin_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Admin_DashboardSubtitle" xml:space="preserve">
+    <value>An overview of the current season</value>
+  </data>
+  <data name="Admin_Seasons" xml:space="preserve">
+    <value>Ramadan seasons</value>
+  </data>
+  <data name="Admin_Duas" xml:space="preserve">
+    <value>Daily duas</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Admin_Reminders" xml:space="preserve">
+    <value>Default reminders</value>
+  </data>
+  <data name="Admin_StatUsers" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Admin_StatActive" xml:space="preserve">
+    <value>Active today</value>
+  </data>
+  <data name="Admin_StatSeason" xml:space="preserve">
+    <value>Current season</value>
+  </data>
+  <data name="Admin_StatDuas" xml:space="preserve">
+    <value>Daily duas</value>
+  </data>
+  <data name="Admin_NewThisWeek" xml:space="preserve">
+    <value>+{0} this week</value>
+  </data>
+  <data name="Admin_ActivePercent" xml:space="preserve">
+    <value>{0}% of users</value>
+  </data>
+  <data name="Admin_SeasonName" xml:space="preserve">
+    <value>Ramadan {0}</value>
+  </data>
+  <data name="Admin_SeasonDay" xml:space="preserve">
+    <value>Day {0} of {1}</value>
+  </data>
+  <data name="Admin_SeasonStarts" xml:space="preserve">
+    <value>Starts {0}</value>
+  </data>
+  <data name="Admin_SeasonEnded" xml:space="preserve">
+    <value>The season has ended</value>
+  </data>
+  <data name="Admin_NoSeason" xml:space="preserve">
+    <value>No season added yet</value>
+  </data>
+  <data name="Admin_DuasComplete" xml:space="preserve">
+    <value>A dua for every day</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_One" xml:space="preserve">
+    <value>One day without a dua</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Two" xml:space="preserve">
+    <value>Two days without a dua</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Few" xml:space="preserve">
+    <value>{0} days without a dua</value>
+  </data>
+  <data name="Admin_DaysWithoutDua_Many" xml:space="preserve">
+    <value>{0} days without a dua</value>
+  </data>
+  <data name="Admin_DuasWarning" xml:space="preserve">
+    <value>Days {0} have no dua yet. Users will see a default text until one is added.</value>
+  </data>
+  <data name="Admin_DaysRange" xml:space="preserve">
+    <value>({0} days)</value>
+  </data>
+  <data name="Common_And" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="Admin_AddDuas" xml:space="preserve">
+    <value>Add duas</value>
+  </data>
+  <data name="Admin_ActiveChart" xml:space="preserve">
+    <value>Daily active users</value>
+  </data>
+  <data name="Admin_ChartEmpty" xml:space="preserve">
+    <value>The chart appears once Ramadan starts and users begin logging.</value>
+  </data>
+  <data name="Admin_RecentUsers" xml:space="preserve">
+    <value>Latest sign-ups</value>
+  </data>
+  <data name="Admin_NoUsers" xml:space="preserve">
+    <value>No users yet</value>
+  </data>
+  <data name="Admin_NoCity" xml:space="preserve">
+    <value>No city yet</value>
+  </data>
+  <data name="Ago_Now" xml:space="preserve">
+    <value>Just now</value>
+  </data>
+  <data name="Ago_Minutes" xml:space="preserve">
+    <value>{0} min ago</value>
+  </data>
+  <data name="Ago_Hour" xml:space="preserve">
+    <value>An hour ago</value>
+  </data>
+  <data name="Ago_Hours" xml:space="preserve">
+    <value>{0} h ago</value>
+  </data>
+  <data name="Ago_Yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="Ago_Days" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="AdminLogin_Title" xml:space="preserve">
+    <value>Admin sign-in</value>
+  </data>
+  <data name="AdminLogin_Subtitle" xml:space="preserve">
+    <value>Manage Ramadan seasons, daily duas and users</value>
+  </data>
+  <data name="AdminLogin_Note" xml:space="preserve">
+    <value>This page is for admins only and does not appear in the user app</value>
+  </data>
+  <data name="AdminLogin_BackToUser" xml:space="preserve">
+    <value>Back to user sign-in</value>
+  </data>
+  <data name="Login_AdminLink" xml:space="preserve">
+    <value>Admin sign-in</value>
+  </data>
+  <data name="Login_NotAdmin" xml:space="preserve">
+    <value>This account is not an admin account.</value>
+  </data>
+  <data name="Admin_SeasonsSubtitle" xml:space="preserve">
+    <value>When each season starts and how many days it has. The Ramadan day is calculated from it</value>
+  </data>
+  <data name="Admin_SeasonAdd" xml:space="preserve">
+    <value>Add season</value>
+  </data>
+  <data name="Admin_SeasonSearch" xml:space="preserve">
+    <value>Search by Hijri year</value>
+  </data>
+  <data name="Admin_ColSeason" xml:space="preserve">
+    <value>Season</value>
+  </data>
+  <data name="Admin_ColStart" xml:space="preserve">
+    <value>Start date</value>
+  </data>
+  <data name="Admin_ColDays" xml:space="preserve">
+    <value>Number of days</value>
+  </data>
+  <data name="Admin_ColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Admin_ColUsers" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Admin_ColActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Season_StatusCurrent" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Season_StatusUpcoming" xml:space="preserve">
+    <value>Upcoming</value>
+  </data>
+  <data name="Season_StatusEnded" xml:space="preserve">
+    <value>Ended</value>
+  </data>
+  <data name="Admin_SeasonEdit" xml:space="preserve">
+    <value>Edit season</value>
+  </data>
+  <data name="Admin_SeasonView" xml:space="preserve">
+    <value>View season</value>
+  </data>
+  <data name="Admin_SeasonDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Admin_SeasonNoResults" xml:space="preserve">
+    <value>No season matches this year</value>
+  </data>
+  <data name="Admin_SeasonsNote" xml:space="preserve">
+    <value>The app uses the current season to calculate the Ramadan day and the days left for the Quran plan.</value>
+  </data>
+  <data name="Admin_SeasonAddTitle" xml:space="preserve">
+    <value>Add a Ramadan season</value>
+  </data>
+  <data name="Admin_SeasonEditTitle" xml:space="preserve">
+    <value>Edit Ramadan {0}</value>
+  </data>
+  <data name="Admin_SeasonViewTitle" xml:space="preserve">
+    <value>Ramadan {0}</value>
+  </data>
+  <data name="Admin_SeasonYear" xml:space="preserve">
+    <value>Hijri year</value>
+  </data>
+  <data name="Admin_SeasonStart" xml:space="preserve">
+    <value>Start date (Gregorian)</value>
+  </data>
+  <data name="Admin_Days29" xml:space="preserve">
+    <value>29 days</value>
+  </data>
+  <data name="Admin_Days30" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="Admin_SeasonDateHint" xml:space="preserve">
+    <value>The start date can be changed later if the crescent is sighted on a different day.</value>
+  </data>
+  <data name="Admin_SeasonLinkedHint" xml:space="preserve">
+    <value>This season has user data, so only its start date can be changed.</value>
+  </data>
+  <data name="Admin_SeasonSave" xml:space="preserve">
+    <value>Save season</value>
+  </data>
+  <data name="Admin_SeasonYearInvalid" xml:space="preserve">
+    <value>Enter a Hijri year between 1400 and 1600</value>
+  </data>
+  <data name="Admin_SeasonYearExists" xml:space="preserve">
+    <value>Ramadan {0} already exists</value>
+  </data>
+  <data name="Admin_SeasonDateRequired" xml:space="preserve">
+    <value>Choose the start date</value>
+  </data>
+  <data name="Admin_SeasonAdded" xml:space="preserve">
+    <value>Ramadan {0} added.</value>
+  </data>
+  <data name="Admin_SeasonUpdated" xml:space="preserve">
+    <value>Ramadan {0} updated.</value>
+  </data>
+  <data name="Admin_SeasonDeleted" xml:space="preserve">
+    <value>Ramadan {0} deleted.</value>
+  </data>
+  <data name="Admin_SeasonDeleteTitle" xml:space="preserve">
+    <value>Delete this season?</value>
+  </data>
+  <data name="Admin_SeasonDeleteText" xml:space="preserve">
+    <value>Ramadan {0} will be deleted together with its daily duas. This cannot be undone.</value>
+  </data>
+  <data name="Admin_SeasonBlockedTitle" xml:space="preserve">
+    <value>This season can't be deleted</value>
+  </data>
+  <data name="Admin_SeasonLinkedCurrent" xml:space="preserve">
+    <value>Ramadan {0} is the current season and is linked to {1} users with khatma plans and worship logs. You can only change its start date.</value>
+  </data>
+  <data name="Admin_SeasonLinked" xml:space="preserve">
+    <value>Ramadan {0} is linked to {1} users with khatma plans, worship logs or goals. You can only change its start date.</value>
+  </data>
+  <data name="Admin_DuasSubtitle" xml:space="preserve">
+    <value>A dua for each day of the season, shown on the home page</value>
+  </data>
+  <data name="Admin_DuasSearch" xml:space="preserve">
+    <value>Search the dua text</value>
+  </data>
+  <data name="Admin_DuasTabAll" xml:space="preserve">
+    <value>All ({0})</value>
+  </data>
+  <data name="Admin_DuasTabMissing" xml:space="preserve">
+    <value>Without a dua ({0})</value>
+  </data>
+  <data name="Admin_DuasShown" xml:space="preserve">
+    <value>Showing {0} of {1} days</value>
+  </data>
+  <data name="Admin_DuasNoResults" xml:space="preserve">
+    <value>No dua matches your search</value>
+  </data>
+  <data name="Admin_DuasNoSeason" xml:space="preserve">
+    <value>Add a Ramadan season first, then add its duas.</value>
+  </data>
+  <data name="Admin_ColDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Admin_ColDuaAr" xml:space="preserve">
+    <value>Arabic text</value>
+  </data>
+  <data name="Admin_ColDuaEn" xml:space="preserve">
+    <value>English translation</value>
+  </data>
+  <data name="Dua_StateComplete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Dua_StateToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Dua_StateMissing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="Admin_DuaMissingText" xml:space="preserve">
+    <value>No dua added yet</value>
+  </data>
+  <data name="Admin_DuaEditTitle" xml:space="preserve">
+    <value>Edit the dua of day {0}</value>
+  </data>
+  <data name="Admin_DuaAddTitle" xml:space="preserve">
+    <value>Add the dua of day {0}</value>
+  </data>
+  <data name="Admin_DuaPreview" xml:space="preserve">
+    <value>Preview in the app · Day {0}</value>
+  </data>
+  <data name="Admin_DuaSave" xml:space="preserve">
+    <value>Save dua</value>
+  </data>
+  <data name="Admin_DuaArRequired" xml:space="preserve">
+    <value>The Arabic text is required</value>
+  </data>
+  <data name="Admin_DuaTooLong" xml:space="preserve">
+    <value>The text must not exceed {0} characters</value>
+  </data>
+  <data name="Admin_DuaSaved" xml:space="preserve">
+    <value>The dua of day {0} has been saved.</value>
+  </data>
+  <data name="Admin_UsersSearch" xml:space="preserve">
+    <value>Search by name or email</value>
+  </data>
+  <data name="Admin_AllCities" xml:space="preserve">
+    <value>All cities</value>
+  </data>
+  <data name="Admin_ColUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Admin_ColJoined" xml:space="preserve">
+    <value>Signed up</value>
+  </data>
+  <data name="Admin_ColLastSeen" xml:space="preserve">
+    <value>Last activity</value>
+  </data>
+  <data name="Admin_UserActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Admin_UserDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Admin_UserDetails" xml:space="preserve">
+    <value>User details</value>
+  </data>
+  <data name="Admin_UsersNoResults" xml:space="preserve">
+    <value>No user matches your search</value>
+  </data>
+  <data name="Admin_UsersNoResultsHint" xml:space="preserve">
+    <value>Check the name or email, or clear the search to see all users.</value>
+  </data>
+  <data name="Admin_ClearSearch" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="Admin_UserSeasonActivity" xml:space="preserve">
+    <value>Activity in Ramadan {0}</value>
+  </data>
+  <data name="Admin_UserPages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Admin_UserFasting" xml:space="preserve">
+    <value>Fasting days</value>
+  </data>
+  <data name="Admin_UserGoals" xml:space="preserve">
+    <value>Goals</value>
+  </data>
+  <data name="Admin_UserGoalsCompleted" xml:space="preserve">
+    <value>Completed cumulative goals: {0}</value>
+  </data>
+  <data name="Admin_UserPrivacy" xml:space="preserve">
+    <value>The admin can't see the password. They can only disable the account.</value>
+  </data>
+  <data name="Admin_DisableAccount" xml:space="preserve">
+    <value>Disable account</value>
+  </data>
+  <data name="Admin_EnableAccount" xml:space="preserve">
+    <value>Enable account</value>
+  </data>
+  <data name="Admin_UserDisabledMsg" xml:space="preserve">
+    <value>{0}'s account has been disabled. They can no longer sign in.</value>
+  </data>
+  <data name="Admin_UserEnabledMsg" xml:space="preserve">
+    <value>{0}'s account has been enabled.</value>
+  </data>
+  <data name="Common_Comma" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Count_Users_One" xml:space="preserve">
+    <value>1 registered user</value>
+  </data>
+  <data name="Count_Users_Two" xml:space="preserve">
+    <value>2 registered users</value>
+  </data>
+  <data name="Count_Users_Few" xml:space="preserve">
+    <value>{0} registered users</value>
+  </data>
+  <data name="Count_Users_Many" xml:space="preserve">
+    <value>{0} registered users</value>
+  </data>
+  <data name="Count_Results_One" xml:space="preserve">
+    <value>1 result</value>
+  </data>
+  <data name="Count_Results_Two" xml:space="preserve">
+    <value>2 results</value>
+  </data>
+  <data name="Count_Results_Few" xml:space="preserve">
+    <value>{0} results</value>
+  </data>
+  <data name="Count_Results_Many" xml:space="preserve">
+    <value>{0} results</value>
+  </data>
+  <data name="Db_Error_NoServer" xml:space="preserve">
+    <value>Could not reach SQL Server LocalDB. Make sure it is installed and running (sqllocaldb start MSSQLLocalDB), or change the connection string in appsettings.json.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoDatabase" xml:space="preserve">
+    <value>The RamadanCompanionDb database does not exist yet. Run Database\01_CreateTables.sql then Database\02_SeedData.sql.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoTables" xml:space="preserve">
+    <value>The database exists but its tables are missing. Run Database\01_CreateTables.sql then Database\02_SeedData.sql.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoSeed" xml:space="preserve">
+    <value>The database has no reference data yet. Run Database\02_SeedData.sql.</value>
+  </data>
+</root>

@@ -4,13 +4,20 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RamadanCompanion"
+        xmlns:lex="http://wpflocalizeextension.codeplex.com"
+        xmlns:services="clr-namespace:RamadanCompanion.Services"
+        xmlns:controls="clr-namespace:RamadanCompanion.Views.Controls"
+        xmlns:h="clr-namespace:RamadanCompanion.Helpers"
+        lex:LocalizeDictionary.DesignCulture="ar"
+        lex:ResxLocalizationProvider.DefaultAssembly="RamadanCompanion"
+        lex:ResxLocalizationProvider.DefaultDictionary="Strings"
         mc:Ignorable="d"
-Title="رفيق رمضان" Width="1376" Height="900"
+Title="{lex:Loc App_Name}" Width="1376" Height="900"
         MinWidth="1024"
 MinHeight="650"
      WindowStartupLocation="CenterScreen"
  
-      FlowDirection="RightToLeft"
+      FlowDirection="{Binding FlowDirection, Source={x:Static services:LanguageService.Instance}}"
       UseLayoutRounding="True"
 SnapsToDevicePixels="True"
        
@@ -29,6 +36,55 @@ SnapsToDevicePixels="True"
                 BorderBrush="{StaticResource BorderSubtleBrush}"
                 BorderThickness="1,0,0,0"
                 Padding="16,24,16,24">
+            <DockPanel LastChildFill="True">
+            <!-- المستخدم الحالي وزر تسجيل الخروج -->
+            <Border DockPanel.Dock="Bottom"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="8,16,0,0"
+                    Margin="0,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="40" Height="40" CornerRadius="20"
+                            Background="{StaticResource GoldSubtleBrush}"
+                            BorderBrush="{StaticResource Gold600Brush}" BorderThickness="1">
+                        <TextBlock Text="{Binding UserInitials}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   FontWeight="Bold" Foreground="{StaticResource Gold400Brush}" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding UserName}" FontSize="14" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock Text="{Binding UserEmail}" FontSize="11"
+                                   TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextMutedBrush}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{StaticResource IconButton}"
+                            Tag="{StaticResource IconLogout}"
+                            ToolTip="{lex:Loc Common_Logout}"
+                            Command="{Binding LogoutCommand}" />
+                </Grid>
+            </Border>
+
+            <!-- بطاقة يوم رمضان -->
+            <Border DockPanel.Dock="Bottom" Margin="0,12,0,0" Padding="16,14" CornerRadius="14"
+                    Background="{StaticResource GoldSubtleBrush}" BorderBrush="{StaticResource Gold600Brush}" BorderThickness="1"
+                    Visibility="{Binding SidebarDayTitle, Converter={StaticResource ToVisibility}}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Viewbox Width="16" Height="16" Margin="0,0,8,0">
+                            <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconMoon}" />
+                        </Viewbox>
+                        <TextBlock Text="{Binding SidebarDayTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Gold300Brush}" />
+                    </StackPanel>
+                    <ProgressBar Style="{StaticResource ProgressBarGold}" Margin="0,12,0,0" Height="6"
+                                 Maximum="1" Value="{Binding SidebarDayProgress, Mode=OneWay}" />
+                    <TextBlock Text="{Binding SidebarDaySubtitle}" Margin="0,8,0,0" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                </StackPanel>
+            </Border>
+
             <StackPanel Orientation="Vertical">
 
                 <Grid Margin="8,0,8,24">
@@ -48,7 +104,7 @@ SnapsToDevicePixels="True"
                     </Viewbox>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="رفيق رمضان"
+                        <TextBlock Text="{lex:Loc App_Name}"
                                    FontSize="20"
                                    FontWeight="Bold"
                                    Foreground="{StaticResource Gold400Brush}" />
@@ -58,76 +114,122 @@ SnapsToDevicePixels="True"
                     </StackPanel>
                 </Grid>
 
-                <RadioButton Content="الرئيسية"
+                <RadioButton Content="{lex:Loc Menu_Home}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconHome}"
                              Margin="0,0,0,4"
-                             IsChecked="True"
                              Command="{Binding NavigateCommand}"
-                             CommandParameter="Home" />
+                             CommandParameter="Home"
+                             IsChecked="{Binding CurrentPage, Converter={StaticResource EqualsConverter}, ConverterParameter=Home, Mode=TwoWay}" />
 
-                <RadioButton Content="مواقيت الصلاة"
+                <RadioButton Content="{lex:Loc Menu_PrayerTimes}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconClock}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
-                             CommandParameter="PrayerTimes" />
+                             CommandParameter="PrayerTimes"
+                             IsChecked="{Binding CurrentPage, Converter={StaticResource EqualsConverter}, ConverterParameter=PrayerTimes, Mode=TwoWay}" />
 
-                <RadioButton Content="القرآن والختمة"
+                <RadioButton Content="{lex:Loc Menu_Quran}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconBook}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
-                             CommandParameter="Quran" />
+                             CommandParameter="Quran"
+                             IsChecked="{Binding CurrentPage, Converter={StaticResource EqualsConverter}, ConverterParameter=Quran, Mode=TwoWay}" />
 
-                <RadioButton Content="العبادات اليومية"
+                <RadioButton Content="{lex:Loc Menu_Worship}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconWorship}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
-                             CommandParameter="Worship" />
+                             CommandParameter="Worship"
+                             IsChecked="{Binding CurrentPage, Converter={StaticResource EqualsConverter}, ConverterParameter=Worship, Mode=TwoWay}" />
 
-                <RadioButton Content="الأهداف"
+                <RadioButton Content="{lex:Loc Menu_Goals}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconGoals}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
-                             CommandParameter="Goals" />
+                             CommandParameter="Goals"
+                             IsChecked="{Binding CurrentPage, Converter={StaticResource EqualsConverter}, ConverterParameter=Goals, Mode=TwoWay}" />
 
-                <RadioButton Content="التقارير"
+                <RadioButton Content="{lex:Loc Menu_Reports}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconChart}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
-                             CommandParameter="Reports" />
+                             CommandParameter="Reports"
+                             IsChecked="{Binding CurrentPage, Converter={StaticResource EqualsConverter}, ConverterParameter=Reports, Mode=TwoWay}" />
 
-                <RadioButton Content="الإعدادات والتذكيرات"
+                <RadioButton Content="{lex:Loc Menu_Settings}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconSettings}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
-                             CommandParameter="Settings" />
+                             CommandParameter="Settings"
+                             IsChecked="{Binding CurrentPage, Converter={StaticResource EqualsConverter}, ConverterParameter=Settings, Mode=TwoWay}" />
             </StackPanel>
+            </DockPanel>
         </Border>
 
-        <Border Grid.Column="1"
-                Background="{StaticResource BgBaseBrush}"
-                Padding="32">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
+        <Grid Grid.Column="1" Background="{StaticResource BgBaseBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0"
-                           Text="{Binding DbStatusMessage}"
-                           Margin="0,0,0,12"
-                           FontSize="12"
-                           Foreground="{StaticResource TextMutedBrush}" />
+            <!-- رأس الصفحة: العنوان والتحية + التاريخ وحالة الاتصال والتنبيهات -->
+            <Border Grid.Row="0" Padding="32,20" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Padding="14,8" CornerRadius="20" Margin="0,0,10,0"
+                                Background="{StaticResource SurfaceCardBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1"
+                                Visibility="{Binding DateText, Converter={StaticResource ToVisibility}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="14" Height="14" Margin="0,0,8,0">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconCalendar}" />
+                                </Viewbox>
+                                <TextBlock Text="{Binding DateText}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource BadgeSuccessBorder}" Margin="0,0,10,0" VerticalAlignment="Center"
+                                Visibility="{Binding State.IsOffline, Converter={StaticResource ToVisibilityInverted}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="{StaticResource Success500Brush}" Margin="0,0,6,0" />
+                                <TextBlock Text="{lex:Loc Header_Online}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Success500Brush}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource BadgeWarningBorder}" Margin="0,0,10,0" VerticalAlignment="Center"
+                                Visibility="{Binding State.IsOffline, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="{StaticResource Warning500Brush}" Margin="0,0,6,0" />
+                                <TextBlock Text="{lex:Loc Header_Offline}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Warning500Brush}" />
+                            </StackPanel>
+                        </Border>
+                        <Button Style="{StaticResource IconButton}" Tag="{StaticResource IconBell}"
+                                ToolTip="{lex:Loc Menu_Settings}"
+                                Command="{Binding NavigateCommand}" CommandParameter="Settings" />
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentViewModel.Title}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock Text="{Binding CurrentViewModel.Subtitle}" Margin="0,4,0,0" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}"
+                                   Visibility="{Binding CurrentViewModel.Subtitle, Converter={StaticResource ToVisibility}}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
 
-                <ContentControl Grid.Row="1"
-                                Content="{Binding CurrentViewModel}" />
-            </Grid>
-        </Border>
+            <!-- شريط عدم الاتصال -->
+            <controls:AlertBanner Grid.Row="1" Kind="Warning" Margin="32,20,32,0"
+                                  Icon="{StaticResource IconWifiOff}"
+                                  Message="{Binding State.IsOffline, Converter={StaticResource OfflineMessage}}"
+                                  ActionText="{lex:Loc Common_Retry}"
+                                  ActionCommand="{Binding RetryCommand}" />
+
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ContentControl Margin="32,24,32,32" Content="{Binding CurrentViewModel}" />
+            </ScrollViewer>
+        </Grid>
     </Grid>
 </Window>
