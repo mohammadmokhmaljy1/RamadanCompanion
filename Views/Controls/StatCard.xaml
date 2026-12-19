@@ -1,0 +1,24 @@
+<UserControl x:Class="RamadanCompanion.Views.Controls.StatCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <!-- بطاقة رقم: أيقونة + عنوان، ثم القيمة بخط كبير، ثم ملاحظة صغيرة -->
+    <Border Style="{StaticResource CardBorder}">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Border Width="34" Height="34" CornerRadius="17" Background="{Binding IconBackground, ElementName=Root}">
+                    <Viewbox Width="16" Height="16">
+                        <Path Style="{StaticResource StrokeIcon}" Stroke="{Binding IconBrush, ElementName=Root}"
+                              Data="{Binding Icon, ElementName=Root}" />
+                    </Viewbox>
+                </Border>
+                <TextBlock Text="{Binding Title, ElementName=Root}" Margin="10,0,0,0" VerticalAlignment="Center"
+                           FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" />
+            </StackPanel>
+            <TextBlock Text="{Binding Value, ElementName=Root}" Margin="0,14,0,0" FontSize="28" FontWeight="Bold"
+                       Foreground="{StaticResource TextPrimaryBrush}" />
+            <TextBlock Text="{Binding Hint, ElementName=Root}" Margin="0,8,0,0" FontSize="11"
+                       Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+    </Border>
+</UserControl>
