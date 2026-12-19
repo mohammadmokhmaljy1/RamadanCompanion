@@ -1,0 +1,26 @@
+<UserControl x:Class="RamadanCompanion.Views.Controls.AlertBanner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <!-- شريط تنبيه: Kind = Danger / Warning / Info / Success ، يختفي تلقائياً إذا كانت الرسالة فارغة -->
+    <Border x:Name="PART_Border" Style="{StaticResource BannerWarningBorder}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Viewbox Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center">
+                <Path x:Name="PART_Icon" Style="{StaticResource StrokeIcon}"
+                      Data="{Binding Icon, ElementName=Root}" />
+            </Viewbox>
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       Text="{Binding Message, ElementName=Root}" />
+            <Button x:Name="PART_Action" Grid.Column="2" Margin="12,0,0,0"
+                    Style="{StaticResource LinkButton}"
+                    Content="{Binding ActionText, ElementName=Root}"
+                    Command="{Binding ActionCommand, ElementName=Root}" />
+        </Grid>
+    </Border>
+</UserControl>
