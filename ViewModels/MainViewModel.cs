@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using RamadanCompanion.Data;
+using RamadanCompanion.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,7 +28,7 @@ namespace RamadanCompanion.ViewModels
         [ObservableProperty]
         private object? _currentViewModel;
         [ObservableProperty]
-        private string _dbStatusMessage = "جاري فحص الاتصال بقاعدة البيانات...";
+        private string _dbStatusMessage = LanguageService.Get("Db_Checking");
 
         public MainViewModel()
         {
@@ -50,16 +51,39 @@ namespace RamadanCompanion.ViewModels
                 _ => _homeViewModel
             };
         }
+        public string UserName => SessionService.CurrentUser?.FullName ?? string.Empty;
+
+        public string UserEmail => SessionService.CurrentUser?.Email ?? string.Empty;
+
+        // أول حرفين من الاسم لصورة المستخدم
+        public string UserInitials
+        {
+            get
+            {
+                string name = UserName.Trim();
+                return name.Length <= 2 ? name : name[..2];
+            }
+        }
+
+        [RelayCommand]
+        private void Logout() => WindowService.Logout();
+
+        [RelayCommand]
+        private void ToggleLanguage()
+        {
+            LanguageService.Instance.Toggle();
+        }
+
         public async Task LoadDbStatusAsync()
         {
             try
             {
                 int count = await DbHelper.TestReminderTypesCountAsync();
-                DbStatusMessage = $"تم الاتصال بنجاح (ReminderTypes: {count})";
+                DbStatusMessage = LanguageService.Format("Db_Connected", count);
             }
             catch (Exception ex)
             {
-                DbStatusMessage = $"تعذر الاتصال بقاعدة البيانات: {ex.Message}";
+                DbStatusMessage = LanguageService.Format("Db_Failed", ex.Message);
             }
         }
     }
