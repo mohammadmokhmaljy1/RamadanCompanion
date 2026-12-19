@@ -1,4 +1,6 @@
 ﻿using RamadanCompanion.Data;
+using RamadanCompanion.Services;
+using WPFLocalizeExtension.Providers;
 using RamadanCompanion.Views;
 using System.Configuration;
 using System.Data;
@@ -14,6 +16,13 @@ namespace RamadanCompanion
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            RegisterSafetyNets();
+
+            // إعداد الترجمة: ملف Strings هو القاموس الافتراضي لكل الشاشات، والعربية هي اللغة الافتراضية
+            ResxLocalizationProvider.Instance.FallbackAssembly = "RamadanCompanion";
+            ResxLocalizationProvider.Instance.FallbackDictionary = "Strings";
+            LanguageService.Instance.Initialize();
+
             var splashWindow = new SplashWindow();
             splashWindow.Show();
             splashWindow.StartLoadingAnimation();
@@ -24,24 +33,37 @@ namespace RamadanCompanion
             try
             {
                 // فحص الاتصال بقاعدة البيانات والتأكد من جاهزية جدول ReminderTypes
-                _ = await DbHelper.TestReminderTypesCountAsync();
+                if (await DbHelper.TestReminderTypesCountAsync() == 0)
+                {
+                    throw new DatabaseNotSeededException();
+                }
 
                 await splashWindow.CompleteLoadingAnimationAsync();
 
-                var mainWindow = new MainWindow();
-                MainWindow = mainWindow;
-                ShutdownMode = ShutdownMode.OnMainWindowClose;
+                ShutdownMode = ShutdownMode.OnLastWindowClose;
+                // إذا اختار المستخدم «تذكّرني» سابقاً ندخله مباشرة
+                if (await SessionService.TryRestoreAsync())
+                {
+                    await WindowService.ShowHomeForCurrentUserAsync();
+                }
+                else
+                {
+                    WindowService.ShowAuth();
+                }
 
-                mainWindow.Show();
-                splashWindow.Close();
+                if (splashWindow.IsVisible)
+                {
+                    splashWindow.Close();
+                }
             }
             catch (Exception ex)
             {
                 splashWindow.Close();
 
+                // رسالة تشرح السبب وخطوة الحل (تثبيت LocalDB، تشغيل السكربتات...)
                 MessageBox.Show(
-                    $"تعذّر الاتصال بقاعدة البيانات (RamadanCompanionDb).\n\nتفاصيل الخطأ:\n{ex.Message}",
-                    "خطأ في الاتصال",
+                    LanguageService.Format(DbHelper.StartupErrorKey(ex), ex.Message),
+                    LanguageService.Get("Db_ErrorTitle"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
 
@@ -50,6 +72,36 @@ namespace RamadanCompanion
 
         }
 
-    }
+        // شبكة الأمان الأخيرة: أي خطأ لم يُلتقط في مكانه يُسجَّل ويظهر للمستخدم بدل أن ينهار التطبيق
+        private void RegisterSafetyNets()
+        {
+            DispatcherUnhandledException += (_, args) =>
+            {
+                ErrorLog.Write(args.Exception, "Dispatcher");
+                args.Handled = true;
 
+                MessageBox.Show(
+                    LanguageService.Format("Unhandled_Message", ErrorLog.CodeOf(args.Exception)),
+                    LanguageService.Get("Unhandled_Title"),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            };
+
+            // مهمة async لم ينتظرها أحد (مثل _ = LoadAsync())
+            TaskScheduler.UnobservedTaskException += (_, args) =>
+            {
+                ErrorLog.Write(args.Exception, "Task");
+                args.SetObserved();
+            };
+
+            // خطأ في خيط آخر: لا يمكن إيقاف الإغلاق، لكن نسجّله على الأقل
+            AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            {
+                if (args.ExceptionObject is Exception ex)
+                {
+                    ErrorLog.Write(ex, "AppDomain");
+                }
+            };
+        }
+    }
 }

@@ -1,12 +1,416 @@
 ﻿<UserControl x:Class="RamadanCompanion.Views.GoalsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:RamadanCompanion.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             xmlns:controls="clr-namespace:RamadanCompanion.Views.Controls"
+             xmlns:h="clr-namespace:RamadanCompanion.Helpers"
+             xmlns:services="clr-namespace:RamadanCompanion.Services"
+             x:Name="Root">
+    <UserControl.Resources>
+        <!-- بطاقة هدف -->
+        <DataTemplate x:Key="GoalCardTemplate">
+            <Border Style="{StaticResource CardBorder}" Margin="8">
+                <StackPanel>
+                    <DockPanel>
+                        <Button x:Name="MoreButton" DockPanel.Dock="Right" Style="{StaticResource IconButton}" Tag="{StaticResource IconMore}"
+                                VerticalAlignment="Top" Click="MoreButton_Click" ContextMenuService.IsEnabled="False">
+                            <!-- قائمة الإجراءات: الأوامر من GoalsViewModel (في Tag القائمة) والهدف هو DataContext -->
+                            <Button.ContextMenu>
+                                <ContextMenu Style="{StaticResource ActionsMenu}">
+                                    <MenuItem Header="{lex:Loc Goals_MenuLog}" Tag="{StaticResource IconPlus}"
+                                              Command="{Binding Tag.OpenProgressCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding}"
+                                              Visibility="{Binding Goal.IsArchived, Converter={StaticResource ToVisibilityInverted}}" />
+                                    <MenuItem Header="{lex:Loc Goals_MenuEdit}" Tag="{StaticResource IconEdit}"
+                                              Command="{Binding Tag.OpenEditCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding}" />
+                                    <MenuItem Header="{lex:Loc Goals_MenuArchive}" Tag="{StaticResource IconArchive}"
+                                              Command="{Binding Tag.ToggleArchiveCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding}"
+                                              Visibility="{Binding Goal.IsArchived, Converter={StaticResource ToVisibilityInverted}}" />
+                                    <MenuItem Header="{lex:Loc Goals_MenuRestore}" Tag="{StaticResource IconRefresh}"
+                                              Command="{Binding Tag.ToggleArchiveCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding}"
+                                              Visibility="{Binding Goal.IsArchived, Converter={StaticResource BoolToVisibility}}" />
+                                    <MenuItem Header="{lex:Loc Goals_MenuDelete}" Tag="{StaticResource IconTrash}" Foreground="{StaticResource Danger500Brush}"
+                                              Command="{Binding Tag.AskDeleteCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" CommandParameter="{Binding}" />
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+                        <Border Width="40" Height="40" CornerRadius="20" Margin="0,0,12,0" Background="{StaticResource GoldSubtleBrush}">
+                            <Viewbox Width="18" Height="18">
+                                <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{Binding Icon}" />
+                            </Viewbox>
+                        </Border>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                            <Border x:Name="TypeBadge" Style="{StaticResource BadgeInfoBorder}" HorizontalAlignment="Left" Margin="0,6,0,0">
+                                <TextBlock x:Name="TypeText" Text="{Binding TypeText}" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource Info500Brush}" />
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DockPanel Margin="0,16,0,8">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding PercentText}" FontSize="12" FlowDirection="LeftToRight"
+                                   Foreground="{StaticResource Gold400Brush}" />
+                        <TextBlock Text="{Binding ValueText}" FontSize="13" FontWeight="SemiBold" />
+                    </DockPanel>
+                    <ProgressBar x:Name="Bar" Style="{StaticResource ProgressBarGold}" Maximum="100" Value="{Binding Percent, Mode=OneWay}" />
+
+                    <DockPanel Margin="0,14,0,0">
+                        <Button x:Name="LogButton" DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Padding="14,6" MinHeight="34"
+                                Command="{Binding DataContext.OpenProgressCommand, ElementName=Root}" CommandParameter="{Binding}">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="12" Height="12" Margin="0,0,6,0">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource TextOnPrimaryBrush}" Data="{StaticResource IconPlus}" />
+                                </Viewbox>
+                                <TextBlock Text="{lex:Loc Goals_LogProgress}" FontSize="12" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="Hint" Text="{Binding HintText}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   Foreground="{StaticResource TextMutedBrush}" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsDaily}" Value="True">
+                    <Setter TargetName="TypeBadge" Property="Style" Value="{StaticResource BadgeWarningBorder}" />
+                    <Setter TargetName="TypeText" Property="Foreground" Value="{StaticResource Gold300Brush}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsComplete}" Value="True">
+                    <Setter TargetName="Bar" Property="Style" Value="{StaticResource ProgressBarPrimary}" />
+                    <Setter TargetName="Hint" Property="Foreground" Value="{StaticResource Success500Brush}" />
+                    <Setter TargetName="LogButton" Property="Style" Value="{StaticResource SecondaryButton}" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Goal.IsArchived}" Value="True">
+                    <Setter TargetName="LogButton" Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- قائمة الإجراءات الداكنة -->
+        <Style x:Key="ActionsMenu" TargetType="ContextMenu">
+            <Setter Property="FlowDirection" Value="{Binding FlowDirection, Source={x:Static services:LanguageService.Instance}}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border Padding="6" CornerRadius="12" BorderThickness="1" MinWidth="170"
+                                Background="{StaticResource SurfaceRaisedBrush}" BorderBrush="{StaticResource BorderStrongBrush}">
+                            <ItemsPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="MenuItem">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="Bd" Padding="12,8" CornerRadius="8" Background="Transparent">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="14" Height="14" Margin="0,0,10,0">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{TemplateBinding Foreground}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                </Viewbox>
+                                <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- اختيار نوع الهدف (بطاقتان) -->
+        <Style x:Key="TypeOption" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" Padding="12,10" CornerRadius="12" BorderThickness="1"
+                                Background="Transparent" BorderBrush="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource PrimarySubtleBrush}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Primary400Brush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
     <Grid>
-            
+        <StackPanel>
+            <controls:AlertBanner Kind="Danger" Margin="0,0,0,20" Message="{Binding ErrorMessage}" />
+            <controls:AlertBanner Kind="Info" Margin="0,0,0,20" Message="{Binding InfoMessage}" />
+            <controls:AlertBanner Kind="Success" Margin="0,0,0,20" Message="{Binding SuccessMessage}" Icon="{StaticResource IconCheckCircle}" />
+
+            <StackPanel Visibility="{Binding CanUse, Converter={StaticResource BoolToVisibility}}">
+                <!-- التبويبات والبحث والإضافة -->
+                <DockPanel Margin="0,0,0,12">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource GoldButton}" Command="{Binding OpenAddCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="14" Height="14" Margin="0,0,6,0">
+                                <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource TextOnGoldBrush}" Data="{StaticResource IconPlus}" />
+                            </Viewbox>
+                            <TextBlock Text="{lex:Loc Goals_Add}" />
+                        </StackPanel>
+                    </Button>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Padding="4" CornerRadius="12" Background="{StaticResource SurfaceInputBrush}">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Style="{StaticResource TabPillRadioStyle}" GroupName="GoalTabs" Content="{Binding ActiveTabText}"
+                                             IsChecked="{Binding ShowArchived, Converter={StaticResource InverseBool}}" />
+                                <RadioButton Style="{StaticResource TabPillRadioStyle}" GroupName="GoalTabs" Content="{Binding ArchivedTabText}"
+                                             IsChecked="{Binding ShowArchived}" />
+                            </StackPanel>
+                        </Border>
+                        <TextBox Style="{StaticResource FormTextBox}" Width="260" Margin="12,0,0,0"
+                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 h:InputHelper.Icon="{StaticResource IconSearch}"
+                                 h:InputHelper.Placeholder="{lex:Loc Goals_Search}" />
+                    </StackPanel>
+                </DockPanel>
+
+                <TextBlock Text="{lex:Loc Common_Loading}" Style="{StaticResource MutedText}" HorizontalAlignment="Center" Margin="0,40"
+                           Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}" />
+
+                <!-- الحالة الفارغة -->
+                <Border Style="{StaticResource CardBorder}" MinHeight="380" Margin="0,8,0,0"
+                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="380">
+                        <Border Width="72" Height="72" CornerRadius="36" BorderThickness="1" HorizontalAlignment="Center"
+                                Background="{StaticResource GoldSubtleBrush}" BorderBrush="{StaticResource Gold600Brush}">
+                            <Viewbox Width="28" Height="28">
+                                <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconGoals}" />
+                            </Viewbox>
+                        </Border>
+                        <TextBlock Text="{lex:Loc Goals_EmptyTitle}" Margin="0,18,0,0" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" />
+                        <TextBlock Margin="0,10,0,0" FontSize="13" LineHeight="22" TextWrapping="Wrap" TextAlignment="Center"
+                                   Foreground="{StaticResource TextSecondaryBrush}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{lex:Loc Goals_EmptyText}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsSearching}" Value="True">
+                                            <Setter Property="Text" Value="{lex:Loc Goals_NoResults}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Button Style="{StaticResource PrimaryButton}" Margin="0,20,0,0" HorizontalAlignment="Center"
+                                Command="{Binding OpenAddCommand}"
+                                Visibility="{Binding ShowArchived, Converter={StaticResource ToVisibilityInverted}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="14" Height="14" Margin="0,0,6,0">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource TextOnPrimaryBrush}" Data="{StaticResource IconPlus}" />
+                                </Viewbox>
+                                <TextBlock Text="{lex:Loc Goals_Add}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- القائمة -->
+                <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource GoalCardTemplate}" Margin="-8,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3" VerticalAlignment="Top" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- نافذة إضافة هدف -->
+        <Grid Background="#B304100C" Visibility="{Binding IsAddOpen, Converter={StaticResource BoolToVisibility}}">
+            <Border Style="{StaticResource CardBorder}" Width="480" Padding="26" CornerRadius="20"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource ElevationDialogEffect}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,16">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Tag="{StaticResource IconX}" Command="{Binding CloseAddCommand}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="36" Height="36" CornerRadius="18" Background="{StaticResource GoldSubtleBrush}">
+                                <Viewbox Width="16" Height="16">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconGoals}" />
+                                </Viewbox>
+                            </Border>
+                            <TextBlock Text="{Binding DialogTitle}" Margin="10,0,0,0" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <TextBlock Style="{StaticResource FieldLabelText}" Text="{lex:Loc Goals_FieldTitle}" />
+                    <TextBox Style="{StaticResource FormTextBox}" MaxLength="100"
+                             Text="{Binding NewTitle, UpdateSourceTrigger=PropertyChanged}"
+                             h:InputHelper.Icon="{StaticResource IconGoals}"
+                             h:InputHelper.Placeholder="{lex:Loc Goals_FieldTitlePh}"
+                             h:InputHelper.HasError="{Binding TitleError, Converter={StaticResource NotEmptyToBool}}" />
+                    <TextBlock Style="{StaticResource FieldErrorText}" Text="{Binding TitleError}" />
+
+                    <TextBlock Style="{StaticResource FieldLabelText}" Margin="0,12,0,8" Text="{lex:Loc Goals_FieldDescription}" />
+                    <TextBox Style="{StaticResource FormTextBox}" MaxLength="300" Height="70" TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalContentAlignment="Top" h:InputHelper.Icon="{StaticResource IconEdit}"
+                             Text="{Binding NewDescription, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Style="{StaticResource FieldLabelText}" Margin="0,12,0,8" Text="{lex:Loc Goals_FieldType}" />
+                    <Border Padding="4" CornerRadius="14" Background="{StaticResource SurfaceInputBrush}">
+                        <UniformGrid Columns="2">
+                            <RadioButton Style="{StaticResource TypeOption}" GroupName="GoalType"
+                                         IsChecked="{Binding NewType, Converter={StaticResource EqualsConverter}, ConverterParameter=1, Mode=OneWay}"
+                                         Command="{Binding SetTypeCommand}" CommandParameter="1">
+                                <StackPanel>
+                                    <TextBlock Text="{lex:Loc Goals_TypeDaily}" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{lex:Loc Goals_TypeDailyHint}" FontSize="10" Margin="0,3,0,0" HorizontalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" />
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton Style="{StaticResource TypeOption}" GroupName="GoalType"
+                                         IsChecked="{Binding NewType, Converter={StaticResource EqualsConverter}, ConverterParameter=2, Mode=OneWay}"
+                                         Command="{Binding SetTypeCommand}" CommandParameter="2">
+                                <StackPanel>
+                                    <TextBlock Text="{lex:Loc Goals_TypeCumulative}" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{lex:Loc Goals_TypeCumulativeHint}" FontSize="10" Margin="0,3,0,0" HorizontalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" />
+                                </StackPanel>
+                            </RadioButton>
+                        </UniformGrid>
+                    </Border>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{lex:Loc Goals_FieldUnit}" />
+                            <TextBox Style="{StaticResource FormTextBox}" MaxLength="30"
+                                     Text="{Binding NewUnit, UpdateSourceTrigger=PropertyChanged}"
+                                     h:InputHelper.Icon="{StaticResource IconEdit}"
+                                     h:InputHelper.Placeholder="{lex:Loc Goals_FieldUnitPh}"
+                                     h:InputHelper.HasError="{Binding UnitError, Converter={StaticResource NotEmptyToBool}}" />
+                            <TextBlock Style="{StaticResource FieldErrorText}" Text="{Binding UnitError}" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{lex:Loc Goals_FieldTarget}" />
+                            <TextBox Style="{StaticResource FormTextBox}" MaxLength="10"
+                                     Text="{Binding NewTarget, UpdateSourceTrigger=PropertyChanged}"
+                                     h:InputHelper.Icon="{StaticResource IconGoals}"
+                                     h:InputHelper.HasError="{Binding TargetError, Converter={StaticResource NotEmptyToBool}}" />
+                            <TextBlock Style="{StaticResource FieldErrorText}" Text="{Binding TargetError}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding NewTargetHint}" FontSize="11" Margin="0,4,0,0" Foreground="{StaticResource TextMutedBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Content="{lex:Loc Goals_Save}" Command="{Binding SaveGoalCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Content="{lex:Loc Common_Cancel}" Command="{Binding CloseAddCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <!-- نافذة تسجيل تقدّم -->
+        <Grid Background="#B304100C" Visibility="{Binding ProgressGoal, Converter={StaticResource ToVisibility}}">
+            <Border Style="{StaticResource CardBorder}" Width="440" Padding="26" CornerRadius="20"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource ElevationDialogEffect}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,16">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Tag="{StaticResource IconX}" Command="{Binding CloseProgressCommand}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="36" Height="36" CornerRadius="18" Background="{StaticResource GoldSubtleBrush}">
+                                <Viewbox Width="16" Height="16">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{StaticResource IconPlus}" />
+                                </Viewbox>
+                            </Border>
+                            <TextBlock Text="{lex:Loc Goals_ProgressTitle}" Margin="10,0,0,0" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border Padding="14,12" CornerRadius="14" Background="{StaticResource SurfaceInputBrush}">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="36" Height="36" CornerRadius="18" Margin="0,0,12,0" Background="{StaticResource GoldSubtleBrush}">
+                                <Viewbox Width="16" Height="16">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Gold400Brush}" Data="{Binding ProgressGoal.Icon}" />
+                                </Viewbox>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ProgressGoal.Title}" FontSize="15" FontWeight="Bold" />
+                                <TextBlock Text="{Binding ProgressGoalSubtitle}" FontSize="11" Margin="0,3,0,0" Foreground="{StaticResource TextMutedBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Margin="0,12,0,0" Padding="14,10" CornerRadius="14" Background="{StaticResource SurfaceInputBrush}">
+                        <DockPanel>
+                            <controls:Counter DockPanel.Dock="Right" Value="{Binding ProgressAmount}"
+                                              IncreaseCommand="{Binding IncreaseAmountCommand}" DecreaseCommand="{Binding DecreaseAmountCommand}" />
+                            <TextBlock Text="{Binding ProgressLabel}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </DockPanel>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding QuickAdds}" Margin="0,12,0,0" HorizontalAlignment="Right">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Padding="12,6" MinHeight="32" FlowDirection="LeftToRight"
+                                        Content="{Binding Text}"
+                                        Command="{Binding DataContext.AddQuickCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <DockPanel Margin="0,18,0,6">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding ProgressPreviewText}" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Success500Brush}" />
+                        <TextBlock Text="{lex:Loc Goals_AfterSave}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                    </DockPanel>
+                    <ProgressBar Style="{StaticResource ProgressBarPrimary}" Maximum="100" Value="{Binding ProgressPreviewPercent, Mode=OneWay}" />
+
+                    <TextBlock Style="{StaticResource FieldErrorText}" Text="{Binding ProgressError}" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Content="{lex:Loc Goals_SaveProgress}" Command="{Binding SaveProgressCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Content="{lex:Loc Common_Cancel}" Command="{Binding CloseProgressCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- تأكيد الحذف -->
+        <Grid Background="#B304100C" Visibility="{Binding DeletingGoal, Converter={StaticResource ToVisibility}}">
+            <Border Style="{StaticResource CardBorder}" Width="420" Padding="24" CornerRadius="20"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource ElevationDialogEffect}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Tag="{StaticResource IconX}" Command="{Binding CancelDeleteCommand}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="36" Height="36" CornerRadius="18" Background="{StaticResource DangerSubtleBrush}">
+                                <Viewbox Width="16" Height="16">
+                                    <Path Style="{StaticResource StrokeIcon}" Stroke="{StaticResource Danger500Brush}" Data="{StaticResource IconTrash}" />
+                                </Viewbox>
+                            </Border>
+                            <TextBlock Text="{lex:Loc Goals_DeleteTitle}" Margin="10,0,0,0" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock Text="{Binding DeleteText}" Margin="0,14,0,0" FontSize="13" LineHeight="22" TextWrapping="Wrap"
+                               Foreground="{StaticResource TextSecondaryBrush}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                        <Button Style="{StaticResource DangerButton}" Content="{lex:Loc Goals_MenuDelete}" Command="{Binding ConfirmDeleteCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}" Margin="10,0,0,0" Content="{lex:Loc Common_Cancel}" Command="{Binding CancelDeleteCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>
