@@ -1,0 +1,14 @@
+<UserControl x:Class="RamadanCompanion.Views.Controls.Counter"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <!-- عدّاد ( +  0  − ) -->
+    <Border Style="{StaticResource CounterContainer}" MinHeight="46" Padding="8,4">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Style="{StaticResource CounterButton}" Content="+" Command="{Binding IncreaseCommand, ElementName=Root}" />
+            <TextBlock Text="{Binding Value, ElementName=Root}" MinWidth="44" TextAlignment="Center" VerticalAlignment="Center"
+                       FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" />
+            <Button Style="{StaticResource CounterButton}" Content="−" Command="{Binding DecreaseCommand, ElementName=Root}" />
+        </StackPanel>
+    </Border>
+</UserControl>
