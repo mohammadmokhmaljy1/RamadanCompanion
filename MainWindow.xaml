@@ -4,13 +4,18 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RamadanCompanion"
+        xmlns:lex="http://wpflocalizeextension.codeplex.com"
+        xmlns:services="clr-namespace:RamadanCompanion.Services"
+        lex:LocalizeDictionary.DesignCulture="ar"
+        lex:ResxLocalizationProvider.DefaultAssembly="RamadanCompanion"
+        lex:ResxLocalizationProvider.DefaultDictionary="Strings"
         mc:Ignorable="d"
-Title="رفيق رمضان" Width="1376" Height="900"
+Title="{lex:Loc App_Name}" Width="1376" Height="900"
         MinWidth="1024"
 MinHeight="650"
      WindowStartupLocation="CenterScreen"
  
-      FlowDirection="RightToLeft"
+      FlowDirection="{Binding FlowDirection, Source={x:Static services:LanguageService.Instance}}"
       UseLayoutRounding="True"
 SnapsToDevicePixels="True"
        
@@ -29,6 +34,12 @@ SnapsToDevicePixels="True"
                 BorderBrush="{StaticResource BorderSubtleBrush}"
                 BorderThickness="1,0,0,0"
                 Padding="16,24,16,24">
+            <DockPanel LastChildFill="True">
+            <!-- زر مؤقت لتبديل اللغة (سينتقل إلى الإعدادات لاحقاً) -->
+            <Button DockPanel.Dock="Bottom"
+                    Style="{StaticResource SecondaryButton}"
+                    Content="{lex:Loc Lang_Switch}"
+                    Command="{Binding ToggleLanguageCommand}" />
             <StackPanel Orientation="Vertical">
 
                 <Grid Margin="8,0,8,24">
@@ -48,7 +59,7 @@ SnapsToDevicePixels="True"
                     </Viewbox>
 
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="رفيق رمضان"
+                        <TextBlock Text="{lex:Loc App_Name}"
                                    FontSize="20"
                                    FontWeight="Bold"
                                    Foreground="{StaticResource Gold400Brush}" />
@@ -58,7 +69,7 @@ SnapsToDevicePixels="True"
                     </StackPanel>
                 </Grid>
 
-                <RadioButton Content="الرئيسية"
+                <RadioButton Content="{lex:Loc Menu_Home}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconHome}"
                              Margin="0,0,0,4"
@@ -66,48 +77,49 @@ SnapsToDevicePixels="True"
                              Command="{Binding NavigateCommand}"
                              CommandParameter="Home" />
 
-                <RadioButton Content="مواقيت الصلاة"
+                <RadioButton Content="{lex:Loc Menu_PrayerTimes}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconClock}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
                              CommandParameter="PrayerTimes" />
 
-                <RadioButton Content="القرآن والختمة"
+                <RadioButton Content="{lex:Loc Menu_Quran}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconBook}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
                              CommandParameter="Quran" />
 
-                <RadioButton Content="العبادات اليومية"
+                <RadioButton Content="{lex:Loc Menu_Worship}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconWorship}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
                              CommandParameter="Worship" />
 
-                <RadioButton Content="الأهداف"
+                <RadioButton Content="{lex:Loc Menu_Goals}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconGoals}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
                              CommandParameter="Goals" />
 
-                <RadioButton Content="التقارير"
+                <RadioButton Content="{lex:Loc Menu_Reports}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconChart}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
                              CommandParameter="Reports" />
 
-                <RadioButton Content="الإعدادات والتذكيرات"
+                <RadioButton Content="{lex:Loc Menu_Settings}"
                              Style="{StaticResource NavItemRadioStyle}"
                              Tag="{StaticResource IconSettings}"
                              Margin="0,0,0,4"
                              Command="{Binding NavigateCommand}"
                              CommandParameter="Settings" />
             </StackPanel>
+            </DockPanel>
         </Border>
 
         <Border Grid.Column="1"

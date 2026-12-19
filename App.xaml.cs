@@ -1,4 +1,6 @@
 ﻿using RamadanCompanion.Data;
+using RamadanCompanion.Services;
+using WPFLocalizeExtension.Providers;
 using RamadanCompanion.Views;
 using System.Configuration;
 using System.Data;
@@ -14,6 +16,12 @@ namespace RamadanCompanion
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+
+            // إعداد الترجمة: ملف Strings هو القاموس الافتراضي لكل الشاشات، والعربية هي اللغة الافتراضية
+            ResxLocalizationProvider.Instance.FallbackAssembly = "RamadanCompanion";
+            ResxLocalizationProvider.Instance.FallbackDictionary = "Strings";
+            LanguageService.Instance.Initialize();
+
             var splashWindow = new SplashWindow();
             splashWindow.Show();
             splashWindow.StartLoadingAnimation();
@@ -24,24 +32,29 @@ namespace RamadanCompanion
             try
             {
                 // فحص الاتصال بقاعدة البيانات والتأكد من جاهزية جدول ReminderTypes
-                _ = await DbHelper.TestReminderTypesCountAsync();
+                if (await DbHelper.TestReminderTypesCountAsync() == 0)
+                {
+                    throw new DatabaseNotSeededException();
+                }
 
                 await splashWindow.CompleteLoadingAnimationAsync();
 
-                var mainWindow = new MainWindow();
-                MainWindow = mainWindow;
-                ShutdownMode = ShutdownMode.OnMainWindowClose;
+                ShutdownMode = ShutdownMode.OnLastWindowClose;
+                WindowService.ShowAuth();
 
-                mainWindow.Show();
-                splashWindow.Close();
+                if (splashWindow.IsVisible)
+                {
+                    splashWindow.Close();
+                }
             }
             catch (Exception ex)
             {
                 splashWindow.Close();
 
+                // رسالة تشرح السبب وخطوة الحل (تثبيت LocalDB، تشغيل السكربتات...)
                 MessageBox.Show(
-                    $"تعذّر الاتصال بقاعدة البيانات (RamadanCompanionDb).\n\nتفاصيل الخطأ:\n{ex.Message}",
-                    "خطأ في الاتصال",
+                    LanguageService.Format(DbHelper.StartupErrorKey(ex), ex.Message),
+                    LanguageService.Get("Db_ErrorTitle"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
 

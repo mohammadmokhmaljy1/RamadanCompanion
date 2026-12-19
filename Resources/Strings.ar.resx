@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>رفيق رمضان</value>
+  </data>
+  <data name="App_NameLatin" xml:space="preserve">
+    <value>Ramadan Companion</value>
+  </data>
+  <data name="Menu_Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Menu_PrayerTimes" xml:space="preserve">
+    <value>مواقيت الصلاة</value>
+  </data>
+  <data name="Menu_Quran" xml:space="preserve">
+    <value>القرآن والختمة</value>
+  </data>
+  <data name="Menu_Worship" xml:space="preserve">
+    <value>العبادات اليومية</value>
+  </data>
+  <data name="Menu_Goals" xml:space="preserve">
+    <value>الأهداف</value>
+  </data>
+  <data name="Menu_Reports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>الإعدادات والتذكيرات</value>
+  </data>
+  <data name="Lang_Switch" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Splash_Loading" xml:space="preserve">
+    <value>جارٍ تحميل بياناتك ومواقيت اليوم...</value>
+  </data>
+  <data name="Db_Checking" xml:space="preserve">
+    <value>جاري فحص الاتصال بقاعدة البيانات...</value>
+  </data>
+  <data name="Db_Connected" xml:space="preserve">
+    <value>تم الاتصال بنجاح (ReminderTypes: {0})</value>
+  </data>
+  <data name="Db_Failed" xml:space="preserve">
+    <value>تعذر الاتصال بقاعدة البيانات: {0}</value>
+  </data>
+  <data name="Db_ErrorTitle" xml:space="preserve">
+    <value>خطأ في الاتصال</value>
+  </data>
+  <data name="Db_ErrorStartup" xml:space="preserve">
+    <value>تعذّر الاتصال بقاعدة البيانات (RamadanCompanionDb).
+
+تفاصيل الخطأ:
+{0}</value>
+  </data>
+  <data name="Hero_Title" xml:space="preserve">
+    <value>رمضان كريم</value>
+  </data>
+  <data name="Hero_Subtitle" xml:space="preserve">
+    <value>رفيقك اليومي لتنظيم عباداتك وورْدك وأهدافك طوال الشهر الفضيل.</value>
+  </data>
+  <data name="SignUp_Title" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="SignUp_Subtitle" xml:space="preserve">
+    <value>حساب واحد يحفظ خطتك وسجلاتك على الخادم.</value>
+  </data>
+  <data name="SignUp_Button" xml:space="preserve">
+    <value>إنشاء الحساب</value>
+  </data>
+  <data name="SignUp_HaveAccount" xml:space="preserve">
+    <value>لديك حساب؟</value>
+  </data>
+  <data name="SignUp_PasswordHint" xml:space="preserve">
+    <value>8 أحرف على الأقل</value>
+  </data>
+  <data name="SignUp_EmailExists" xml:space="preserve">
+    <value>هذا البريد مسجّل من قبل.</value>
+  </data>
+  <data name="SignUp_LoginWithEmailQ" xml:space="preserve">
+    <value>هل تريد</value>
+  </data>
+  <data name="SignUp_LoginWithEmail" xml:space="preserve">
+    <value>تسجيل الدخول بهذا البريد؟</value>
+  </data>
+  <data name="Login_Button" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Placeholder_Name" xml:space="preserve">
+    <value>أحمد الكردي</value>
+  </data>
+  <data name="Val_NameRequired" xml:space="preserve">
+    <value>الاسم مطلوب.</value>
+  </data>
+  <data name="Val_EmailRequired" xml:space="preserve">
+    <value>البريد الإلكتروني مطلوب.</value>
+  </data>
+  <data name="Val_EmailInvalid" xml:space="preserve">
+    <value>أدخل بريداً إلكترونياً صحيحاً.</value>
+  </data>
+  <data name="Val_PasswordMin" xml:space="preserve">
+    <value>كلمة المرور يجب أن تكون {0} أحرف على الأقل.</value>
+  </data>
+  <data name="Val_PasswordMismatch" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين.</value>
+  </data>
+  <data name="Error_Database" xml:space="preserve">
+    <value>تعذّر الوصول إلى قاعدة البيانات. حاول مرة أخرى.</value>
+  </data>
+  <data name="Db_Error_NoServer" xml:space="preserve">
+    <value>تعذّر الوصول إلى SQL Server LocalDB. تأكّد أنه مثبّت ويعمل (sqllocaldb start MSSQLLocalDB)، أو عدّل نص الاتصال في appsettings.json.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoDatabase" xml:space="preserve">
+    <value>قاعدة البيانات RamadanCompanionDb غير موجودة بعد. شغّل Database\01_CreateTables.sql ثم Database\02_SeedData.sql.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoTables" xml:space="preserve">
+    <value>قاعدة البيانات موجودة لكن الجداول غير موجودة. شغّل Database\01_CreateTables.sql ثم Database\02_SeedData.sql.
+
+التفاصيل: {0}</value>
+  </data>
+  <data name="Db_Error_NoSeed" xml:space="preserve">
+    <value>قاعدة البيانات لا تحتوي البيانات الأولية بعد. شغّل Database\02_SeedData.sql.</value>
+  </data>
+</root>

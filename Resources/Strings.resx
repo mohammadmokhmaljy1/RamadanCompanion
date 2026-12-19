@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>Ramadan Companion</value>
+  </data>
+  <data name="App_NameLatin" xml:space="preserve">
+    <value>Ramadan Companion</value>
+  </data>
+  <data name="Menu_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Menu_PrayerTimes" xml:space="preserve">
+    <value>Prayer Times</value>
+  </data>
+  <data name="Menu_Quran" xml:space="preserve">
+    <value>Quran &amp; Khatma</value>
+  </data>
+  <data name="Menu_Worship" xml:space="preserve">
+    <value>Daily Worship</value>
+  </data>
+  <data name="Menu_Goals" xml:space="preserve">
+    <value>Goals</value>
+  </data>
+  <data name="Menu_Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Settings &amp; Reminders</value>
+  </data>
+  <data name="Lang_Switch" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="Splash_Loading" xml:space="preserve">
+    <value>Loading your data and today's prayer times...</value>
+  </data>
+  <data name="Db_Checking" xml:space="preserve">
+    <value>Checking the database connection...</value>
+  </data>
+  <data name="Db_Connected" xml:space="preserve">
+    <value>Connected successfully (ReminderTypes: {0})</value>
+  </data>
+  <data name="Db_Failed" xml:space="preserve">
+    <value>Could not connect to the database: {0}</value>
+  </data>
+  <data name="Db_ErrorTitle" xml:space="preserve">
+    <value>Connection error</value>
+  </data>
+  <data name="Db_ErrorStartup" xml:space="preserve">
+    <value>Could not connect to the database (RamadanCompanionDb).
+
+Error details:
+{0}</value>
+  </data>
+  <data name="Hero_Title" xml:space="preserve">
+    <value>Ramadan Kareem</value>
+  </data>
+  <data name="Hero_Subtitle" xml:space="preserve">
+    <value>Your daily companion to organize your worship, Quran and goals throughout the blessed month.</value>
+  </data>
+  <data name="SignUp_Title" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="SignUp_Subtitle" xml:space="preserve">
+    <value>One account keeps your plan and records on the server.</value>
+  </data>
+  <data name="SignUp_Button" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="SignUp_HaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="SignUp_PasswordHint" xml:space="preserve">
+    <value>At least 8 characters</value>
+  </data>
+  <data name="SignUp_EmailExists" xml:space="preserve">
+    <value>This email is already registered.</value>
+  </data>
+  <data name="SignUp_LoginWithEmailQ" xml:space="preserve">
+    <value>Do you want to</value>
+  </data>
+  <data name="SignUp_LoginWithEmail" xml:space="preserve">
+    <value>sign in with this email?</value>
+  </data>
+  <data name="Login_Button" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Placeholder_Name" xml:space="preserve">
+    <value>Ahmad Al-Kurdi</value>
+  </data>
+  <data name="Val_NameRequired" xml:space="preserve">
+    <value>Name is required.</value>
+  </data>
+  <data name="Val_EmailRequired" xml:space="preserve">
+    <value>Email is required.</value>
+  </data>
+  <data name="Val_EmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="Val_PasswordMin" xml:space="preserve">
+    <value>Password must be at least {0} characters.</value>
+  </data>
+  <data name="Val_PasswordMismatch" xml:space="preserve">
+    <value>Passwords do not match.</value>
+  </data>
+  <data name="Error_Database" xml:space="preserve">
+    <value>Could not reach the database. Please try again.</value>
+  </data>
+  <data name="Db_Error_NoServer" xml:space="preserve">
+    <value>Could not reach SQL Server LocalDB. Make sure it is installed and running (sqllocaldb start MSSQLLocalDB), or change the connection string in appsettings.json.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoDatabase" xml:space="preserve">
+    <value>The RamadanCompanionDb database does not exist yet. Run Database\01_CreateTables.sql then Database\02_SeedData.sql.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoTables" xml:space="preserve">
+    <value>The database exists but its tables are missing. Run Database\01_CreateTables.sql then Database\02_SeedData.sql.
+
+Details: {0}</value>
+  </data>
+  <data name="Db_Error_NoSeed" xml:space="preserve">
+    <value>The database has no reference data yet. Run Database\02_SeedData.sql.</value>
+  </data>
+</root>
