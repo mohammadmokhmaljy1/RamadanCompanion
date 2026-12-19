@@ -1,28 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.Windows.Controls.Primitives;
 
 namespace RamadanCompanion.Views
 {
-    /// <summary>
-    /// Interaction logic for GoalsView.xaml
-    /// </summary>
     public partial class GoalsView : UserControl
     {
         public GoalsView()
         {
             InitializeComponent();
+        }
+
+        // زر «…» يفتح قائمة الإجراءات تحته. القائمة ليست في الشجرة المرئية،
+        // فنعطيها GoalsViewModel في Tag لتصل إلى أوامره، ويبقى الهدف هو الـ DataContext
+        private void MoreButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button { ContextMenu: ContextMenu menu } button)
+            {
+                menu.Tag = DataContext;
+                menu.DataContext = button.DataContext;
+                menu.PlacementTarget = button;
+                menu.Placement = PlacementMode.Bottom;
+                menu.IsOpen = true;
+            }
         }
     }
 }
