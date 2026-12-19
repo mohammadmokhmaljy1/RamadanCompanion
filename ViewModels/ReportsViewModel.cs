@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using RamadanCompanion.Services;
 
 namespace RamadanCompanion.ViewModels
 {
-    class ReportsViewModel
+    public partial class ReportsViewModel : PageViewModel
     {
+        public override string Title => LanguageService.Get("Menu_Reports");
     }
 }
