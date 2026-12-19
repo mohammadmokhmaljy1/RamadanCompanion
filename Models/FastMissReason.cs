@@ -11,5 +11,9 @@ namespace RamadanCompanion.Models
         public byte FastMissReasonId { get; set; }
         public string? NameAr { get; set; }
         public string? NameEn { get; set; }
+
+        // الإنكليزية إن وُجدت، وإلا العربية
+        public string DisplayName =>
+            !RamadanCompanion.Services.LanguageService.Instance.IsArabic && !string.IsNullOrEmpty(NameEn) ? NameEn : NameAr ?? string.Empty;
     }
 }
