@@ -1,0 +1,6 @@
+<UserControl x:Class="RamadanCompanion.Views.Controls.StepIndicator"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- مؤشر الخطوات (1 ← 2 ← 3): المنجزة خضراء بعلامة صح، الحالية ذهبية، القادمة رمادية -->
+    <StackPanel x:Name="PART_Panel" Orientation="Horizontal" />
+</UserControl>
